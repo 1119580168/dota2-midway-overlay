@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迷乱奇境 · OBS 透明叠加</title>
+<style>
+  html,body { margin:0; width:100%; height:100%; background:transparent!important; overflow:hidden; pointer-events:none }
+  img { display:block; width:100%; height:100%; object-fit:fill }
+</style>
+<body>
+<script>
+// A local file can load before the desktop app and reconnect without an OBS refresh.
+const originURL = location.hostname === '127.0.0.1' ? location.origin : 'http://127.0.0.1:27617';
+let revision = '', lastOK = 0, imageURL = '';
+function clearFrame() {
+  document.body.replaceChildren();
+  if (imageURL) URL.revokeObjectURL(imageURL);
+  revision = imageURL = '';
+}
+async function sync() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1300);
+  let delay = 200;
+  try {
+    const response = await fetch(originURL + '/frame.svg?after=' + encodeURIComponent(revision),
+      {cache:'no-store', credentials:'omit', signal:controller.signal});
+    if (!response.ok) throw Error('offline');
+    if (response.status !== 204) {
+      const blob = await response.blob();
+      const nextURL = URL.createObjectURL(blob);
+      const next = new Image();
+      next.src = nextURL;
+      try { await next.decode(); }
+      catch (error) { URL.revokeObjectURL(nextURL); throw error; }
+      document.body.replaceChildren(next);
+      if (imageURL) URL.revokeObjectURL(imageURL);
+      imageURL = nextURL;
+      revision = response.headers.get('X-Overlay-Version') || '';
+    }
+    lastOK = performance.now();
+  } catch (_) {
+    clearFrame();
+    delay = 850;
+  } finally {
+    clearTimeout(timeout);
+    setTimeout(sync, delay);
+  }
+}
+setInterval(() => { if (imageURL && performance.now() - lastOK > 1600) clearFrame(); }, 300);
+sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+迷乱奇境商店悬浮窗 v1.0.0
+
+本工具由玩家制作，与 Valve 和 Dota 2 官方无隶属关系。游戏名称、图标、文本和游戏截图的相关权利归其权利人所有。图标与名称用于识别活动内容和展示合成路线。软件包不包含游戏客户端、游戏服务器或游戏 DLL。
+
+Windows 版本由 PyInstaller 打包，内含 Python、Tcl/Tk、NumPy 和 Pillow 等运行依赖。随附的 licenses 文件夹收录对应版本的许可和第三方声明。源代码版本可参阅 requirements.txt 与 requirements-build.txt。
+
+作者  b站：普普通通的异邦人

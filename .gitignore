@@ -1,0 +1,27 @@
+# Local-only builds, player settings and captures
+.build/
+.venv/
+.env
+env/
+build/
+dist/
+out/
+release/
+*.spec
+*.exe
+*.zip
+*.log
+*.dmp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+node_modules/
+settings.json
+gamestate_integration*.cfg
+obs-install-status.json
+obs-backups/
+Thumbs.db
+Desktop.ini
+
