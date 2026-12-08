@@ -37,8 +37,8 @@ class SvgCanvas:
         self.svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
                   f'viewBox="0 0 {width} {height}" preserveAspectRatio="none">']
 
-    def begin_hud(self,x,y,width,height,alpha,bg,edge):
-        self.svg.append(f'<g transform="translate({x} {y})" opacity="{alpha}">')
+    def begin_hud(self,x,y,width,height,alpha,bg,edge,zoom=1):
+        self.svg.append(f'<g transform="translate({x} {y}) scale({zoom})" opacity="{alpha}">')
         self.create_rectangle(0,0,width,height,fill=edge)
         self.create_rectangle(1,1,width-1,height-1,fill=bg)
         self.svg.append(f'<svg x="1" y="1" width="{width-2}" height="{height-2}" overflow="hidden">')

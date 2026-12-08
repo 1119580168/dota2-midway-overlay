@@ -8,6 +8,8 @@ from tkinter import font as tkfont, ttk
 
 from PIL import Image, ImageOps, ImageTk
 
+from display_layout import (PANEL_SIZE, SCALES, anchor_screen, at_point, for_rect,
+                            monitors, preference, resolution_scale)
 from model import PurchasePlan
 from screen import set_click_through
 from shop_highlight import ShopHighlights,draw_outline
@@ -15,7 +17,7 @@ from obs_source import BLANK, SvgCanvas, URL as OBS_URL
 
 
 ASSETS = Path(__file__).parent / 'assets'
-WIDTH = 424
+WIDTH = PANEL_SIZE[0]
 BG, PANEL, RAISED = '#10121c', '#191d2b', '#222738'
 EDGE, HOVER, ACCENT = '#30364b', '#282d42', '#b7a6ff'
 TEXT, MUTED, FAINT = '#f1f2fa', '#a8afc4', '#838ba5'
@@ -70,11 +72,26 @@ class Surface(tk.Canvas):
     """Small canvas controls with a hit area covering both icon and label."""
     def __init__(self,parent,**kwargs):
         super().__init__(parent,bg=BG,bd=0,highlightthickness=0,**kwargs)
+        self.zoom=1
         self.actions=[]
         self.hovered=None
         self.bind('<Motion>',self.motion)
         self.bind('<Leave>',lambda _: self.hover(None))
         self.bind('<Button-1>',self.click)
+
+    def px(self,n):
+        return round(n*self.zoom)
+
+    def create_rectangle(self,*coords,**options):
+        options['width']=max(1,self.px(options.get('width',1)))
+        return super().create_rectangle(*map(self.px,coords),**options)
+
+    def create_oval(self,*coords,**options):
+        return super().create_oval(*map(self.px,coords),**options)
+
+    def create_line(self,*coords,**options):
+        options['width']=max(1,self.px(options.get('width',1)))
+        return super().create_line(*map(self.px,coords),**options)
 
     def clear(self):
         self.delete('all')
@@ -82,9 +99,10 @@ class Surface(tk.Canvas):
         self.actions.clear()
 
     def hit(self,event):
+        mx,my=event.x/self.zoom,event.y/self.zoom
         for action in reversed(self.actions):
             (x,y,end,bottom),_,_,_=action
-            if x<=event.x<end and y<=event.y<bottom:
+            if x<=mx<end and y<=my<bottom:
                 return action
         return None
 
@@ -113,8 +131,10 @@ class Surface(tk.Canvas):
         self.actions.append(((x,y,end,bottom),shape,base,callback))
 
     def label(self,x,y,value,size=13,color=TEXT,*,bold=False,anchor='w',family=FONT,**options):
-        return self.create_text(x,y,text=value,fill=color,anchor=anchor,
-            font=(family,-size,'bold' if bold else 'normal'),**options)
+        if 'width' in options:
+            options['width']=self.px(options['width'])
+        return self.create_text(self.px(x),self.px(y),text=value,fill=color,anchor=anchor,
+            font=(family,-self.px(size),'bold' if bold else 'normal'),**options)
 
     def glyph(self,x,y,code,colour=MUTED,size=15):
         self.label(x,y,code,size,colour,family=ICON,anchor='center')
@@ -142,7 +162,13 @@ class OverlayView:
     def __init__(self,app,*,start_rect=None):
         self.app=app
         r=self.root=app.root
-        self.height=min(660,max(486,r.winfo_screenheight()-62))
+        self.height=PANEL_SIZE[1]
+        self.screens=monitors(r)
+        self.panel_scale=preference(app.settings.get('panel_scale'))
+        self.hud_scale=preference(app.settings.get('hud_scale'))
+        self.keep_separate=bool(app.settings.get('keep_separate',True))
+        self.hud_anchor=app.settings.get('hud_anchor')
+        self.placing_hud=False
         self.mode='panel'
         self.before_hide='panel'
         self.page='heroes'
@@ -159,8 +185,9 @@ class OverlayView:
         self.last_rect=start_rect
         self.game_active=bool(start_rect)
         self.drag=None
-        self.panel_position=self.position()
+        self.panel_position=self.restore_panel(app.settings.get('panel_anchor'))
         self.side=tk.StringVar(value=app.settings.get('hud_side','右侧'))
+        self.dock_choice=tk.StringVar(value='自定义' if anchor_screen(self.screens,self.hud_anchor) else self.side.get())
         self.opacity=tk.IntVar(value=app.settings.get('hud_opacity',93))
         self.auto_hud=tk.BooleanVar(value=app.settings.get('auto_hud',True))
         self.shop_only=tk.BooleanVar(value=app.settings.get('shop_only',False))
@@ -178,22 +205,132 @@ class OverlayView:
         self.query=tk.StringVar()
         self._images={}
         self._fonts={}
+        self._hud_text_zoom=None
         self._layout()
         self.query.trace_add('write',self.search_changed)
-        self.show('hud' if start_rect else 'panel')
+        self.show('hud' if start_rect and self.wants_hud(start_rect) else 'panel')
 
-    def position(self):
-        r=self.root
+    def px(self, n):
+        return round(n*self.zoom)
+
+    @property
+    def panel_size(self):
+        return self.px(WIDTH), self.px(self.height)
+
+    def place(self, widget, **kwargs):
+        widget.place(**{key:self.px(value) for key,value in kwargs.items()})
+
+    def restore_panel(self, anchor):
+        target=anchor_screen(self.screens,anchor)
         old=re.search(r'\+(-?\d+)\+(-?\d+)$',str(self.app.settings.get('geometry','')))
-        if old:
+        if not anchor and old:
             x,y=map(int,old.groups())
-        else:
-            x,y=r.winfo_screenwidth()-WIDTH-28,80
-        return self.keep_on_screen(x,y)
+            target=at_point(self.screens,x,y)
+        self.panel_screen=target or self.screens[0]
+        self.zoom=self.panel_screen.panel_scale(self.panel_scale)
+        if target and anchor:
+            return target.restore(anchor,self.panel_size)
+        if old and not anchor:
+            return target.clamp(x,y,*self.panel_size)
+        _,top,right,_=self.panel_screen.work
+        return self.panel_screen.clamp(right-self.px(WIDTH+28),top+self.px(80),*self.panel_size)
 
-    def keep_on_screen(self,x,y):
-        return (max(0,min(x,self.root.winfo_screenwidth()-WIDTH)),
-                max(0,min(y,self.root.winfo_screenheight()-self.height-12)))
+    def scale_panel(self):
+        p=self.px
+        r=self.root
+        style=ttk.Style(r)
+        font=(FONT,-p(13))
+        r.option_add('*Font',font)
+        r.option_add('*TCombobox*Listbox.font',font)
+        style.configure('.',font=font)
+        style.configure('Muted.TLabel',font=(FONT,-p(12)))
+        style.configure('TButton',padding=(p(6),p(3)))
+        style.configure('TEntry',padding=(p(5),p(3)))
+        style.configure('TCombobox',padding=(p(5),p(3)),arrowsize=p(14))
+        style.configure('TCheckbutton',indicatorsize=p(13),indicatormargin=(0,0,p(4),0))
+        for surface in (self.header,self.body,self.footer,self.listing):
+            surface.zoom=self.zoom
+        border=max(1,self.px(1))
+        if self.panel.winfo_manager()=='place':
+            self.panel.place_configure(x=border,y=border,width=-2*border,height=-2*border)
+        self.place(self.header,x=0,y=0,width=WIDTH-2,height=43)
+        self.place(self.body,x=0,y=43,width=WIDTH-2,height=self.height-78)
+        self.place(self.footer,x=0,y=self.height-35,width=WIDTH-2,height=34)
+        self.search.configure(font=font)
+        self.placeholder.configure(font=font)
+        for form in self.forms.values():
+            form.destroy()
+        self.build_forms()
+
+    def apply_panel(self, screen, position=None):
+        old=self.zoom
+        self.panel_screen=screen
+        self.zoom=screen.panel_scale(self.panel_scale)
+        if self.zoom!=old:
+            self.scale_panel()
+        if position is None:
+            position=screen.center(*self.panel_size)
+        self.panel_position=screen.clamp(*position,*self.panel_size)
+        if self.mode=='panel':
+            self.root.geometry(geometry(*self.panel_size,*self.panel_position))
+        self.app.schedule()
+
+    def refresh_displays(self):
+        if self.drag:
+            return
+        screens=monitors(self.root)
+        if self.screens==screens:
+            return
+        anchor=self.panel_screen.anchor(*self.panel_position)
+        self.screens=screens
+        screen=anchor_screen(screens,anchor)
+        if screen:
+            zoom=screen.panel_scale(self.panel_scale)
+            size=tuple(round(n*zoom) for n in PANEL_SIZE)
+            self.apply_panel(screen,screen.restore(anchor,size))
+        else:
+            self.apply_panel(screens[0])
+        self.dock_choice.set('自定义' if anchor_screen(screens,self.hud_anchor) else self.side.get())
+        if not self.game_active:
+            self.last_rect=None
+        if self.placing_hud:
+            self.show('panel')
+
+    def next_screen(self, primary=False):
+        index=0 if primary else (self.screens.index(self.panel_screen)+1)%len(self.screens)
+        self.apply_panel(self.screens[index])
+        self.app.save_preferences()
+
+    def wants_hud(self, rect):
+        return (self.auto_hud.get() and not (self.keep_separate and
+                self.panel_screen!=for_rect(self.screens,rect)))
+
+    def set_scale(self, target, percent):
+        if target=='panel':
+            self.panel_scale=preference(percent)
+            self.apply_panel(self.panel_screen,self.panel_position)
+        else:
+            self.hud_scale=preference(percent)
+            self.app.schedule()
+        self.app.save_preferences()
+
+    def set_separate(self):
+        self.keep_separate=not self.keep_separate
+        self.app.save_preferences()
+        self.app.schedule()
+
+    def dock_hud(self, side):
+        self.hud_anchor=None
+        self.side.set(side)
+        self.dock_choice.set(side)
+        self.app.save_preferences()
+        self.app.schedule()
+
+    def reset_display(self):
+        self.hud_scale=self.panel_scale=0
+        self.keep_separate=True
+        self.apply_panel(self.screens[0])
+        self.dock_hud('右侧')
 
     def _layout(self):
         r=self.root
@@ -201,38 +338,37 @@ class OverlayView:
         r.overrideredirect(True)
         r.attributes('-topmost',True)
         r.configure(bg=EDGE)
-        r.option_add('*Font',(FONT,-13))
         r.option_add('*TCombobox*Listbox.background',PANEL)
         r.option_add('*TCombobox*Listbox.foreground',TEXT)
         r.option_add('*TCombobox*Listbox.selectBackground','#494063')
         style=ttk.Style(r)
         style.theme_use('clam')
-        style.configure('.',font=(FONT,-13),background=BG,foreground=TEXT,
+        style.configure('.',background=BG,foreground=TEXT,
                         fieldbackground=PANEL,bordercolor=EDGE,lightcolor=EDGE,darkcolor=EDGE)
-        style.configure('TButton',background=RAISED,foreground=TEXT,padding=(8,5),borderwidth=0)
+        style.configure('TButton',background=RAISED,foreground=TEXT,borderwidth=0)
         style.map('TButton',background=[('active','#393859')])
-        style.configure('TEntry',padding=(6,5),insertcolor=TEXT)
-        style.configure('TCombobox',padding=(6,5),arrowcolor=MUTED)
+        style.configure('TEntry',insertcolor=TEXT)
+        style.configure('TCombobox',arrowcolor=MUTED)
         style.map('TCombobox',fieldbackground=[('readonly',PANEL)],foreground=[('readonly',TEXT)])
         style.configure('TCheckbutton',background=BG,foreground=TEXT,indicatorbackground=RAISED,
                         indicatorforeground=BG,indicatorsize=13)
         style.map('TCheckbutton',indicatorbackground=[('selected',MINT)],background=[('active',BG)])
-        style.configure('Muted.TLabel',foreground=MUTED,font=(FONT,-12))
+        style.configure('Muted.TLabel',foreground=MUTED)
         self.panel=tk.Frame(r,bg=BG)
         self.header=Surface(self.panel)
-        self.header.place(x=0,y=0,width=WIDTH-2,height=43)
         self.header.bind('<Button-1>',self.start_drag,add=True)
         self.header.bind('<B1-Motion>',self.move_panel)
         self.header.bind('<ButtonRelease-1>',self.stop_drag)
         self.body=Surface(self.panel)
-        self.body.place(x=0,y=43,width=WIDTH-2,height=self.height-78)
         self.footer=Surface(self.panel)
-        self.footer.place(x=0,y=self.height-35,width=WIDTH-2,height=34)
         self.listing=Surface(self.body)
         self.listing.bind('<MouseWheel>',self.wheel)
         self.listing.bind('<B1-Motion>',self.scroll_drag)
         self.body.bind('<MouseWheel>',self.wheel)
         self.hud=Surface(r)
+        self.hud.bind('<Button-1>',self.start_drag,add=True)
+        self.hud.bind('<B1-Motion>',self.move_panel)
+        self.hud.bind('<ButtonRelease-1>',self.stop_drag)
         self.search=tk.Entry(self.body,textvariable=self.query,bg=PANEL,fg=TEXT,
             font=(FONT,-13),insertbackground=TEXT,selectbackground='#554c80',bd=0,highlightthickness=0)
         self.search.bind('<FocusIn>',lambda _:self.placeholder.place_forget())
@@ -240,44 +376,82 @@ class OverlayView:
         self.placeholder=tk.Label(self.body,bg=PANEL,fg=FAINT,font=(FONT,-13),bd=0,padx=0,pady=0)
         self.placeholder.bind('<Button-1>',lambda e:self.search.focus_set())
         self.forms={}
-        self.build_forms()
+        self.scale_panel()
         r.bind('<Escape>',self.escape)
         r.bind('<Control-f>',lambda _:self.search.focus_set() if self.search.winfo_ismapped() else None)
         r.bind('<Prior>',lambda _:self.scroll(-max(1,self.visible-1)) if self.listing.winfo_ismapped() else None)
         r.bind('<Next>',lambda _:self.scroll(max(1,self.visible-1)) if self.listing.winfo_ismapped() else None)
 
     def preferences(self):
-        return dict(geometry=geometry(WIDTH,self.height,*self.panel_position),
+        return dict(geometry=geometry(*self.panel_size,*self.panel_position),
+                    panel_anchor=self.panel_screen.anchor(*self.panel_position),
+                    hud_anchor=self.hud_anchor,keep_separate=self.keep_separate,
+                    panel_scale=self.panel_scale,hud_scale=self.hud_scale,
                     hud_side=self.side.get(),hud_opacity=self.opacity.get(),
                     auto_hud=self.auto_hud.get(),shop_only=self.shop_only.get(),
                     highlight_shop=self.highlight_shop.get(),obs_enabled=self.obs_enabled.get())
 
     def start_drag(self,event):
+        if self.mode=='panel' and self.header.hit(event):
+            return
+        if self.mode=='hud' and not self.placing_hud:
+            return
         self.drag=(event.x_root-self.root.winfo_x(),event.y_root-self.root.winfo_y())
 
     def move_panel(self,event):
         if self.drag:
-            self.panel_position=self.keep_on_screen(event.x_root-self.drag[0],event.y_root-self.drag[1])
-            self.root.geometry(geometry(WIDTH,self.height,*self.panel_position))
+            # Keep the mouse grab across monitor edges. Clamp only on release.
+            x,y=event.x_root-self.drag[0],event.y_root-self.drag[1]
+            self.root.geometry(f'+{x}+{y}')
 
-    def stop_drag(self,_):
+    def stop_drag(self,event):
+        if not self.drag:
+            return
+        screen=at_point(self.screens,event.x_root,event.y_root)
+        dx,dy=self.drag
         self.drag=None
+        if self.placing_hud:
+            zoom=self.free_hud_scale(screen)
+            ratio=zoom/self.hud.zoom
+            x,y=screen.clamp(event.x_root-dx*ratio,event.y_root-dy*ratio,
+                             round(244*zoom),round(44*zoom))
+            self.hud_anchor=screen.anchor(x,y)
+            self.dock_choice.set('自定义')
+            self.placing_hud=False
+            self.show('hud')
+        else:
+            ratio=screen.panel_scale(self.panel_scale)/self.zoom
+            self.apply_panel(screen,(event.x_root-dx*ratio,event.y_root-dy*ratio))
+        self.app.save_preferences()
+
+    def place_hud(self):
+        self.placing_hud=True
+        self.show('hud')
+        self.root.focus_set()
 
     def hud_suppressed(self):
+        if self.placing_hud:
+            return False
         outside_game=self.app.live is not None and self.last_rect is not None and not self.game_active
         return outside_game or (self.shop_only.get() and not self.app.shop_visible)
 
     def show(self,mode):
+        self.drag=None
+        if mode!='hud':
+            self.placing_hud=False
+        passive=mode=='hud' and not self.placing_hud
         if self.app.obs:
             self.app.obs.dirty=True
         if mode=='hidden' and self.mode!='hidden':
             self.before_hide=self.mode
-        if mode=='hud' and self.mode=='panel' and self.root.focus_displayof():
+        if passive and self.mode=='panel' and self.root.focus_displayof():
             # Let Windows return input to the previous window when a control has focus.
             self.root.withdraw()
         self.mode=mode
         r=self.root
         if mode=='hidden' or (mode=='hud' and self.hud_suppressed()):
+            if passive:
+                set_click_through(r.winfo_id(),True)
             self.highlights.hide()
             r.withdraw()
             return
@@ -285,20 +459,20 @@ class OverlayView:
         if mode=='hud':
             self.panel.place_forget()
             r.attributes('-alpha',max(65,min(99,self.opacity.get()))/100)
-            self.hud.place(x=1,y=1,relwidth=1,relheight=1,width=-2,height=-2)
             self.draw_hud()
         else:
             self.hud.place_forget()
-            r.geometry(geometry(WIDTH,self.height,*self.panel_position))
-            self.panel.place(x=1,y=1,relwidth=1,relheight=1,width=-2,height=-2)
+            r.geometry(geometry(*self.panel_size,*self.panel_position))
+            border=max(1,self.px(1))
+            self.panel.place(x=border,y=border,relwidth=1,relheight=1,width=-2*border,height=-2*border)
             r.attributes('-alpha',1.0)
             self.app.schedule()
         if r.state()=='withdrawn':
             r.update_idletasks()
-            set_click_through(r.winfo_id(),mode=='hud')
+            set_click_through(r.winfo_id(),passive)
             r.deiconify()
         r.update_idletasks()
-        set_click_through(r.winfo_id(),mode=='hud')
+        set_click_through(r.winfo_id(),passive)
 
     def follow_game(self,rect):
         changed=bool(rect)!=self.game_active
@@ -311,7 +485,7 @@ class OverlayView:
         elif changed:
             self.app.shop_capture=None
             self.highlights.hide()
-        if changed and rect and self.auto_hud.get() and self.mode=='panel':
+        if changed and rect and self.mode=='panel' and not self.drag and self.wants_hud(rect):
             self.show('hud')
         elif (moved or changed) and self.mode=='hud':
             self.render()
@@ -319,6 +493,9 @@ class OverlayView:
             self.sync_highlights()
 
     def escape(self,_=None):
+        if self.placing_hud:
+            self.show('panel')
+            return
         if self.mode!='panel':
             return
         if self.detail:
@@ -356,13 +533,15 @@ class OverlayView:
         elif self.page in ('pool','heroes'):
             text='搜索英雄' if self.page=='heroes' else '搜索'+self.tab
             self.placeholder.configure(text=text)
-            self.placeholder.place(x=46,y=self.search_y+7)
+            self.place(self.placeholder,x=46,y=self.search_y+7)
             self.placeholder.lift()
 
     def fit(self,text,width,size=13,bold=False):
-        key=(size,bold)
+        zoom=self._hud_text_zoom or self.zoom
+        key=(round(size*zoom),bold)
+        width=round(width*zoom)
         if key not in self._fonts:
-            self._fonts[key]=tkfont.Font(root=self.root,family=FONT,size=-size,weight='bold' if bold else 'normal')
+            self._fonts[key]=tkfont.Font(root=self.root,family=FONT,size=-key[0],weight='bold' if bold else 'normal')
         font=self._fonts[key]
         if font.measure(text)<=width:
             return text
@@ -374,18 +553,19 @@ class OverlayView:
         if isinstance(surface,SvgCanvas):
             surface.icon(ASSETS/(key+'.png'),x,y,w,h)
             return
-        cache_key=(key,w,h)
+        dims=(surface.px(w),surface.px(h))
+        cache_key=(key,*dims)
         if cache_key not in self._images:
             path=(ASSETS.parent/'branding/midway.png' if key=='__brand' else ASSETS/(key+'.png'))
             if path.is_file():
                 with Image.open(path) as original:
-                    icon=ImageOps.fit(original.convert('RGBA'),(w,h),Image.Resampling.LANCZOS)
+                    icon=ImageOps.fit(original.convert('RGBA'),dims,Image.Resampling.LANCZOS)
                 self._images[cache_key]=ImageTk.PhotoImage(icon,master=self.root)
             else:
                 self._images[cache_key]=None
         photo=self._images[cache_key]
         if photo:
-            surface.create_image(x,y,anchor='nw',image=photo)
+            surface.create_image(surface.px(x),surface.px(y),anchor='nw',image=photo)
         else:
             surface.glyph(x+w/2,y+h/2,'\ue734',ACCENT,15)
 
@@ -409,6 +589,8 @@ class OverlayView:
         connection,colour=self.connection_label()
         c.dot(130,22,colour)
         c.label(141,21,connection,12,colour)
+        c.zone(193,5,223,38,lambda:self.go('display'))
+        c.glyph(208,22,'\ue7f4',ACCENT if self.page=='display' else MUTED,15)
         c.zone(224,6,295,37,lambda:self.show('hud'),RAISED)
         c.glyph(240,22,'\ue8a7',ACCENT,14)
         c.label(254,21,'实战',13,ACCENT,bold=True)
@@ -505,15 +687,49 @@ class OverlayView:
                 c.label(w-9,y,f'+{extra}',11,MUTED,anchor='e')
         return 73+25*(shown-1)
 
+    def free_hud_scale(self, screen):
+        return screen.fit((244,248),self.hud_scale/100 or screen.auto)
+
+    def hud_layout(self, shop, *, obs=False):
+        rect=self.last_rect or self.screens[0].bounds
+        screen=anchor_screen(self.screens,self.hud_anchor)
+        if screen and not obs:
+            zoom=self.free_hud_scale(screen)
+            width,height=(244,248) if shop else (206,44)
+            pos=screen.restore(self.hud_anchor,(round(width*zoom),round(height*zoom)))
+            return width,height,*pos,zoom
+        # OBS is always relative to the game, even if the desktop HUD is on a different screen.
+        left,top,right,bottom=rect
+        w,h=right-left,bottom-top
+        screen=for_rect(self.screens,rect)
+        scale=self.hud_scale/100 or max(resolution_scale(w,h),screen.dpi/96)
+        zoom=min(scale,max(1,min(w/960,h/540)))
+        logical=(0,0,round(w/zoom),round(h/zoom))
+        width,height,x,y=hud_bounds(logical,self.side.get(),shop)
+        return width,height,left+round(x*zoom),top+round(y*zoom),zoom
+
     def draw_hud(self):
+        if self.drag:
+            return
         a=self.app
         c=self.hud
         c.clear()
-        rect=self.last_rect or (0,0,self.root.winfo_screenwidth(),self.root.winfo_screenheight())
         shop=bool(a.current_hero() and a.shop_visible)
-        width,height,x,y=hud_bounds(rect,self.side.get(),shop)
-        self.root.geometry(geometry(width,height,x,y))
-        self.paint_hud(c,width,height,shop)
+        width,height,x,y,zoom=self.hud_layout(shop)
+        c.zoom=zoom
+        border=max(1,c.px(1))
+        c.place(x=border,y=border,relwidth=1,relheight=1,width=-2*border,height=-2*border)
+        c.configure(cursor='fleur' if self.placing_hud else '')
+        if self.placing_hud:
+            width,height=244,62
+            screen=at_point(self.screens,x,y)
+            x,y=screen.clamp(x,y,round(width*zoom),round(height*zoom))
+            c.glyph(22,29,'\ue7c2',MINT,18)
+            c.label(43,19,'拖到目标位置，松开保存',14,TEXT,bold=True)
+            c.label(43,42,'Esc 取消  ·  Ctrl + Alt + F9 返回',12,ACCENT)
+        else:
+            self.paint_hud(c,width,height,shop)
+        self.root.geometry(geometry(round(width*zoom),round(height*zoom),x,y))
 
     def obs_frame(self):
         # Never export desktop pixels, the interactive panel or the settings UI.
@@ -527,12 +743,21 @@ class OverlayView:
                 and self.highlights.current[0]==rect and a.shop_capture and a.parts_shelf()):
             for box,direct in self.highlights.current[1]:
                 draw_outline(c,box,direct)
-        width,height,x,y=hud_bounds(rect,self.side.get(),a.shop_visible)
-        c.begin_hud(x-rect[0],y-rect[1],width,height,max(65,min(99,self.opacity.get()))/100,BG,EDGE)
+        width,height,x,y,zoom=self.hud_layout(a.shop_visible,obs=True)
+        c.begin_hud(x-rect[0],y-rect[1],width,height,max(65,min(99,self.opacity.get()))/100,BG,EDGE,zoom)
+        c.zoom=zoom
         self.paint_hud(c,width,height,a.shop_visible)
         return c.finish()
 
     def paint_hud(self,c,width,height,shop):
+        # The desktop and the browser source can be on different monitors.
+        self._hud_text_zoom=c.zoom
+        try:
+            self._paint_hud(c,width,height,shop)
+        finally:
+            self._hud_text_zoom=None
+
+    def _paint_hud(self,c,width,height,shop):
         a=self.app
         w=width-2
         hero=a.current_hero()
@@ -761,6 +986,12 @@ class OverlayView:
         for name,form in self.forms.items():
             if name!=self.page:
                 form.place_forget()
+        if self.page=='display':
+            self.listing.place_forget()
+            self.search.place_forget()
+            self.placeholder.place_forget()
+            self.draw_display()
+            return
         if self.page in self.forms:
             self.listing.place_forget()
             self.search.place_forget()
@@ -784,7 +1015,7 @@ class OverlayView:
         end=307 if allow_watch else WIDTH-18
         c.create_rectangle(15,y,end,y+32,outline=EDGE,fill=PANEL)
         c.glyph(31,y+16,'\ue721',FAINT,13)
-        self.search.place(x=45,y=y+5,width=end-79,height=22)
+        self.place(self.search,x=45,y=y+5,width=end-79,height=22)
         self.search_hint()
         if self.query.get():
             c.zone(end-29,y+2,end-2,y+30,lambda:self.query.set(''),PANEL)
@@ -975,7 +1206,7 @@ class OverlayView:
             self.reveal_path=None
             self.max_offset=max(0,top-height)
         self.offset=min(self.offset,self.max_offset)
-        self.listing.place(x=0,y=y,width=WIDTH-2,height=height)
+        self.place(self.listing,x=0,y=y,width=WIDTH-2,height=height)
         self.draw_list()
 
     def wheel(self,event):
@@ -987,8 +1218,8 @@ class OverlayView:
         self.draw_list()
 
     def scroll_drag(self,event):
-        if event.x>406:
-            fraction=event.y/max(1,self.list_height)
+        if event.x>self.px(406):
+            fraction=event.y/max(1,self.px(self.list_height))
             self.offset=max(0,min(self.max_offset,round(fraction*self.max_offset)))
             self.draw_list()
 
@@ -1152,12 +1383,12 @@ class OverlayView:
         if node.scroll:
             text=('卷轴 ' if node.expandable else '仅差卷轴 ')+f'{node.scroll:,} 金'
             label=c.label(edge,top+12,text,11,GOLD,anchor='e')
-            edge=c.bbox(label)[0]-10
+            edge=c.bbox(label)[0]/c.zoom-10
         hint='在售' if source==part else ('查'+items[source]['name'] if source else '')
         if hint:
             hint=self.fit(hint,max(35,edge-x-115),11)
             label=c.label(edge,top+12,hint,11,MINT,anchor='e')
-            edge=c.bbox(label)[0]-6
+            edge=c.bbox(label)[0]/c.zoom-6
         name=self.fit(items[part]['name'],edge-x-34-(22 if suffix else 0),12)
         c.label(x+33,top+12,name+suffix,12,MINT if source else TEXT)
 
@@ -1248,21 +1479,76 @@ class OverlayView:
         else:
             c.label(16,157,description or kind,14,anchor='nw',width=380)
 
+    def draw_display(self):
+        c=self.body
+        screen=self.panel_screen
+        c.label(16,26,'显示与位置',18,bold=True)
+        self.back_button('返回',lambda:self.go('settings'))
+        def button(x,y,w,title,fn,selected=False):
+            c.zone(x,y,x+w,y+33,fn,'#393353' if selected else RAISED)
+            c.label(x+w/2,y+16,title,13,ACCENT if selected else TEXT,
+                    anchor='center',bold=selected)
+        def scale_row(y,title,target,value,zoom):
+            c.label(16,y,title,15,TEXT,bold=True)
+            text=f'{round(zoom*100)}%'
+            if value and abs(value-round(zoom*100))>1:
+                text=f'可用空间限制 · 实际 {text}'
+            elif not value:
+                text='自动 · '+text
+            c.label(406,y,text,13,MINT,anchor='e',bold=True)
+            for i,percent in enumerate(SCALES):
+                x=16+44*i
+                button(x,y+19,39,'自动' if not percent else str(percent),
+                       lambda n=percent:self.set_scale(target,n),percent==value)
+
+        scale_row(71,'面板缩放','panel',self.panel_scale,self.zoom)
+        scale_row(157,'实战小窗缩放','hud',self.hud_scale,self.hud_layout(False)[-1])
+        c.label(16,231,'单位为 %，自动模式按分辨率和 Windows 缩放调整。',12,MUTED)
+        c.rule(253,16,406)
+        c.label(16,281,'面板位置',15,bold=True)
+        w,h=screen.resolution
+        name='主屏' if screen.primary else f'副屏 {self.screens.index(screen)}'
+        c.label(406,281,f'{name}  ·  {w} × {h}',13,MINT,anchor='e',bold=True)
+        c.label(16,307,'按住左上角标题拖动，松开后自动记住位置。',13,MUTED)
+        if len(self.screens)>1:
+            button(16,329,190,'移到下一屏',self.next_screen)
+            button(215,329,191,'回到主屏',lambda:self.next_screen(True))
+        else:
+            button(16,329,390,'在主屏居中',lambda:self.next_screen(True))
+        c.zone(16,372,406,404,self.set_separate,PANEL)
+        c.glyph(34,388,'\ue73a' if self.keep_separate else '\ue739',MINT if self.keep_separate else MUTED,16)
+        c.label(52,388,'面板和游戏分屏时，保留大面板',13)
+        c.rule(421,16,406)
+        c.label(16,448,'实战小窗位置',15,bold=True)
+        target=anchor_screen(self.screens,self.hud_anchor)
+        if target:
+            note='自定义 · '+('主屏' if target.primary else f'副屏 {self.screens.index(target)}')
+        else:
+            note='跟随游戏 · '+self.side.get()
+        c.label(406,448,note,13,MINT,anchor='e',bold=True)
+        button(16,471,120,'靠左',lambda:self.dock_hud('左侧'),not target and self.side.get()=='左侧')
+        button(145,471,120,'靠右',lambda:self.dock_hud('右侧'),not target and self.side.get()=='右侧')
+        button(274,471,132,'拖动定位',self.place_hud,bool(target))
+        c.label(16,525,'拖动定位时可跨屏，松开后恢复鼠标穿透。',12,MUTED)
+        c.zone(16,541,168,573,self.reset_display)
+        c.label(16,557,'恢复默认缩放和位置',13,ACCENT)
+
     def build_forms(self):
         a=self.app
+        p=self.px
         for page in ('adjust','settings'):
             self.forms[page]=tk.Frame(self.body,bg=BG)
         edit=self.forms['adjust']
         options=self.forms['settings']
 
         def label(parent,text,y,x=0,colour=MUTED):
-            tk.Label(parent,text=text,bg=BG,fg=colour,font=(FONT,-13),anchor='w').place(x=x,y=y,height=24)
+            self.place(tk.Label(parent,text=text,bg=BG,fg=colour,font=(FONT,-p(13)),anchor='w'),x=x,y=y,height=24)
 
         def button(parent,text,cmd,x,y,w):
-            ttk.Button(parent,text=text,command=cmd).place(x=x,y=y,width=w,height=31)
+            self.place(ttk.Button(parent,text=text,command=cmd),x=x,y=y,width=w,height=31)
 
         def check(parent,text,var,y,x=0):
-            ttk.Checkbutton(parent,text=text,variable=var).place(x=x,y=y,height=26)
+            self.place(ttk.Checkbutton(parent,text=text,variable=var),x=x,y=y,height=26)
 
         for x,w,caption,var,choices in (
             (0,106,'金币',a.gold,None),(119,89,'运气',a.luck,None),
@@ -1273,26 +1559,28 @@ class OverlayView:
                 entry.bind('<<ComboboxSelected>>',a.change_stage)
             else:
                 entry=ttk.Entry(edit,textvariable=var)
-            entry.place(x=x,y=28,width=w,height=32)
+            self.place(entry,x=x,y=28,width=w,height=32)
         label(edit,'常规栏位',75)
-        ttk.Combobox(edit,textvariable=a.slots,values=[3,4],state='readonly').place(x=73,y=72,width=66,height=30)
+        self.place(ttk.Combobox(edit,textvariable=a.slots,values=[3,4],state='readonly'),x=73,y=72,width=66,height=30)
         button(edit,'下一后台',a.next_stage,258,72,131)
         check(edit,'按手动刷新估算',a.manual,116)
         check(edit,'已有「更多折扣」升级',a.extra_discount,116,172)
-        ttk.Label(edit,textvariable=a.luck_status,wraplength=382,style='Muted.TLabel').place(x=2,y=154)
+        self.place(ttk.Label(edit,textvariable=a.luck_status,wraplength=p(382),style='Muted.TLabel'),x=2,y=154)
         label(edit,'背包',208,colour=TEXT)
-        ttk.Label(edit,textvariable=a.inventory_label,style='Muted.TLabel').place(x=52,y=213)
+        self.place(ttk.Label(edit,textvariable=a.inventory_label,style='Muted.TLabel'),x=52,y=213)
         button(edit,'装备 / 修正',a.inventory_dialog,258,205,131)
         check(edit,'手动覆盖背包',a.manual_inventory,248)
-        ttk.Label(edit,textvariable=self.summary,wraplength=386,style='Muted.TLabel').place(x=2,y=285)
+        self.place(ttk.Label(edit,textvariable=self.summary,wraplength=p(386),style='Muted.TLabel'),x=2,y=285)
 
         check(options,'进游戏自动进入实战小窗',self.auto_hud,0)
-        ttk.Combobox(options,textvariable=self.side,values=['右侧','左侧'],state='readonly').place(x=289,y=0,width=100,height=30)
+        dock=ttk.Combobox(options,textvariable=self.dock_choice,values=['右侧','左侧'],state='readonly')
+        dock.bind('<<ComboboxSelected>>',lambda _:self.dock_hud(self.dock_choice.get()))
+        self.place(dock,x=289,y=0,width=100,height=30)
         label(options,'小窗不透明度',43)
-        tk.Scale(options,variable=self.opacity,from_=65,to=99,orient='horizontal',
-                 highlightthickness=0,bd=0,bg=BG,fg=MINT,troughcolor=EDGE,sliderlength=16,
-                 activebackground=ACCENT,showvalue=False).place(x=105,y=45,width=222,height=23)
-        ttk.Label(options,textvariable=self.opacity).place(x=339,y=46)
+        self.place(tk.Scale(options,variable=self.opacity,from_=65,to=99,orient='horizontal',
+                 highlightthickness=0,bd=0,bg=BG,fg=MINT,troughcolor=EDGE,sliderlength=p(16),width=p(15),
+                 activebackground=ACCENT,showvalue=False),x=105,y=45,width=222,height=23)
+        self.place(ttk.Label(options,textvariable=self.opacity),x=339,y=46)
         label(options,'%',43,363)
         check(options,'自动识别商店',a.auto_scan,82)
         button(options,'校准图标',a.calibrate_file,155,80,109)
@@ -1301,14 +1589,14 @@ class OverlayView:
         check(options,'仅在商店显示小窗',self.shop_only,128,197)
         check(options,'高亮商店中的关注成品和配件',self.highlight_shop,160)
         check(options,'OBS 透明叠加',self.obs_enabled,195)
-        ttk.Label(options,textvariable=self.obs_status,style='Muted.TLabel').place(x=145,y=199)
+        self.place(ttk.Label(options,textvariable=self.obs_status,style='Muted.TLabel'),x=145,y=199)
         button(options,'复制 OBS 地址',self.copy_obs_url,258,192,131)
-        ttk.Label(options,textvariable=self.connection,style='Muted.TLabel',wraplength=382).place(x=2,y=232)
+        self.place(ttk.Label(options,textvariable=self.connection,style='Muted.TLabel',wraplength=p(382)),x=2,y=232)
         button(options,'安装 GSI 配置',a.install_config,0,296,187)
         button(options,'复制启动参数',a.copy_flag,200,296,189)
-        ttk.Label(options,text='Steam 启动选项加入 -gamestateintegration 后重启游戏，使用窗口化或无边框模式。',
-                  wraplength=382,style='Muted.TLabel').place(x=2,y=335)
-        ttk.Label(options,textvariable=self.info,style='Muted.TLabel',wraplength=383).place(x=2,y=382)
+        self.place(ttk.Label(options,text='Steam 启动选项加入 -gamestateintegration 后重启游戏，使用窗口化或无边框模式。',
+                  wraplength=p(382),style='Muted.TLabel'),x=2,y=335)
+        self.place(ttk.Label(options,textvariable=self.info,style='Muted.TLabel',wraplength=p(383)),x=2,y=382)
 
     def copy_obs_url(self):
         self.root.clipboard_clear()
@@ -1332,12 +1620,13 @@ class OverlayView:
             c.zone(188,10,300,43,a.show_guide,PANEL)
             c.label(244,26,'查看引导',13,ACCENT,anchor='center')
         self.back_button('返回',lambda:self.go('pool' if a.current_hero() else 'heroes'))
-        c.zone(16,53,207,85,lambda:self.go('adjust'),RAISED if edit else PANEL)
-        c.zone(211,53,406,85,lambda:self.go('settings'),PANEL if edit else RAISED)
-        c.label(112,69,'局内数据',13,ACCENT if edit else MUTED,anchor='center')
-        c.label(308,69,'界面与接入',13,MUTED if edit else ACCENT,anchor='center')
+        for i,(name,page) in enumerate((('局内数据','adjust'),('界面与接入','settings'),('显示与位置','display'))):
+            x=16+i*131
+            active=self.page==page
+            c.zone(x,53,x+128,85,lambda p=page:self.go(p),RAISED if active else PANEL)
+            c.label(x+64,69,name,13,ACCENT if active else MUTED,anchor='center')
         frame=self.forms[self.page]
-        frame.place(x=16,y=102,width=391,height=self.height-180)
+        self.place(frame,x=16,y=102,width=391,height=self.height-180)
         self.summary.set('、'.join(a.data['items'].get(i,{}).get('name',i) for i in a.inventory or ())
                          or ('背包为空' if a.inventory==() else '等待游戏同步背包，或手动录入。'))
         self.update_connection()

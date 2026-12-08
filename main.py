@@ -114,6 +114,7 @@ class Overlay:
         self.last_shop_time = 0
         self.active_stage = None
         self.next_focus_check = 0
+        self.next_display_check = 0
         self.ranking_key = None
         self.watchlist = settings.get('watchlist',{})
         self.obs=None
@@ -357,7 +358,11 @@ class Overlay:
     def item_dialog(self,title,original,apply):
         win=tk.Toplevel(self.root)
         win.title(title)
-        win.geometry('560x420')
+        screen=self.view.panel_screen
+        zoom=screen.fit((560,420),self.view.zoom,margin=56)
+        w,h=round(560*zoom),round(420*zoom)
+        x,y=screen.center(w,h,caption=40)
+        win.geometry(f'{w}x{h}+{x}+{y}')
         win.configure(bg=BG)
         win.attributes('-topmost',True)
         layout=ttk.Frame(win,padding=12)
@@ -666,6 +671,9 @@ class Overlay:
             self.update_status()
 
         now=time.monotonic()
+        if now>=self.next_display_check and not self.guide_open:
+            self.next_display_check=now+2
+            self.view.refresh_displays()
         if self.shop_capture and now-self.last_shop_time>2.5:
             self.shop_capture=None
             self.schedule()
@@ -700,11 +708,14 @@ class Overlay:
             else:
                 self.view.show('hidden')
 
-    def close(self):
+    def save_preferences(self):
         self.settings.update(self.view.preferences(),luck=self.luck.get(),slots=self.slots.get(),
                              manual=self.manual.get(),extra_discount=self.extra_discount.get(),
                              auto_scan=self.auto_scan.get())
         write_settings(self.settings)
+
+    def close(self):
+        self.save_preferences()
         self.hotkeys.close()
         if self.obs:
             self.obs.close()

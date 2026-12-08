@@ -4,6 +4,7 @@ import tkinter as tk
 
 from PIL import Image, ImageTk, ImageOps
 
+from display_layout import at_point, monitors
 from overlay_ui import BG, PANEL, RAISED, EDGE, TEXT, MUTED, FAINT, ACCENT, MINT, GOLD, FONT, NUM
 
 ROOT = Path(__file__).resolve().parent
@@ -50,11 +51,12 @@ class Guide:
         if replay:
             win.transient(owner)
             win.attributes('-topmost',True)
-        sw,sh = win.winfo_screenwidth(),win.winfo_screenheight()
-        self.scale = min(max(1, win.winfo_fpixels('1i')/96),1.75,
-                         max(.5,(sw-40)/self.W),max(.5,(sh-100)/self.H))
+        screens=monitors(owner)
+        screen=at_point(screens,owner.winfo_x(),owner.winfo_y()) if replay else screens[0]
+        self.scale=screen.fit((self.W,self.H),screen.auto,margin=90)
         w,h=self.px(self.W),self.px(self.H)
-        win.geometry(f'{w}x{h}+{max(0,(sw-w)//2)}+{max(0,(sh-h-38)//2)}')
+        x,y=screen.center(w,h,caption=40)
+        win.geometry(f'{w}x{h}+{x}+{y}')
         self.c = tk.Canvas(win,bd=0,highlightthickness=0,bg=BG)
         self.c.pack(fill='both',expand=True)
         win.protocol('WM_DELETE_WINDOW',lambda:self.finish('start' if replay else 'exit'))

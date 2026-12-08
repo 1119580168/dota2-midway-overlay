@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 from main import Overlay
 from obs_source import BrowserOutput,BLANK
-from overlay_ui import TABS,hud_bounds
+from overlay_ui import TABS
 from roundocr import RoundReading
 from screen import Matcher
 import obs_install
@@ -62,8 +62,14 @@ class BrowserTests(unittest.TestCase):
             self.assertIn(expected,text)
         for private in ('z'*48,'127.0.0.1','界面与接入','C:/Users','商店记录'):
             self.assertNotIn(private,text)
-        _,_,x,y=hud_bounds((0,0,2560,1440),'右侧',True)
-        self.assertIn(f'translate({x} {y})',text)
+        # The native icons must not move when only the HUD is scaled.
+        marks=text.split('<g transform=',1)[0]
+        self.assertIn('#ffe06a',marks)
+        self.assertIn('#52ffcd',marks)
+        v.hud_scale=125
+        scaled=v.obs_frame().decode()
+        self.assertEqual(scaled.split('<g transform=',1)[0],marks)
+        self.assertIn('translate(2240 216) scale(1.25)',scaled)
         v.show('panel')
         v.go('settings')
         app.render()

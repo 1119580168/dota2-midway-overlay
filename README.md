@@ -4,7 +4,7 @@
 
 **作者　b站：普普通通的异邦人**　 · 　Windows x64　 · 　玩家制作
 
-[**下载 Windows x64 免安装版（36.2 MB）**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.0.0/MidwayOverlay-v1.0.0-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
+[**下载 Windows x64 免安装版 v1.1.0**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.1.0/MidwayOverlay-v1.1.0-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
 
 完整解压后进入 `MidwayOverlay` 文件夹，双击 `MidwayOverlay.exe`。首次启动可先试用离线演示。
 
@@ -14,10 +14,20 @@
 
 ## 下载与首次启动
 
-1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.0.0-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.0.0/MidwayOverlay-v1.0.0-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
+1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.1.0-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.1.0/MidwayOverlay-v1.1.0-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
 2. 首次打开会显示作者页和三步引导。可以跳过，也可以在最后一步试用离线演示。以后只在主动点击齿轮 →「查看引导」时显示。
 3. 需要同步游戏时，在引导或设置中点击「安装 GSI 配置」。在 Steam → Dota 2 → 属性 → 通用 → 启动选项中追加 `-gamestateintegration`，保留已有参数，再重启游戏。
 4. 选择无边框或窗口化模式。进入活动后，面板随英雄切换，也可以在未连接时选头像预览。
+
+## 4K 缩放与副屏
+
+点标题栏的**显示器图标**，或从齿轮打开「显示与位置」。面板和实战小窗可以分开调整，默认跟随分辨率和 Windows 缩放。4K 全屏游戏通常会自动使用 200%，也可手选 75% 至 250%。
+
+- **副屏常驻**　拖动左上角标题到副屏，或点击「移到下一屏」。默认勾选「面板和游戏分屏时，保留大面板」，切回游戏也能继续看完整物品池。
+- **移动实战小窗**　点「拖动定位」，把提示条拖到想放的位置。松开即保存并恢复鼠标穿透。点「靠左」或「靠右」可重新跟随游戏。
+- **找回窗口**　拔掉副屏后面板会回到主屏。缩放和位置随当前用户保存，升级时保留星标。
+
+<img src="docs/display.png" alt="显示与位置设置，可分别缩放面板和实战小窗，或将面板移到副屏" width="424">
 
 ## 常用操作
 
@@ -52,7 +62,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build_release.py
 ```
 
-只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.0.0/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
+只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.1.0/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
 
 ## 说明
 
