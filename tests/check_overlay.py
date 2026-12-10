@@ -13,7 +13,7 @@ from gsi import GsiReceiver, ROUTE, decode
 from main import Overlay
 from model import ShopModel
 from overlay_ui import hud_bounds, TABS
-from screen import Matcher, Recognition, OverlayHotkeys, ShopIcon
+from screen import DEFAULT_PROFILE, Matcher, Recognition, OverlayHotkeys, ShopIcon
 from roundocr import RoundOcr, RoundReading, parse_round
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +103,28 @@ class EstimateTests(unittest.TestCase):
                     self.assertEqual(plan.parts,tuple(recipe['parts']))
                     self.assertEqual(sum(plan.costs),plan.scroll_gold+sum(map(self.model.price,plan.basics)))
                     self.assertFalse(self.model.component_plan(key,recipe['parts'],index).parts)
+
+    def test_new_antique_eligibility_and_recipe_offers(self):
+        cases=(('item_dc_apex',31,3000),('item_dc_arcanists_armor',15,1500),
+               ('item_dc_vermillion_robe',10,1000),('item_dc_vindicators_axe',16,250))
+        for item,hero_count,cost in cases:
+            with self.subTest(item=item):
+                heroes={hero for hero,pool in DATA['heroes'].items() if item in pool['antique']}
+                self.assertEqual(len(heroes),hero_count)
+                self.assertIn('dawnbreaker',heroes)
+                record=DATA['items'][item]
+                self.assertTrue(record['antique'] and record['requiresOffer'])
+                for recipe in record['recipes']:
+                    self.assertEqual(recipe['scroll'],cost)
+                    offer=self.model._route(item,recipe['parts'],10000,10000,set(),set(),set(),set(),True)
+                    self.assertEqual(offer.remaining,cost)
+                    self.assertGreater(offer.weight,0)
+        self.assertIn('item_dc_arcanists_armor',DATA['heroes']['bex']['antique'])
+        self.assertNotIn('item_dc_vermillion_robe',DATA['heroes']['bex']['antique'])
+        self.assertNotIn('item_dc_vindicators_axe',DATA['heroes']['bex']['antique'])
+        for pool in DATA['heroes'].values():
+            self.assertNotIn('item_dc_vambrace',pool['antique'])
+            self.assertIn('item_dc_vambrace',self.model.intermediate(pool))
 
     def test_limited_probability_is_conditional(self):
         early = self.model.limited(1000,'1-1')
@@ -359,18 +381,21 @@ class DisplayTests(unittest.TestCase):
             v=app.view
             try:
                 hero='crystal_maiden'
-                item='item_dc_vambrace'
+                item='item_dc_apex'
                 app.hero.set(DATA['heroes'][hero]['name'])
                 app.watchlist={hero:DATA['heroes'][hero]['antique'][:]}
                 v.go('pool',TABS[1])
                 v.toggle_watch_filter()
                 app.render()
-                app.set_inventory(('item_null_talisman',),True)
+                app.set_inventory(('item_mystic_staff','item_null_talisman'),True)
                 app.render()
-                self.assertEqual(v.watch_rows[item].counts,{'item_null_talisman':1})
+                self.assertEqual(v.watch_rows[item].counts,{'item_dc_vambrace':1})
+                self.assertNotIn(item,v.route_targets().get('item_mystic_staff',()))
+                self.assertIn(item,v.route_targets()['item_dc_vambrace'])
                 v.cycle_watch_recipe(item)
                 app.render()
-                self.assertEqual(v.watch_rows[item].counts,{'item_wraith_band':2})
+                self.assertEqual(v.watch_rows[item].counts,{'item_dc_vambrace':1,'item_eagle':1})
+                self.assertIn(item,v.route_targets()['item_eagle'])
                 v.cycle_watch_recipe(item)
                 v.cycle_watch_recipe(item)
                 self.assertNotIn((hero,item),v.recipe_choices)
@@ -450,6 +475,25 @@ class DisplayTests(unittest.TestCase):
 
 
 class AcquisitionTests(unittest.TestCase):
+    def test_new_antique_icons_match_in_the_dawnbreaker_shop(self):
+        hero=DATA['heroes']['dawnbreaker']
+        candidates=hero['normal']+hero['antique']+ShopModel(DATA).intermediate(hero)
+        matcher=Matcher(ROOT/'assets',DATA['items'],DATA)
+        for shelf in (('item_dc_apex','item_dc_arcanists_armor','item_dc_vermillion_robe'),
+                      ('item_dc_vindicators_axe','item_dc_vambrace','item_radiance')):
+            for width in (960,3840):
+                with self.subTest(shelf=shelf,width=width):
+                    height=width*9//16
+                    frame=Image.new('RGBA',(width,height),(15,12,20,255))
+                    for item,(cx,cy,size) in zip(shelf,DEFAULT_PROFILE):
+                        size=round(width*size)
+                        h=round(size*.68)
+                        with Image.open(ROOT/'assets'/(item+'.png')) as source:
+                            icon=source.convert('RGBA').resize((size,h),Image.Resampling.LANCZOS)
+                        frame.alpha_composite(icon,(round(cx*width-size/2),round(cy*height-h/2)))
+                    seen=matcher.scan(frame.convert('RGB'),None,candidates)
+                    self.assertEqual(seen.items,shelf)
+
     def test_visible_components_keep_physical_column_and_variable_row_heights(self):
         hero=DATA['heroes']['lina']
         candidates=hero['normal']+hero['antique']+ShopModel(DATA).intermediate(hero)

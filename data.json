@@ -1,6 +1,6 @@
 {
-  "client": 7010,
-  "build": 27160998,
+  "client": 7022,
+  "build": 27275492,
   "affixClient": 7004,
   "heroes": {
     "arc_warden": {
@@ -20,8 +20,8 @@
         "item_swift_blink",
         "item_skadi",
         "item_manta",
-        "item_bloodthorn",
-        "item_greater_crit"
+        "item_greater_crit",
+        "item_starforge"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -34,7 +34,8 @@
         "item_dc_paladin_sword",
         "item_dc_trident",
         "item_dc_khanda",
-        "item_watchers_gaze"
+        "item_watchers_gaze",
+        "item_dc_apex"
       ],
       "relic": [
         "item_dark_carnival_relic_gatling_core",
@@ -50,14 +51,13 @@
         "item_dark_carnival_relic_fatal_bonds",
         "item_dark_carnival_relic_caustic_finale",
         "item_dark_carnival_relic_side_gunner",
-        "item_dark_carnival_relic_tailwind",
         "item_dark_carnival_relic_frostbite_skull",
-        "item_dark_carnival_relic_old_pebble"
+        "item_dark_carnival_relic_old_pebble",
+        "item_dark_carnival_relic_deploy_turrets"
       ],
       "flex": [
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
-        "item_dark_carnival_relic_deploy_turrets",
         "item_dark_carnival_relic_shukuchi",
         "item_dark_carnival_relic_tag_team",
         "item_dark_carnival_relic_unicycle",
@@ -66,27 +66,23 @@
         "item_dark_carnival_relic_clasureme_cloak",
         "item_dark_carnival_relic_death_ward",
         "item_dark_carnival_relic_proximity_mine",
-        "item_dark_carnival_relic_gorgons_gem",
         "item_dark_carnival_relic_chaotic_sacrifice",
         "item_dark_carnival_relic_spectral_prowlers",
         "item_dark_carnival_relic_strygwyrs_tooth",
         "item_dark_carnival_relic_moon_glaive",
-        "item_dark_carnival_relic_tether"
+        "item_dark_carnival_relic_tether",
+        "item_dark_carnival_relic_tailwind"
       ]
     },
     "axe": {
       "name": "斧王",
       "normal": [
-        "item_crimson_guard",
-        "item_pipe",
         "item_shivas_guard",
         "item_assault",
         "item_black_king_bar",
         "item_overwhelming_blink",
         "item_sange_and_yasha",
         "item_harpoon",
-        "item_consecrated_wraps",
-        "item_radiance",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
@@ -103,7 +99,10 @@
         "item_dc_giants_ring",
         "item_dc_spell_prism",
         "item_dc_timeless_relic",
-        "item_dc_minotaur_horn"
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -145,6 +144,79 @@
         "item_dark_carnival_relic_unicycle"
       ]
     },
+    "bex": {
+      "name": "贝格至友",
+      "normal": [
+        "item_guardian_greaves",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_shivas_guard",
+        "item_arcane_blink",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_black_king_bar",
+        "item_assault",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_dc_boots_of_bearing",
+        "item_ristuls_devotion",
+        "item_starforge",
+        "item_radiance"
+      ],
+      "antique": [
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_havoc_hammer",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_trickster_cloak",
+        "item_dc_force_boots",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_treads_of_ermacor",
+        "item_dc_devils_will",
+        "item_dc_trident"
+      ],
+      "relic": [
+        "item_dark_carnival_relic_bloated_bilesac",
+        "item_dark_carnival_relic_fertile_wraps",
+        "item_dark_carnival_relic_curse_whistle",
+        "item_dark_carnival_relic_engorgers_orb",
+        "item_dark_carnival_relic_oyo_malt_draught",
+        "item_dark_carnival_relic_stormcrafters_armor",
+        "item_dark_carnival_relic_trample_hooves",
+        "item_dark_carnival_relic_chaotic_sacrifice",
+        "item_dark_carnival_relic_frostbite_skull",
+        "item_dark_carnival_relic_wisp_spirits",
+        "item_dark_carnival_relic_arcane_bolt",
+        "item_dark_carnival_relic_veil_of_avernus",
+        "item_dark_carnival_relic_proximity_mine",
+        "item_dark_carnival_relic_deploy_turrets",
+        "item_dark_carnival_relic_shadow_wave",
+        "item_dark_carnival_relic_death_ward"
+      ],
+      "flex": [
+        "item_dark_carnival_relic_shopkeepers_favor",
+        "item_dark_carnival_relic_goblins_greed",
+        "item_dark_carnival_relic_strygwyrs_tooth",
+        "item_dark_carnival_relic_admirals_cutlass",
+        "item_dark_carnival_relic_dark_rift_scythe",
+        "item_dark_carnival_relic_wild_raptors",
+        "item_dark_carnival_relic_nishai_totem",
+        "item_dark_carnival_relic_runic_infusion",
+        "item_dark_carnival_relic_clasureme_cloak",
+        "item_dark_carnival_relic_gorgons_gem",
+        "item_dark_carnival_relic_overload",
+        "item_dark_carnival_relic_healing_ward",
+        "item_dark_carnival_relic_supernova",
+        "item_dark_carnival_relic_unicycle",
+        "item_dark_carnival_relic_holy_persuasion",
+        "item_dark_carnival_relic_bone_guard",
+        "item_dark_carnival_relic_aggrons_lucky_tibia"
+      ]
+    },
     "crystal_maiden": {
       "name": "水晶室女",
       "normal": [
@@ -158,11 +230,11 @@
         "item_arcane_blink",
         "item_wind_waker",
         "item_gungir",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_black_king_bar",
-        "item_caduceus"
+        "item_caduceus",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -172,9 +244,10 @@
         "item_dc_timeless_relic",
         "item_dc_spell_prism",
         "item_dc_paladin_sword",
-        "item_dc_vambrace",
         "item_dc_force_boots",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_clasureme_cloak",
@@ -198,7 +271,6 @@
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
         "item_dark_carnival_relic_strygwyrs_tooth",
-        "item_dark_carnival_relic_side_gunner",
         "item_dark_carnival_relic_tether",
         "item_dark_carnival_relic_holy_persuasion",
         "item_dark_carnival_relic_proximity_mine",
@@ -231,8 +303,8 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_dc_boots_of_bearing",
-        "item_consecrated_wraps",
-        "item_ristuls_devotion"
+        "item_ristuls_devotion",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -243,9 +315,11 @@
         "item_dc_giants_ring",
         "item_dc_spell_prism",
         "item_dc_trickster_cloak",
-        "item_dc_vambrace",
         "item_dc_force_boots",
-        "item_dc_minotaur_horn"
+        "item_dc_minotaur_horn",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_treads_of_ermacor"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -285,26 +359,95 @@
         "item_dark_carnival_relic_unicycle"
       ]
     },
+    "dawnbreaker": {
+      "name": "破晓辰星",
+      "normal": [
+        "item_desolator",
+        "item_black_king_bar",
+        "item_greater_crit",
+        "item_assault",
+        "item_guardian_greaves",
+        "item_shivas_guard",
+        "item_overwhelming_blink",
+        "item_harpoon",
+        "item_sange_and_yasha",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_satanic",
+        "item_berserkers_sabatons",
+        "item_ristuls_devotion"
+      ],
+      "antique": [
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_timeless_relic",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
+      ],
+      "relic": [
+        "item_dark_carnival_relic_gleaming_hammer",
+        "item_dark_carnival_relic_pulsar_explosion",
+        "item_dark_carnival_relic_solar_battery",
+        "item_dark_carnival_relic_oyo_malt_draught",
+        "item_dark_carnival_relic_tether",
+        "item_dark_carnival_relic_trample_hooves",
+        "item_dark_carnival_relic_wild_raptors",
+        "item_dark_carnival_relic_veil_of_avernus",
+        "item_dark_carnival_relic_old_pebble",
+        "item_dark_carnival_relic_dark_rift_scythe",
+        "item_dark_carnival_relic_bristleback",
+        "item_dark_carnival_relic_shadow_wave",
+        "item_dark_carnival_relic_counter_helix",
+        "item_dark_carnival_relic_nishai_totem",
+        "item_dark_carnival_relic_sunward_armor",
+        "item_dark_carnival_relic_fire_remnant"
+      ],
+      "flex": [
+        "item_dark_carnival_relic_shopkeepers_favor",
+        "item_dark_carnival_relic_goblins_greed",
+        "item_dark_carnival_relic_strygwyrs_tooth",
+        "item_dark_carnival_relic_admirals_cutlass",
+        "item_dark_carnival_relic_froglings",
+        "item_dark_carnival_relic_proximity_mine",
+        "item_dark_carnival_relic_deploy_turrets",
+        "item_dark_carnival_relic_wisp_spirits",
+        "item_dark_carnival_relic_caustic_finale",
+        "item_dark_carnival_relic_purification",
+        "item_dark_carnival_relic_arcane_bolt",
+        "item_dark_carnival_relic_gummy_vitamin",
+        "item_dark_carnival_relic_aggrons_lucky_tibia",
+        "item_dark_carnival_relic_supernova",
+        "item_dark_carnival_relic_whirling_death",
+        "item_dark_carnival_relic_juxtapose",
+        "item_dark_carnival_relic_unicycle",
+        "item_dark_carnival_relic_runic_infusion",
+        "item_dark_carnival_relic_berserkers_blood",
+        "item_dark_carnival_relic_tag_team"
+      ]
+    },
     "dazzle": {
       "name": "戴泽",
       "normal": [
         "item_dc_boots_of_bearing",
         "item_guardian_greaves",
-        "item_kaya_and_sange",
         "item_octarine_core",
         "item_wind_waker",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_black_king_bar",
         "item_caduceus",
-        "item_desolator",
         "item_greater_crit",
         "item_arcane_blink",
         "item_hurricane_pike",
-        "item_moon_shard",
-        "item_monkey_king_bar",
-        "item_null_talisman"
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -313,7 +456,12 @@
         "item_dc_timeless_relic",
         "item_dc_spell_prism",
         "item_dc_force_boots",
-        "item_dc_telescope"
+        "item_dc_telescope",
+        "item_dc_trident",
+        "item_watchers_gaze",
+        "item_treads_of_ermacor",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_clasureme_cloak",
@@ -375,7 +523,8 @@
         "item_black_king_bar",
         "item_aghanims_shard",
         "item_wind_waker",
-        "item_berserkers_sabatons"
+        "item_berserkers_sabatons",
+        "item_starforge"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -385,7 +534,9 @@
         "item_dc_spell_prism",
         "item_dc_elven_tunic",
         "item_slippers_of_the_abyss",
-        "item_dc_princes_knife"
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -444,7 +595,8 @@
         "item_gungir",
         "item_black_king_bar",
         "item_aghanims_shard",
-        "item_caduceus"
+        "item_caduceus",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -458,7 +610,8 @@
         "item_dc_spell_prism",
         "item_dc_force_boots",
         "item_dc_princes_knife",
-        "item_dc_khanda"
+        "item_dc_khanda",
+        "item_dc_apex"
       ],
       "relic": [
         "item_dark_carnival_relic_gummy_vitamin",
@@ -517,7 +670,8 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_black_king_bar",
-        "item_caduceus"
+        "item_caduceus",
+        "item_starforge"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -529,7 +683,8 @@
         "item_dc_spell_prism",
         "item_dc_force_boots",
         "item_dc_trident",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex"
       ],
       "relic": [
         "item_dark_carnival_relic_aggrons_lucky_tibia",
@@ -575,18 +730,16 @@
         "item_guardian_greaves",
         "item_octarine_core",
         "item_wind_waker",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_black_king_bar",
         "item_arcane_blink",
-        "item_null_talisman",
         "item_crellas_crozier",
         "item_ristuls_devotion",
         "item_bloodstone",
-        "item_pipe",
         "item_shivas_guard",
-        "item_gungir"
+        "item_gungir",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -598,7 +751,9 @@
         "item_dc_telescope",
         "item_dc_trident",
         "item_dc_paladin_sword",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_celestial_saddle",
@@ -669,7 +824,9 @@
         "item_dc_paladin_sword",
         "item_dc_spell_prism",
         "item_dc_princes_knife",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -719,7 +876,6 @@
         "item_greater_crit",
         "item_black_king_bar",
         "item_shivas_guard",
-        "item_crimson_guard",
         "item_assault",
         "item_satanic",
         "item_skadi",
@@ -741,7 +897,9 @@
         "item_dc_spell_prism",
         "item_slippers_of_the_abyss",
         "item_watchers_gaze",
-        "item_dc_minotaur_horn"
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -786,9 +944,6 @@
       "normal": [
         "item_dc_boots_of_bearing",
         "item_guardian_greaves",
-        "item_pipe",
-        "item_consecrated_wraps",
-        "item_crimson_guard",
         "item_kaya_and_sange",
         "item_shivas_guard",
         "item_octarine_core",
@@ -799,7 +954,8 @@
         "item_aghanims_shard",
         "item_caduceus",
         "item_bloodstone",
-        "item_ristuls_devotion"
+        "item_ristuls_devotion",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -812,7 +968,10 @@
         "item_dc_giants_ring",
         "item_dc_spell_prism",
         "item_dc_force_boots",
-        "item_dc_khanda"
+        "item_dc_khanda",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -864,10 +1023,7 @@
         "item_satanic",
         "item_bfury",
         "item_black_king_bar",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
-        "item_crimson_guard",
-        "item_radiance",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
         "item_butterfly",
@@ -883,7 +1039,11 @@
         "item_dc_paladin_sword",
         "item_dc_giants_ring",
         "item_dc_spell_prism",
-        "item_dc_minotaur_horn"
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -944,7 +1104,8 @@
         "item_gungir",
         "item_ultimate_scepter",
         "item_black_king_bar",
-        "item_aghanims_shard"
+        "item_aghanims_shard",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -959,7 +1120,9 @@
         "item_dc_spell_prism",
         "item_dc_force_boots",
         "item_dc_khanda",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1009,8 +1172,6 @@
         "item_moon_shard",
         "item_sange_and_yasha",
         "item_harpoon",
-        "item_consecrated_wraps",
-        "item_radiance",
         "item_octarine_core",
         "item_overwhelming_blink",
         "item_wind_waker",
@@ -1029,7 +1190,11 @@
         "item_dc_spell_prism",
         "item_dc_penta_edged_sword",
         "item_dc_minotaur_horn",
-        "item_dc_princes_knife"
+        "item_dc_princes_knife",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -1067,22 +1232,19 @@
         "item_dark_carnival_relic_eldwurms_heart",
         "item_dark_carnival_relic_kraken_shell",
         "item_dark_carnival_relic_whirling_death",
-        "item_dark_carnival_relic_unicycle"
+        "item_dark_carnival_relic_unicycle",
+        "item_dark_carnival_relic_tag_team"
       ]
     },
     "mars": {
       "name": "玛尔斯",
       "normal": [
-        "item_crimson_guard",
-        "item_pipe",
         "item_shivas_guard",
         "item_assault",
         "item_black_king_bar",
         "item_overwhelming_blink",
         "item_sange_and_yasha",
         "item_harpoon",
-        "item_consecrated_wraps",
-        "item_radiance",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
@@ -1099,7 +1261,10 @@
         "item_dc_giants_ring",
         "item_dc_spell_prism",
         "item_dc_timeless_relic",
-        "item_dc_minotaur_horn"
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -1132,7 +1297,7 @@
         "item_dark_carnival_relic_wisp_spirits",
         "item_dark_carnival_relic_caustic_finale",
         "item_dark_carnival_relic_purification",
-        "item_dark_carnival_relic_arcane_bolt",
+        "item_dark_carnival_relic_tag_team",
         "item_dark_carnival_relic_gummy_vitamin",
         "item_dark_carnival_relic_aggrons_lucky_tibia",
         "item_dark_carnival_relic_supernova",
@@ -1158,7 +1323,8 @@
         "item_ultimate_scepter",
         "item_black_king_bar",
         "item_aghanims_shard",
-        "item_wind_waker"
+        "item_wind_waker",
+        "item_starforge"
       ],
       "antique": [
         "item_slippers_of_the_abyss",
@@ -1170,7 +1336,9 @@
         "item_dc_timeless_relic",
         "item_dc_spell_prism",
         "item_dc_force_boots",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1227,7 +1395,8 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_caduceus",
-        "item_crellas_crozier"
+        "item_crellas_crozier",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -1239,7 +1408,9 @@
         "item_dc_timeless_relic",
         "item_dc_spell_prism",
         "item_slippers_of_the_abyss",
-        "item_dc_princes_knife"
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1285,7 +1456,6 @@
         "item_guardian_greaves",
         "item_octarine_core",
         "item_wind_waker",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_black_king_bar",
@@ -1294,7 +1464,8 @@
         "item_ethereal_blade",
         "item_crellas_crozier",
         "item_bloodstone",
-        "item_shivas_guard"
+        "item_shivas_guard",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -1307,7 +1478,9 @@
         "item_dc_trident",
         "item_dc_khanda",
         "item_dc_paladin_sword",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_wheel_of_fortune",
@@ -1352,8 +1525,6 @@
         "item_guardian_greaves",
         "item_arcane_blink",
         "item_overwhelming_blink",
-        "item_pipe",
-        "item_crimson_guard",
         "item_kaya_and_sange",
         "item_crellas_crozier",
         "item_shivas_guard",
@@ -1362,9 +1533,9 @@
         "item_assault",
         "item_wind_waker",
         "item_ultimate_scepter",
-        "item_consecrated_wraps",
         "item_black_king_bar",
-        "item_aghanims_shard"
+        "item_aghanims_shard",
+        "item_starforge"
       ],
       "antique": [
         "item_necronomicon_4",
@@ -1376,7 +1547,10 @@
         "item_dc_spell_prism",
         "item_dc_force_boots",
         "item_dc_minotaur_horn",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -1432,7 +1606,8 @@
         "item_aghanims_shard",
         "item_satanic",
         "item_caduceus",
-        "item_mjollnir"
+        "item_mjollnir",
+        "item_starforge"
       ],
       "antique": [
         "item_slippers_of_the_abyss",
@@ -1448,7 +1623,9 @@
         "item_dc_spell_prism",
         "item_wand_of_the_brine",
         "item_dc_ballista",
-        "item_dc_force_boots"
+        "item_dc_force_boots",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1517,7 +1694,9 @@
         "item_dc_timeless_relic",
         "item_dc_spell_prism",
         "item_dc_telescope",
-        "item_dc_khanda"
+        "item_dc_khanda",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1559,21 +1738,17 @@
     "spirit_breaker": {
       "name": "裂魂人",
       "normal": [
-        "item_crimson_guard",
-        "item_pipe",
         "item_shivas_guard",
         "item_assault",
         "item_black_king_bar",
         "item_overwhelming_blink",
-        "item_consecrated_wraps",
-        "item_radiance",
         "item_wind_waker",
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
         "item_ristuls_devotion",
         "item_octarine_core",
-        "item_bracer"
+        "item_starforge"
       ],
       "antique": [
         "item_slippers_of_the_abyss",
@@ -1586,7 +1761,11 @@
         "item_dc_trickster_cloak",
         "item_dc_havoc_hammer",
         "item_dc_timeless_relic",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_oyo_malt_draught",
@@ -1604,13 +1783,12 @@
         "item_dark_carnival_relic_proximity_mine",
         "item_dark_carnival_relic_trample_hooves",
         "item_dark_carnival_relic_jaw_of_the_vile",
-        "item_dark_carnival_relic_admirals_cutlass"
+        "item_dark_carnival_relic_caustic_finale"
       ],
       "flex": [
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
         "item_dark_carnival_relic_strygwyrs_tooth",
-        "item_dark_carnival_relic_dark_rift_scythe",
         "item_dark_carnival_relic_aggrons_lucky_tibia",
         "item_dark_carnival_relic_supernova",
         "item_dark_carnival_relic_spectral_prowlers",
@@ -1621,7 +1799,8 @@
         "item_dark_carnival_relic_death_ward",
         "item_dark_carnival_relic_sun_beam",
         "item_dark_carnival_relic_runic_infusion",
-        "item_dark_carnival_relic_unicycle"
+        "item_dark_carnival_relic_unicycle",
+        "item_dark_carnival_relic_admirals_cutlass"
       ]
     },
     "techies": {
@@ -1630,18 +1809,17 @@
         "item_crellas_crozier",
         "item_shivas_guard",
         "item_arcane_blink",
-        "item_consecrated_wraps",
         "item_ultimate_scepter",
         "item_guardian_greaves",
         "item_bloodstone",
         "item_wind_waker",
-        "item_null_talisman",
         "item_gungir",
         "item_octarine_core",
         "item_black_king_bar",
         "item_aghanims_shard",
         "item_caduceus",
-        "item_dc_boots_of_bearing"
+        "item_dc_boots_of_bearing",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -1654,7 +1832,9 @@
         "item_dc_force_boots",
         "item_dc_trident",
         "item_dc_giants_ring",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
       ],
       "relic": [
         "item_dark_carnival_relic_clasureme_cloak",
@@ -1678,7 +1858,6 @@
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
         "item_dark_carnival_relic_strygwyrs_tooth",
-        "item_dark_carnival_relic_side_gunner",
         "item_dark_carnival_relic_aggrons_lucky_tibia",
         "item_dark_carnival_relic_nishai_totem",
         "item_dark_carnival_relic_tether",
@@ -1724,7 +1903,9 @@
         "item_slippers_of_the_abyss",
         "item_dc_elven_tunic",
         "item_watchers_gaze",
-        "item_dc_ballista"
+        "item_dc_ballista",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1783,7 +1964,6 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
-        "item_hydras_breath",
         "item_falcon_blade",
         "item_wind_waker",
         "item_ristuls_devotion"
@@ -1796,7 +1976,9 @@
         "item_dc_giants_ring",
         "item_slippers_of_the_abyss",
         "item_dc_elven_tunic",
-        "item_watchers_gaze"
+        "item_watchers_gaze",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_rampage_paws",
@@ -1833,7 +2015,8 @@
         "item_dark_carnival_relic_moon_glaive",
         "item_dark_carnival_relic_side_gunner",
         "item_dark_carnival_relic_clasureme_cloak",
-        "item_dark_carnival_relic_spectral_prowlers"
+        "item_dark_carnival_relic_spectral_prowlers",
+        "item_dark_carnival_relic_tag_team"
       ]
     },
     "venomancer": {
@@ -1847,13 +2030,13 @@
         "item_bloodstone",
         "item_gungir",
         "item_wind_waker",
-        "item_radiance",
         "item_hydras_breath",
         "item_ultimate_scepter",
         "item_black_king_bar",
         "item_aghanims_shard",
         "item_falcon_blade",
-        "item_devastator"
+        "item_devastator",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -1867,7 +2050,10 @@
         "item_slippers_of_the_abyss",
         "item_dc_ballista",
         "item_dc_force_boots",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_tether",
@@ -1925,7 +2111,8 @@
         "item_gungir",
         "item_ultimate_scepter",
         "item_aghanims_shard",
-        "item_black_king_bar"
+        "item_black_king_bar",
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -1938,7 +2125,9 @@
         "item_dc_spell_prism",
         "item_dc_princes_knife",
         "item_dc_trident",
-        "item_dc_devils_will"
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1992,12 +2181,11 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_swift_blink",
-        "item_gungir",
-        "item_bloodthorn",
         "item_moon_shard",
         "item_hydras_breath",
         "item_skadi",
-        "item_wind_waker"
+        "item_wind_waker",
+        "item_starforge"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -2005,10 +2193,12 @@
         "item_dc_trickster_cloak",
         "item_dc_spell_prism",
         "item_dc_paladin_sword",
-        "item_slippers_of_the_abyss",
         "item_watchers_gaze",
         "item_dc_trident",
-        "item_dc_princes_knife"
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe",
+        "item_dc_elven_tunic"
       ],
       "relic": [
         "item_dark_carnival_relic_sunbreeze_twine",
@@ -2036,7 +2226,6 @@
         "item_dark_carnival_relic_deploy_turrets",
         "item_dark_carnival_relic_holy_persuasion",
         "item_dark_carnival_relic_wild_raptors",
-        "item_dark_carnival_relic_tether",
         "item_dark_carnival_relic_gummy_vitamin",
         "item_dark_carnival_relic_death_ward",
         "item_dark_carnival_relic_stormcrafters_armor",
@@ -2257,21 +2446,6 @@
         }
       ]
     },
-    "item_bloodthorn": {
-      "name": "血棘",
-      "cost": 6250,
-      "texture": "bloodthorn",
-      "recipes": [
-        {
-          "parts": [
-            "item_orchid",
-            "item_oblivion_staff"
-          ],
-          "scroll": 1350,
-          "recipe": "item_recipe_bloodthorn"
-        }
-      ]
-    },
     "item_greater_crit": {
       "name": "代达罗斯之殇",
       "cost": 5200,
@@ -2284,6 +2458,21 @@
           ],
           "scroll": 1000,
           "recipe": "item_recipe_greater_crit"
+        }
+      ]
+    },
+    "item_starforge": {
+      "name": "锻星炉",
+      "cost": 6000,
+      "texture": "starforge",
+      "recipes": [
+        {
+          "parts": [
+            "item_meteor_hammer",
+            "item_ultimate_orb"
+          ],
+          "scroll": 450,
+          "recipe": "item_recipe_starforge"
         }
       ]
     },
@@ -2499,6 +2688,39 @@
         }
       ]
     },
+    "item_dc_apex": {
+      "name": "极",
+      "cost": 7800,
+      "texture": "apex",
+      "antique": true,
+      "requiresOffer": true,
+      "recipes": [
+        {
+          "parts": [
+            "item_dc_vambrace",
+            "item_reaver"
+          ],
+          "scroll": 3000,
+          "recipe": "item_recipe_dc_apex"
+        },
+        {
+          "parts": [
+            "item_dc_vambrace",
+            "item_mystic_staff"
+          ],
+          "scroll": 3000,
+          "recipe": "item_recipe_dc_apex"
+        },
+        {
+          "parts": [
+            "item_dc_vambrace",
+            "item_eagle"
+          ],
+          "scroll": 3000,
+          "recipe": "item_recipe_dc_apex"
+        }
+      ]
+    },
     "item_dark_carnival_relic_gatling_core": {
       "name": "加特林核心",
       "cost": 4400,
@@ -2564,11 +2786,6 @@
       "cost": 5200,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_side_gunner"
     },
-    "item_dark_carnival_relic_tailwind": {
-      "name": "扎茹吉娜披风",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_tailwind"
-    },
     "item_dark_carnival_relic_frostbite_skull": {
       "name": "霜燃颅骨",
       "cost": 3600,
@@ -2579,6 +2796,11 @@
       "cost": 4400,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_old_pebble"
     },
+    "item_dark_carnival_relic_deploy_turrets": {
+      "name": "基恩信标",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_deploy_turrets"
+    },
     "item_dark_carnival_relic_shopkeepers_favor": {
       "name": "神秘商人的恩惠",
       "cost": 3600,
@@ -2588,11 +2810,6 @@
       "name": "拉泽尔的迈达斯补剂",
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_goblins_greed"
-    },
-    "item_dark_carnival_relic_deploy_turrets": {
-      "name": "基恩信标",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_deploy_turrets"
     },
     "item_dark_carnival_relic_shukuchi": {
       "name": "织机卫士的护腿",
@@ -2634,11 +2851,6 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_proximity_mine"
     },
-    "item_dark_carnival_relic_gorgons_gem": {
-      "name": "蛇发女妖宝石",
-      "cost": 4400,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_gorgons_gem"
-    },
     "item_dark_carnival_relic_chaotic_sacrifice": {
       "name": "混沌献身",
       "cost": 3600,
@@ -2664,37 +2876,10 @@
       "cost": 5200,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_tether"
     },
-    "item_crimson_guard": {
-      "name": "赤红甲",
-      "cost": 3725,
-      "texture": "crimson_guard",
-      "recipes": [
-        {
-          "parts": [
-            "item_vanguard",
-            "item_buckler",
-            "item_helm_of_iron_will"
-          ],
-          "scroll": 625,
-          "recipe": "item_recipe_crimson_guard"
-        }
-      ]
-    },
-    "item_pipe": {
-      "name": "洞察烟斗",
-      "cost": 3725,
-      "texture": "pipe",
-      "recipes": [
-        {
-          "parts": [
-            "item_ring_of_tarrasque",
-            "item_cloak",
-            "item_shawl"
-          ],
-          "scroll": 675,
-          "recipe": "item_recipe_pipe"
-        }
-      ]
+    "item_dark_carnival_relic_tailwind": {
+      "name": "扎茹吉娜披风",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_tailwind"
     },
     "item_shivas_guard": {
       "name": "希瓦的守护",
@@ -2770,37 +2955,6 @@
           ],
           "scroll": 0,
           "recipe": "item_recipe_harpoon"
-        }
-      ]
-    },
-    "item_consecrated_wraps": {
-      "name": "圣化护服",
-      "cost": 2600,
-      "texture": "consecrated_wraps",
-      "recipes": [
-        {
-          "parts": [
-            "item_vitality_booster",
-            "item_shawl",
-            "item_crown"
-          ],
-          "scroll": 700,
-          "recipe": "item_recipe_consecrated_wraps"
-        }
-      ]
-    },
-    "item_radiance": {
-      "name": "辉耀",
-      "cost": 4700,
-      "texture": "radiance",
-      "recipes": [
-        {
-          "parts": [
-            "item_relic",
-            "item_talisman_of_evasion"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_radiance"
         }
       ]
     },
@@ -2925,6 +3079,41 @@
         }
       ]
     },
+    "item_dc_vermillion_robe": {
+      "name": "朱红长袍",
+      "cost": 9425,
+      "texture": "item_dark_carnival_game_mode/vermillion_robe",
+      "antique": true,
+      "requiresOffer": true,
+      "recipes": [
+        {
+          "parts": [
+            "item_radiance",
+            "item_crimson_guard"
+          ],
+          "scroll": 1000,
+          "recipe": "item_recipe_dc_vermillion_robe"
+        }
+      ]
+    },
+    "item_dc_arcanists_armor": {
+      "name": "秘术师铠甲",
+      "cost": 8250,
+      "texture": "force_field",
+      "antique": true,
+      "requiresOffer": true,
+      "recipes": [
+        {
+          "parts": [
+            "item_consecrated_wraps",
+            "item_pipe",
+            "item_buckler"
+          ],
+          "scroll": 1500,
+          "recipe": "item_recipe_dc_arcanists_armor"
+        }
+      ]
+    },
     "item_dark_carnival_relic_oyo_malt_draught": {
       "name": "奥尤社麦芽生啤",
       "cost": 3600,
@@ -3040,22 +3229,6 @@
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_juxtapose"
     },
-    "item_dc_boots_of_bearing": {
-      "name": "宽容之靴",
-      "cost": 4225,
-      "texture": "item_boots_of_bearing",
-      "recipes": [
-        {
-          "parts": [
-            "item_dc_tranquil_boots",
-            "item_ancient_janggo",
-            "item_ring_of_tarrasque"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_dc_boots_of_bearing"
-        }
-      ]
-    },
     "item_guardian_greaves": {
       "name": "卫士胫甲",
       "cost": 4350,
@@ -3068,21 +3241,6 @@
           ],
           "scroll": 1075,
           "recipe": "item_recipe_guardian_greaves"
-        }
-      ]
-    },
-    "item_kaya_and_sange": {
-      "name": "散慧对剑",
-      "cost": 4000,
-      "texture": "kaya_and_sange",
-      "recipes": [
-        {
-          "parts": [
-            "item_kaya",
-            "item_sange"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_kaya_and_sange"
         }
       ]
     },
@@ -3146,6 +3304,37 @@
         }
       ]
     },
+    "item_dc_boots_of_bearing": {
+      "name": "宽容之靴",
+      "cost": 4225,
+      "texture": "item_boots_of_bearing",
+      "recipes": [
+        {
+          "parts": [
+            "item_dc_tranquil_boots",
+            "item_ancient_janggo",
+            "item_ring_of_tarrasque"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_dc_boots_of_bearing"
+        }
+      ]
+    },
+    "item_radiance": {
+      "name": "辉耀",
+      "cost": 4700,
+      "texture": "radiance",
+      "recipes": [
+        {
+          "parts": [
+            "item_relic",
+            "item_talisman_of_evasion"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_radiance"
+        }
+      ]
+    },
     "item_wand_of_the_brine": {
       "name": "苍洋魔杖",
       "cost": 5500,
@@ -3180,6 +3369,82 @@
         }
       ]
     },
+    "item_dc_devils_will": {
+      "name": "魔鬼意志",
+      "cost": 8500,
+      "texture": "item_dark_carnival_game_mode/devils_will",
+      "antique": true,
+      "requiresOffer": true,
+      "recipes": [
+        {
+          "parts": [
+            "item_dagon_5"
+          ],
+          "scroll": 1100,
+          "recipe": "item_recipe_dc_devils_will"
+        }
+      ]
+    },
+    "item_dark_carnival_relic_bloated_bilesac": {
+      "name": "胆囊肿胀",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/bex_cosmic_horrors.png"
+    },
+    "item_dark_carnival_relic_fertile_wraps": {
+      "name": "繁育裹布（暂译）",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/bex_eldritch_grasp.png"
+    },
+    "item_dark_carnival_relic_curse_whistle": {
+      "name": "诅咒口哨",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/bex_shriek.png"
+    },
+    "item_dark_carnival_relic_engorgers_orb": {
+      "name": "鲸吞宝珠",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/bex_howling_mass.png"
+    },
+    "item_dark_carnival_relic_stormcrafters_armor": {
+      "name": "风暴术师的护甲",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_stormcrafters_armor"
+    },
+    "item_dark_carnival_relic_runic_infusion": {
+      "name": "神符宝库",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_runic_infusion"
+    },
+    "item_dark_carnival_relic_gorgons_gem": {
+      "name": "蛇发女妖宝石",
+      "cost": 4400,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_gorgons_gem"
+    },
+    "item_dark_carnival_relic_holy_persuasion": {
+      "name": "爱由莎的吊坠",
+      "cost": 5200,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_holy_persuasion"
+    },
+    "item_dark_carnival_relic_bone_guard": {
+      "name": "骷髅魔典",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_bone_guard"
+    },
+    "item_kaya_and_sange": {
+      "name": "散慧对剑",
+      "cost": 4000,
+      "texture": "kaya_and_sange",
+      "recipes": [
+        {
+          "parts": [
+            "item_kaya",
+            "item_sange"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_kaya_and_sange"
+        }
+      ]
+    },
     "item_dc_telescope": {
       "name": "望远镜",
       "cost": 5675,
@@ -3197,60 +3462,6 @@
           "recipe": "item_recipe_dc_telescope"
         }
       ]
-    },
-    "item_dc_vambrace": {
-      "name": "臂甲",
-      "cost": 2000,
-      "texture": "vambrace",
-      "antique": true,
-      "requiresOffer": true,
-      "recipes": [
-        {
-          "parts": [
-            "item_bracer",
-            "item_bracer"
-          ],
-          "scroll": 990,
-          "recipe": "item_recipe_dc_vambrace"
-        },
-        {
-          "parts": [
-            "item_null_talisman",
-            "item_null_talisman"
-          ],
-          "scroll": 990,
-          "recipe": "item_recipe_dc_vambrace"
-        },
-        {
-          "parts": [
-            "item_wraith_band",
-            "item_wraith_band"
-          ],
-          "scroll": 990,
-          "recipe": "item_recipe_dc_vambrace"
-        }
-      ]
-    },
-    "item_dc_devils_will": {
-      "name": "魔鬼意志",
-      "cost": 8500,
-      "texture": "item_dark_carnival_game_mode/devils_will",
-      "antique": true,
-      "requiresOffer": true,
-      "recipes": [
-        {
-          "parts": [
-            "item_dagon_5"
-          ],
-          "scroll": 1100,
-          "recipe": "item_recipe_dc_devils_will"
-        }
-      ]
-    },
-    "item_dark_carnival_relic_stormcrafters_armor": {
-      "name": "风暴术师的护甲",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_stormcrafters_armor"
     },
     "item_dark_carnival_relic_frosty_locket": {
       "name": "霜冻吊坠",
@@ -3282,20 +3493,10 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_curiosity"
     },
-    "item_dark_carnival_relic_holy_persuasion": {
-      "name": "爱由莎的吊坠",
-      "cost": 5200,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_holy_persuasion"
-    },
     "item_dark_carnival_relic_lightning_hands": {
       "name": "奥林匹斯护手",
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_lightning_hands"
-    },
-    "item_dark_carnival_relic_bone_guard": {
-      "name": "骷髅魔典",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_bone_guard"
     },
     "item_dark_carnival_relic_damathryx_belt": {
       "name": "达玛瑞克斯的腰带",
@@ -3322,11 +3523,6 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_counter_helix"
     },
-    "item_dark_carnival_relic_runic_infusion": {
-      "name": "神符宝库",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_runic_infusion"
-    },
     "item_desolator": {
       "name": "黯灭",
       "cost": 3500,
@@ -3343,51 +3539,48 @@
         }
       ]
     },
-    "item_moon_shard": {
-      "name": "银月之晶",
-      "cost": 4000,
-      "texture": "moon_shard",
+    "item_dc_vindicators_axe": {
+      "name": "正义之斧",
+      "cost": 6250,
+      "texture": "vindicators_axe",
+      "antique": true,
+      "requiresOffer": true,
       "recipes": [
         {
           "parts": [
-            "item_hyperstone",
-            "item_hyperstone"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_moon_shard"
-        }
-      ]
-    },
-    "item_monkey_king_bar": {
-      "name": "金箍棒",
-      "cost": 5000,
-      "texture": "monkey_king_bar",
-      "recipes": [
-        {
-          "parts": [
+            "item_mask_of_madness",
             "item_demon_edge",
-            "item_blitz_knuckles",
-            "item_quarterstaff"
+            "item_yasha"
           ],
-          "scroll": 900,
-          "recipe": "item_recipe_monkey_king_bar"
+          "scroll": 250,
+          "recipe": "item_recipe_dc_vindicators_axe"
         }
       ]
     },
-    "item_null_talisman": {
-      "name": "空灵挂件",
-      "cost": 505,
-      "texture": "null_talisman",
-      "recipes": [
-        {
-          "parts": [
-            "item_circlet",
-            "item_mantle"
-          ],
-          "scroll": 210,
-          "recipe": "item_recipe_null_talisman"
-        }
-      ]
+    "item_dark_carnival_relic_gleaming_hammer": {
+      "name": "闪光重锤",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/dawnbreaker_celestial_hammer.png"
+    },
+    "item_dark_carnival_relic_pulsar_explosion": {
+      "name": "脉冲星爆发（暂译）",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/dawnbreaker_solar_guardian.png"
+    },
+    "item_dark_carnival_relic_solar_battery": {
+      "name": "太阳能电池",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/dawnbreaker_luminosity.png"
+    },
+    "item_dark_carnival_relic_sunward_armor": {
+      "name": "向阳护甲（暂译）",
+      "cost": 4000,
+      "texture": "file://{images}/spellicons/dawnbreaker_fire_wreath.png"
+    },
+    "item_dark_carnival_relic_fire_remnant": {
+      "name": "炘之烈焰",
+      "cost": 4000,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_fire_remnant"
     },
     "item_dark_carnival_relic_dezun_charm": {
       "name": "德尊护符",
@@ -3413,6 +3606,21 @@
       "name": "完人之锤",
       "cost": 4400,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_healing_hammer"
+    },
+    "item_moon_shard": {
+      "name": "银月之晶",
+      "cost": 4000,
+      "texture": "moon_shard",
+      "recipes": [
+        {
+          "parts": [
+            "item_hyperstone",
+            "item_hyperstone"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_moon_shard"
+        }
+      ]
     },
     "item_slippers_of_the_abyss": {
       "name": "深渊便鞋",
@@ -3522,6 +3730,21 @@
         }
       ]
     },
+    "item_bloodthorn": {
+      "name": "血棘",
+      "cost": 6250,
+      "texture": "bloodthorn",
+      "recipes": [
+        {
+          "parts": [
+            "item_orchid",
+            "item_oblivion_staff"
+          ],
+          "scroll": 1350,
+          "recipe": "item_recipe_bloodthorn"
+        }
+      ]
+    },
     "item_dark_carnival_relic_frostbound_compass": {
       "name": "塞卓昂的四重碎片",
       "cost": 4000,
@@ -3603,11 +3826,6 @@
       "name": "隼影护符",
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_shadowhawks_charm"
-    },
-    "item_dark_carnival_relic_fire_remnant": {
-      "name": "炘之烈焰",
-      "cost": 4000,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_fire_remnant"
     },
     "item_dark_carnival_relic_sea_legs": {
       "name": "深海之足",
@@ -3775,7 +3993,7 @@
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_deadeye_flintlocks"
     },
     "item_dark_carnival_relic_restless_round": {
-      "name": "无休舞台",
+      "name": "无休之弹",
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_restless_round"
     },
@@ -3844,6 +4062,22 @@
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_dragon_shells"
     },
+    "item_monkey_king_bar": {
+      "name": "金箍棒",
+      "cost": 5000,
+      "texture": "monkey_king_bar",
+      "recipes": [
+        {
+          "parts": [
+            "item_demon_edge",
+            "item_blitz_knuckles",
+            "item_quarterstaff"
+          ],
+          "scroll": 900,
+          "recipe": "item_recipe_monkey_king_bar"
+        }
+      ]
+    },
     "item_dark_carnival_relic_drum_magazine": {
       "name": "弹鼓",
       "cost": 4000,
@@ -3863,21 +4097,6 @@
       "name": "高射炮弹",
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_flak_bombs"
-    },
-    "item_bracer": {
-      "name": "护腕",
-      "cost": 505,
-      "texture": "bracer",
-      "recipes": [
-        {
-          "parts": [
-            "item_circlet",
-            "item_gauntlets"
-          ],
-          "scroll": 210,
-          "recipe": "item_recipe_bracer"
-        }
-      ]
     },
     "item_dark_carnival_relic_frenzied_whistle": {
       "name": "狂乱哨声",
@@ -4071,6 +4290,36 @@
         }
       ]
     },
+    "item_bracer": {
+      "name": "护腕",
+      "cost": 505,
+      "texture": "bracer",
+      "recipes": [
+        {
+          "parts": [
+            "item_circlet",
+            "item_gauntlets"
+          ],
+          "scroll": 210,
+          "recipe": "item_recipe_bracer"
+        }
+      ]
+    },
+    "item_null_talisman": {
+      "name": "空灵挂件",
+      "cost": 505,
+      "texture": "null_talisman",
+      "recipes": [
+        {
+          "parts": [
+            "item_circlet",
+            "item_mantle"
+          ],
+          "scroll": 210,
+          "recipe": "item_recipe_null_talisman"
+        }
+      ]
+    },
     "item_wraith_band": {
       "name": "怨灵系带",
       "cost": 505,
@@ -4114,6 +4363,38 @@
           ],
           "scroll": 0,
           "recipe": "item_recipe_dagon_5"
+        }
+      ]
+    },
+    "item_consecrated_wraps": {
+      "name": "圣化护服",
+      "cost": 2600,
+      "texture": "consecrated_wraps",
+      "recipes": [
+        {
+          "parts": [
+            "item_vitality_booster",
+            "item_shawl",
+            "item_crown"
+          ],
+          "scroll": 700,
+          "recipe": "item_recipe_consecrated_wraps"
+        }
+      ]
+    },
+    "item_crimson_guard": {
+      "name": "赤红甲",
+      "cost": 3725,
+      "texture": "crimson_guard",
+      "recipes": [
+        {
+          "parts": [
+            "item_vanguard",
+            "item_buckler",
+            "item_helm_of_iron_will"
+          ],
+          "scroll": 625,
+          "recipe": "item_recipe_crimson_guard"
         }
       ]
     },
@@ -4178,6 +4459,22 @@
           ],
           "scroll": 350,
           "recipe": "item_recipe_soul_ring"
+        }
+      ]
+    },
+    "item_pipe": {
+      "name": "洞察烟斗",
+      "cost": 3725,
+      "texture": "pipe",
+      "recipes": [
+        {
+          "parts": [
+            "item_ring_of_tarrasque",
+            "item_cloak",
+            "item_shawl"
+          ],
+          "scroll": 675,
+          "recipe": "item_recipe_pipe"
         }
       ]
     },
@@ -4361,37 +4658,6 @@
       "cost": 1000,
       "texture": "diadem"
     },
-    "item_orchid": {
-      "name": "紫怨",
-      "cost": 3275,
-      "texture": "orchid",
-      "recipes": [
-        {
-          "parts": [
-            "item_oblivion_staff",
-            "item_claymore"
-          ],
-          "scroll": 300,
-          "recipe": "item_recipe_orchid"
-        }
-      ]
-    },
-    "item_oblivion_staff": {
-      "name": "空明杖",
-      "cost": 1625,
-      "texture": "oblivion_staff",
-      "recipes": [
-        {
-          "parts": [
-            "item_blitz_knuckles",
-            "item_robe",
-            "item_sobi_mask"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_oblivion_staff"
-        }
-      ]
-    },
     "item_lesser_crit": {
       "name": "水晶剑",
       "cost": 2000,
@@ -4411,6 +4677,21 @@
       "name": "恶魔刀锋",
       "cost": 2200,
       "texture": "demon_edge"
+    },
+    "item_meteor_hammer": {
+      "name": "陨星锤",
+      "cost": 2750,
+      "texture": "meteor_hammer",
+      "recipes": [
+        {
+          "parts": [
+            "item_kaya",
+            "item_crown"
+          ],
+          "scroll": 300,
+          "recipe": "item_recipe_meteor_hammer"
+        }
+      ]
     },
     "item_power_treads": {
       "name": "动力鞋",
@@ -4443,6 +4724,39 @@
           ],
           "scroll": 0,
           "recipe": "item_recipe_power_treads"
+        }
+      ]
+    },
+    "item_dc_vambrace": {
+      "name": "臂甲",
+      "cost": 2000,
+      "texture": "vambrace",
+      "antique": true,
+      "requiresOffer": true,
+      "recipes": [
+        {
+          "parts": [
+            "item_bracer",
+            "item_bracer"
+          ],
+          "scroll": 990,
+          "recipe": "item_recipe_dc_vambrace"
+        },
+        {
+          "parts": [
+            "item_null_talisman",
+            "item_null_talisman"
+          ],
+          "scroll": 990,
+          "recipe": "item_recipe_dc_vambrace"
+        },
+        {
+          "parts": [
+            "item_wraith_band",
+            "item_wraith_band"
+          ],
+          "scroll": 990,
+          "recipe": "item_recipe_dc_vambrace"
         }
       ]
     },
@@ -4573,41 +4887,6 @@
       "cost": 975,
       "texture": "helm_of_iron_will"
     },
-    "item_vanguard": {
-      "name": "先锋盾",
-      "cost": 1700,
-      "texture": "vanguard",
-      "recipes": [
-        {
-          "parts": [
-            "item_vitality_booster",
-            "item_ring_of_health"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_vanguard"
-        }
-      ]
-    },
-    "item_buckler": {
-      "name": "玄冥盾牌",
-      "cost": 425,
-      "texture": "buckler"
-    },
-    "item_ring_of_tarrasque": {
-      "name": "恐鳌之戒",
-      "cost": 1700,
-      "texture": "ring_of_tarrasque"
-    },
-    "item_cloak": {
-      "name": "抗魔斗篷",
-      "cost": 900,
-      "texture": "cloak"
-    },
-    "item_shawl": {
-      "name": "披巾",
-      "cost": 450,
-      "texture": "shawl"
-    },
     "item_platemail": {
       "name": "板甲",
       "cost": 1400,
@@ -4617,6 +4896,11 @@
       "name": "片甲",
       "cost": 950,
       "texture": "splintmail"
+    },
+    "item_buckler": {
+      "name": "玄冥盾牌",
+      "cost": 425,
+      "texture": "buckler"
     },
     "item_echo_sabre": {
       "name": "回音战刃",
@@ -4633,21 +4917,6 @@
           "recipe": "item_recipe_echo_sabre"
         }
       ]
-    },
-    "item_vitality_booster": {
-      "name": "活力之球",
-      "cost": 1000,
-      "texture": "vitality_booster"
-    },
-    "item_crown": {
-      "name": "王冠",
-      "cost": 450,
-      "texture": "crown"
-    },
-    "item_relic": {
-      "name": "圣者遗物",
-      "cost": 3400,
-      "texture": "relic"
     },
     "item_phase_boots": {
       "name": "相位鞋",
@@ -4706,6 +4975,11 @@
       "cost": 1000,
       "texture": "broadsword"
     },
+    "item_relic": {
+      "name": "圣者遗物",
+      "cost": 3400,
+      "texture": "relic"
+    },
     "item_pelt_of_the_old_wolf": {
       "name": "暮狼毛皮",
       "cost": 1700,
@@ -4729,42 +5003,25 @@
       "cost": 700,
       "texture": "ring_of_health"
     },
+    "item_vanguard": {
+      "name": "先锋盾",
+      "cost": 1700,
+      "texture": "vanguard",
+      "recipes": [
+        {
+          "parts": [
+            "item_vitality_booster",
+            "item_ring_of_health"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_vanguard"
+        }
+      ]
+    },
     "item_wind_lace": {
       "name": "风灵之纹",
       "cost": 225,
       "texture": "wind_lace"
-    },
-    "item_dc_tranquil_boots": {
-      "name": "静谧之鞋",
-      "cost": 900,
-      "texture": "item_tranquil_boots",
-      "recipes": [
-        {
-          "parts": [
-            "item_boots",
-            "item_wind_lace",
-            "item_ring_of_regen"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_dc_tranquil_boots"
-        }
-      ]
-    },
-    "item_ancient_janggo": {
-      "name": "韧鼓",
-      "cost": 1625,
-      "texture": "ancient_janggo",
-      "recipes": [
-        {
-          "parts": [
-            "item_headdress",
-            "item_belt_of_strength",
-            "item_wind_lace"
-          ],
-          "scroll": 525,
-          "recipe": "item_recipe_ancient_janggo"
-        }
-      ]
     },
     "item_arcane_boots": {
       "name": "奥术鞋",
@@ -4839,6 +5096,43 @@
         }
       ]
     },
+    "item_dc_tranquil_boots": {
+      "name": "静谧之鞋",
+      "cost": 900,
+      "texture": "item_tranquil_boots",
+      "recipes": [
+        {
+          "parts": [
+            "item_boots",
+            "item_wind_lace",
+            "item_ring_of_regen"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_dc_tranquil_boots"
+        }
+      ]
+    },
+    "item_ancient_janggo": {
+      "name": "韧鼓",
+      "cost": 1625,
+      "texture": "ancient_janggo",
+      "recipes": [
+        {
+          "parts": [
+            "item_headdress",
+            "item_belt_of_strength",
+            "item_wind_lace"
+          ],
+          "scroll": 525,
+          "recipe": "item_recipe_ancient_janggo"
+        }
+      ]
+    },
+    "item_ring_of_tarrasque": {
+      "name": "恐鳌之戒",
+      "cost": 1700,
+      "texture": "ring_of_tarrasque"
+    },
     "item_glimmer_cape": {
       "name": "微光披风",
       "cost": 2150,
@@ -4876,21 +5170,6 @@
       "cost": 300,
       "texture": "blight_stone"
     },
-    "item_blitz_knuckles": {
-      "name": "闪电指套",
-      "cost": 1000,
-      "texture": "blitz_knuckles"
-    },
-    "item_circlet": {
-      "name": "圆环",
-      "cost": 155,
-      "texture": "circlet"
-    },
-    "item_mantle": {
-      "name": "智力斗篷",
-      "cost": 140,
-      "texture": "mantle"
-    },
     "item_mask_of_madness": {
       "name": "疯狂面具",
       "cost": 1800,
@@ -4903,6 +5182,37 @@
           ],
           "scroll": 0,
           "recipe": "item_recipe_mask_of_madness"
+        }
+      ]
+    },
+    "item_orchid": {
+      "name": "紫怨",
+      "cost": 3275,
+      "texture": "orchid",
+      "recipes": [
+        {
+          "parts": [
+            "item_oblivion_staff",
+            "item_claymore"
+          ],
+          "scroll": 300,
+          "recipe": "item_recipe_orchid"
+        }
+      ]
+    },
+    "item_oblivion_staff": {
+      "name": "空明杖",
+      "cost": 1625,
+      "texture": "oblivion_staff",
+      "recipes": [
+        {
+          "parts": [
+            "item_blitz_knuckles",
+            "item_robe",
+            "item_sobi_mask"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_oblivion_staff"
         }
       ]
     },
@@ -4941,10 +5251,10 @@
         }
       ]
     },
-    "item_gauntlets": {
-      "name": "力量手套",
-      "cost": 140,
-      "texture": "gauntlets"
+    "item_blitz_knuckles": {
+      "name": "闪电指套",
+      "cost": 1000,
+      "texture": "blitz_knuckles"
     },
     "item_blades_of_attack": {
       "name": "攻击之爪",
@@ -4965,6 +5275,21 @@
       "name": "虚无宝石",
       "cost": 700,
       "texture": "void_stone"
+    },
+    "item_circlet": {
+      "name": "圆环",
+      "cost": 155,
+      "texture": "circlet"
+    },
+    "item_gauntlets": {
+      "name": "力量手套",
+      "cost": 140,
+      "texture": "gauntlets"
+    },
+    "item_mantle": {
+      "name": "智力斗篷",
+      "cost": 140,
+      "texture": "mantle"
     },
     "item_slippers": {
       "name": "敏捷便鞋",
@@ -5012,6 +5337,21 @@
       "cost": 1100,
       "texture": "recipe_dagon"
     },
+    "item_vitality_booster": {
+      "name": "活力之球",
+      "cost": 1000,
+      "texture": "vitality_booster"
+    },
+    "item_shawl": {
+      "name": "披巾",
+      "cost": 450,
+      "texture": "shawl"
+    },
+    "item_crown": {
+      "name": "王冠",
+      "cost": 450,
+      "texture": "crown"
+    },
     "item_ring_of_basilius": {
       "name": "王者之戒",
       "cost": 425,
@@ -5043,6 +5383,11 @@
       "cost": 175,
       "texture": "ring_of_protection"
     },
+    "item_cloak": {
+      "name": "抗魔斗篷",
+      "cost": 900,
+      "texture": "cloak"
+    },
     "item_gloves": {
       "name": "加速手套",
       "cost": 450,
@@ -5063,20 +5408,20 @@
       "cost": 450,
       "texture": "robe"
     },
-    "item_ring_of_regen": {
-      "name": "回复戒指",
-      "cost": 175,
-      "texture": "ring_of_regen"
+    "item_wizard_hat": {
+      "name": "巫师帽",
+      "cost": 250,
+      "texture": "wizard_hat"
     },
     "item_headdress": {
       "name": "恢复头巾",
       "cost": 425,
       "texture": "headdress"
     },
-    "item_wizard_hat": {
-      "name": "巫师帽",
-      "cost": 250,
-      "texture": "wizard_hat"
+    "item_ring_of_regen": {
+      "name": "回复戒指",
+      "cost": 175,
+      "texture": "ring_of_regen"
     },
     "item_shadow_amulet": {
       "name": "暗影护符",
@@ -14089,7 +14434,15 @@
     "item_dark_carnival_relic_boomstick": "战神迅矛到达行进的终点时会爆炸，造成150%的战神迅矛伤害，并击退600范围内的敌人。敌人会被击退200距离。刺中的敌人会被随机抛向任意方向。",
     "item_dark_carnival_relic_total_rebuke": "玛尔斯闪烁到神之谴戒的目标位置，并在自己的前方和后方同时释放神之谴戒。敌人被额外击退0距离。",
     "item_dark_carnival_relic_legion_standard": "护身甲盾生效期间，4名无敌的士兵会与玛尔斯组成阵型一同移动。每次激活护身甲盾时，阵型会在一字排开、将其围住以及位于其身后的V字形之间循环。每名士兵会对其面前的一名敌人发动攻击，造成玛尔斯的攻击力 + 75点伤害，将其击退325距离，并使其减速30%，持续1秒。同一个敌人同一时间只会被一名士兵攻击。",
-    "item_dark_carnival_relic_colosseum": "热血竞技场会升起2道同心圆墙。每道墙都有各自的长矛，而单位所处的每一道墙内获得的加成都会叠加。"
+    "item_dark_carnival_relic_colosseum": "热血竞技场会升起2道同心圆墙。每道墙都有各自的长矛，而单位所处的每一道墙内获得的加成都会叠加。",
+    "item_dark_carnival_relic_bloated_bilesac": "寰宇魔物阵亡时会爆炸，对冲击范围内所有敌人造成100%寰宇魔物冲击伤害和疯狂值。被击中的敌人减速100%，持续0.2秒。低阶魔物爆炸造成50%伤害、疯狂值和减速时间。",
+    "item_dark_carnival_relic_fertile_wraps": "敌人在邪异之握作用期间死亡时，有 50% 概率生成寰宇魔物。需要先学习寰宇魔物。",
+    "item_dark_carnival_relic_curse_whistle": "被尖啸击中的友军会受到等同于尖啸伤害的治疗，并获得40%物理和魔法吸血，持续3秒。小贝在尖啸期间拥有吸血的增益效果。",
+    "item_dark_carnival_relic_engorgers_orb": "神嚎之沌可在1级时学习，且最大等级+1。  神嚎之沌生效时，小贝在600距离内击杀的每个敌人会为剩余时间内的神嚎之沌提供+1作用范围加成，并且持续时间延长1/0.1秒（击杀队长/其他单位）。额外持续时间最高为200%基础持续时间。",
+    "item_dark_carnival_relic_gleaming_hammer": "天光现世可在 1 级学习。上界重锤落地后最多停留 10 秒，可用会合提前召回。锤处产生天光现世光环，半径为原来的 50%，伤害与治疗量为原来的 40%。",
+    "item_dark_carnival_relic_pulsar_explosion": "天光现世可在 1 级学习，最高等级 +1。落地时向四周发出 8 把锤，停留 1 秒后飞回并留下火径。辰星破晓立即满层并保持 8 秒。",
+    "item_dark_carnival_relic_solar_battery": "熠熠生辉成为主动技能，消耗 75 魔法，冷却 15 秒。启动后持续 5 秒，攻击速度 +100，每次普攻均触发强化版熠熠生辉。",
+    "item_dark_carnival_relic_sunward_armor": "受到普通攻击，或单次受到超过 100 点法术伤害时，有 17% 概率用星破天惊挥击反击。熠熠生辉蓄满后的普攻会变为星破天惊重击。"
   },
   "stages": {
     "1-1": 1000,

@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 NAME = 'MidwayOverlay'
 BASE = f'{NAME}-v{VERSION}'
 BUILD = HERE/'.build'/'bundle'

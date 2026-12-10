@@ -1,4 +1,4 @@
-迷乱奇境商店悬浮窗    v1.1.0  |  Windows x64
+迷乱奇境商店悬浮窗    v1.1.1  |  Windows x64
 作者  b站：普普通通的异邦人
 
 请先完整解压，再双击 MidwayOverlay.exe。无需另装 Python。
