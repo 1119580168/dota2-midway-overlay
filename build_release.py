@@ -13,21 +13,24 @@ import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.1.1'
+VERSION = '1.2.0'
 NAME = 'MidwayOverlay'
 BASE = f'{NAME}-v{VERSION}'
 BUILD = HERE/'.build'/'bundle'
 OUT = HERE/'release'/('v'+VERSION)
 RUNTIME = ('main.py','onboarding.py','overlay_ui.py','display_layout.py','model.py','screen.py','shop_highlight.py',
            'roundocr.py','round-ocr.ps1','gsi.py','obs_source.py','obs.html','data.json',
-           'branding/midway.png','branding/midway.ico')
+           'branding/midway.png','branding/midway.ico','diagnostics.py','diagnosis_ui.py',
+           'shortcuts.py','shortcut_ui.py','quickcheck.py',
+           'tests/fixtures/shop.png','tests/native-backstage-header.png')
 SOURCE = ('README.md','.gitignore','使用说明.md','requirements.txt','requirements-build.txt','build_release.py',
           'obs_install.py','Dota-GSI.cmd','setup-gsi.cmd','launch.cmd',
           'branding/midway.svg','branding/build-icon.cjs','packaging/version.txt',
           'packaging/快速开始.txt','packaging/第三方说明.txt','RELEASE_NOTES.md',
           'docs/welcome.png','docs/watch.png','docs/heroes.png','docs/display.png',
-          'tests/check_display.py','tests/check_onboarding.py','tests/check_overlay.py','tests/check_obs.py','tests/fixtures/shop.png',
-          'tests/native-act-finale-header.png','tests/native-backstage-header.png',
+          'tests/check_display.py','tests/check_onboarding.py','tests/check_overlay.py','tests/check_obs.py','tests/check_diagnostics.py',
+          'tests/check_shortcuts.py','docs/shortcuts.png',
+          'tests/native-act-finale-header.png','docs/diagnostics.png',
           'tests/native-shop-act-finale.png','tests/native-shop-initial.png',
           'tests/native-shop-next-backstage.png','tests/native-shop-reroll.png')
 
@@ -74,7 +77,7 @@ def freeze():
     cmd=[sys.executable,'-m','PyInstaller','--noconfirm','--noupx','--onefile','--windowed',
          '--name',NAME,'--icon',str(source/'branding/midway.ico'),'--version-file',str(HERE/'packaging/version.txt'),
          '--workpath',str(freeze_dir/'obj'),'--specpath',str(freeze_dir/'spec'),'--distpath',str(BUILD/'bin')]
-    for folder in ('assets','branding'):
+    for folder in ('assets','branding','tests'):
         cmd.extend(['--add-data',str(source/folder)+':'+folder])
     for filename in ('data.json','obs.html','round-ocr.ps1'):
         cmd.extend(['--add-data',str(source/filename)+':.'])

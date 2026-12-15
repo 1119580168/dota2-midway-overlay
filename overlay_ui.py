@@ -11,6 +11,8 @@ from PIL import Image, ImageOps, ImageTk
 from display_layout import (PANEL_SIZE, SCALES, anchor_screen, at_point, for_rect,
                             monitors, preference, resolution_scale)
 from model import PurchasePlan
+from diagnostics import highlights
+from shortcuts import DEFAULT, local_action
 from screen import set_click_through
 from shop_highlight import ShopHighlights,draw_outline
 from obs_source import BLANK, SvgCanvas, URL as OBS_URL
@@ -302,7 +304,7 @@ class OverlayView:
         self.app.save_preferences()
 
     def wants_hud(self, rect):
-        return (self.auto_hud.get() and not (self.keep_separate and
+        return (self.app.can_restore() and self.auto_hud.get() and not (self.keep_separate and
                 self.panel_screen!=for_rect(self.screens,rect)))
 
     def set_scale(self, target, percent):
@@ -378,7 +380,12 @@ class OverlayView:
         self.forms={}
         self.scale_panel()
         r.bind('<Escape>',self.escape)
-        r.bind('<Control-f>',lambda _:self.search.focus_set() if self.search.winfo_ismapped() else None)
+        def handle_local(event):
+            if (local_action(event,self.app.keymap,('search',)) and self.search.winfo_ismapped()
+                    and not self.app.key_editor):
+                self.search.focus_set()
+                return 'break'
+        r.bind('<KeyPress>',handle_local,add=True)
         r.bind('<Prior>',lambda _:self.scroll(-max(1,self.visible-1)) if self.listing.winfo_ismapped() else None)
         r.bind('<Next>',lambda _:self.scroll(max(1,self.visible-1)) if self.listing.winfo_ismapped() else None)
 
@@ -436,6 +443,9 @@ class OverlayView:
         return outside_game or (self.shop_only.get() and not self.app.shop_visible)
 
     def show(self,mode):
+        if mode!='panel' and not self.app.diagnosis and not self.app.can_restore():
+            self.info.set('面板切换键未注册，请先设置快捷键')
+            mode='panel'
         self.drag=None
         if mode!='hud':
             self.placing_hud=False
@@ -606,13 +616,22 @@ class OverlayView:
         f=self.footer
         f.clear()
         f.rule(0)
+        a=self.app
+        if any(a.keymap[k]!=DEFAULT[k] for k in ('diagnose','scan','recover','hide')):
+            for i,(k,name,fn) in enumerate([('diagnose','诊断',a.diagnose),('scan','读屏',a.edit_shortcuts),
+                         ('recover','切换',lambda:self.show('hud')),('hide','隐藏',lambda:self.show('hidden'))]):
+                x=53+i*105
+                f.zone(x-50,1,x+50,33,fn)
+                f.label(x,9,name,11,MUTED,anchor='center')
+                f.label(x,24,self.fit(a.shortcut(k),99,11),11,ACCENT,anchor='center',bold=True)
+            return
         f.label(15,17,'Ctrl + Alt',12,MUTED,family=NUM,bold=True)
         f.label(79,17,'+',13,FAINT)
         for x,key,text,command in (
-            (103,'F8','读屏',None),(199,'F9','实战 / 面板',lambda:self.show('hud')),
-            (331,'F10','隐藏',lambda:self.show('hidden'))):
+            (96,'F7','诊断',self.app.diagnose),(171,'F8','读屏',None),
+            (244,'F9','切换',lambda:self.show('hud')),(326,'F10','隐藏',lambda:self.show('hidden'))):
             if command:
-                f.zone(x-5,3,x+(114 if key=='F9' else 80),31,command)
+                f.zone(x-5,3,x+66,31,command)
             f.label(x,17,key,13,ACCENT,bold=True,family=NUM)
             f.label(x+(30 if key=='F10' else 24),17,text,12,MUTED)
 
@@ -647,13 +666,11 @@ class OverlayView:
         marks=[]
         if capture and capture.items==shelf:
             offers={icon.slot:icon.item for icon in capture.icons if icon.kind=='offer'}
-            for icon in capture.icons:
-                if icon.item not in targets:
-                    continue
+            for icon,direct in highlights(capture,targets):
                 self.shop_hits[icon.item]=targets[icon.item]
                 if icon.kind=='part' and icon.slot in offers:
                     self.hit_offers.add(offers[icon.slot])
-                marks.append((icon.box,icon.item in targets[icon.item]))
+                marks.append((icon.box,direct))
         rect=self.last_rect
         if (not self.game_active or not rect or not capture or
                 capture.viewport!=(rect[2]-rect[0],rect[3]-rect[1])):
@@ -726,7 +743,7 @@ class OverlayView:
             x,y=screen.clamp(x,y,round(width*zoom),round(height*zoom))
             c.glyph(22,29,'\ue7c2',MINT,18)
             c.label(43,19,'拖到目标位置，松开保存',14,TEXT,bold=True)
-            c.label(43,42,'Esc 取消  ·  Ctrl + Alt + F9 返回',12,ACCENT)
+            c.label(43,42,'Esc 取消  ·  '+self.app.shortcut('recover')+' 返回',12,ACCENT)
         else:
             self.paint_hud(c,width,height,shop)
         self.root.geometry(geometry(round(width*zoom),round(height*zoom),x,y))
@@ -775,9 +792,9 @@ class OverlayView:
             stage='离线'
         available=w-start-(76 if w>=175 and hero else 9)
         c.label(start,13,self.fit(stage,available,12,True),12,TEXT,bold=True)
-        c.label(start,30,self.fit(gold+' 金' if hero else 'Ctrl+Alt+F9',available,12),12,GOLD)
+        c.label(start,30,self.fit(gold+' 金' if hero else a.shortcut('recover'),available,12),12,GOLD)
         if w>=175 and hero:
-            c.label(w-9,22,'Ctrl+Alt+F9',11,FAINT,anchor='e',family=NUM)
+            c.label(w-9,22,self.fit(a.shortcut('recover'),74,11),11,FAINT,anchor='e',family=NUM)
         if not shop:
             return
         c.rule(43,10,w-9)
@@ -1122,7 +1139,7 @@ class OverlayView:
         else:
             hint='打开商店后识别商品' if a.auto_scan.get() else '自动读屏已暂停'
             if (a.profile and len(a.profile)!=a.slots.get()) or (not a.profile and a.slots.get()!=3):
-                hint='栏位已变动，请在设置里校准图标'
+                hint='请在设置 → 识别诊断里校准图标'
             c.label(16,96,hint,12,MUTED)
         c.label(406,96,'商店记录  ›',13,ACCENT,anchor='e')
         c.rule(119)
@@ -1583,18 +1600,19 @@ class OverlayView:
         self.place(ttk.Label(options,textvariable=self.opacity),x=339,y=46)
         label(options,'%',43,363)
         check(options,'自动识别商店',a.auto_scan,82)
-        button(options,'校准图标',a.calibrate_file,155,80,109)
+        button(options,'识别诊断',a.diagnose,155,80,109)
         button(options,'载入演示',a.demo,277,80,112)
         check(options,'手动确认活动模式',a.assume_event,128)
         check(options,'仅在商店显示小窗',self.shop_only,128,197)
         check(options,'高亮商店中的关注成品和配件',self.highlight_shop,160)
+        button(options,'快捷键',a.edit_shortcuts,258,157,131)
         check(options,'OBS 透明叠加',self.obs_enabled,195)
         self.place(ttk.Label(options,textvariable=self.obs_status,style='Muted.TLabel'),x=145,y=199)
         button(options,'复制 OBS 地址',self.copy_obs_url,258,192,131)
         self.place(ttk.Label(options,textvariable=self.connection,style='Muted.TLabel',wraplength=p(382)),x=2,y=232)
         button(options,'安装 GSI 配置',a.install_config,0,296,187)
         button(options,'复制启动参数',a.copy_flag,200,296,189)
-        self.place(ttk.Label(options,text='Steam 启动选项加入 -gamestateintegration 后重启游戏，使用窗口化或无边框模式。',
+        self.place(ttk.Label(options,text='启动参数加入 -gamestateintegration 后重启。\n点「识别诊断」检查全屏模式、读屏和高亮。',
                   wraplength=p(382),style='Muted.TLabel'),x=2,y=335)
         self.place(ttk.Label(options,textvariable=self.info,style='Muted.TLabel',wraplength=p(383)),x=2,y=382)
 

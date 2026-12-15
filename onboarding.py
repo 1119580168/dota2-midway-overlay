@@ -4,6 +4,7 @@ import tkinter as tk
 
 from PIL import Image, ImageTk, ImageOps
 
+from shortcuts import from_settings, label
 from display_layout import at_point, monitors
 from overlay_ui import BG, PANEL, RAISED, EDGE, TEXT, MUTED, FAINT, ACCENT, MINT, GOLD, FONT, NUM
 
@@ -33,7 +34,8 @@ def first_launch(root, settings, save, install, *, tour=None):
 class Guide:
     """One author screen, three short steps and an optional offline demo."""
     W, H = 666, 501
-    def __init__(self, owner, *, install, replay=False, autoplay=True):
+    def __init__(self, owner, *, install, replay=False, autoplay=True,bindings=None):
+        self.bindings=from_settings(bindings)
         self.owner = owner
         self.install = install
         self.replay = replay
@@ -215,13 +217,14 @@ class Guide:
         self.box(35,173,596,79,'#202235','#383956')
         self.label(55,195,'刷新概率是估算值',16,GOLD,bold=True)
         self.label(55,227,'结合金币、背包和本关记录，估算下一次刷新至少出现一次的机会。',14,TEXT)
-        for y,key,action in ((278,'F8','游戏在前台时，立即识别一次商店'),
-                             (314,'F9','切换操作面板与鼠标穿透的实战小窗'),
-                             (350,'F10','隐藏或恢复悬浮窗和高亮')):
-            self.box(36,y-14,147,28,RAISED,r=6)
-            self.label(110,y,'Ctrl + Alt + '+key,14,ACCENT,font=NUM,bold=True,anchor='center')
-            self.label(205,y,action,15)
-        self.label(36,403,'录制时可在 OBS 添加 obs.html 浏览器源，放在游戏采集上方。',14,MUTED)
+        for y,key,action in ((272,'diagnose','识别诊断与快速检查'),
+                             (304,'scan','游戏在前台时，立即读取商店'),
+                             (336,'recover','切换面板与实战小窗'),
+                             (368,'hide','隐藏或恢复悬浮窗和高亮')):
+            self.box(36,y-13,204,26,RAISED,r=6)
+            self.label(138,y,label(self.bindings,key),14,ACCENT,font=NUM,bold=True,anchor='center')
+            self.label(257,y,action,15)
+        self.label(36,403,'在齿轮 → 快捷键修改按键。录制时可在 OBS 中添加 obs.html 浏览器源。',14,MUTED)
 
     def draw(self,page):
         self.cancel_timer()

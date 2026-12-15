@@ -1,3 +1,4 @@
+param([ValidateSet('auto','zh','en')][string]$Language='auto')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -14,9 +15,18 @@ $asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() |
         $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation' + [char]96 + '1' } |
     Select-Object -First 1
 if (-not $asTask) { throw 'Windows OCR async bridge is unavailable.' }
-$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
-if (-not $engine) { [Console]::WriteLine('UNAVAILABLE'); exit 0 }
-[Console]::WriteLine('READY')
+$available = @([Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages)
+$tags = ($available | ForEach-Object { $_.LanguageTag }) -join ','
+$engine = $null
+if ($Language -eq 'auto') {
+    $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+} else {
+    $match = $available | Where-Object { $_.LanguageTag -like "$Language-*" } |
+        Sort-Object { if ($_.LanguageTag -match 'Hans|CN|en-US') { 0 } else { 1 } } | Select-Object -First 1
+    if ($match) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($match) }
+}
+if (-not $engine) { [Console]::WriteLine("UNAVAILABLE|$tags"); exit 0 }
+[Console]::WriteLine("READY|$($engine.RecognizerLanguage.LanguageTag)|$tags")
 
 function Wait-Operation($operation, $type) {
     $task = $asTask.MakeGenericMethod($type).Invoke($null, @($operation))

@@ -4,8 +4,7 @@ from pathlib import Path
 import ctypes
 from ctypes import wintypes
 import os
-from queue import Empty, SimpleQueue
-from threading import Event, Thread
+from shortcuts import OverlayHotkeys
 
 import numpy as np
 from PIL import Image, ImageGrab
@@ -29,6 +28,33 @@ class Recognition:
     partial: bool = False
     icons: tuple[ShopIcon, ...] = ()
     viewport: tuple[int,int] | None = None
+
+
+@dataclass(frozen=True)
+class SlotCheck:
+    slot: int
+    box: tuple[int, int, int, int]
+    status: str
+    best: str = ''
+    runner: str = ''
+    error: float = 0.
+    gap: float = 0.
+
+
+def valid_profile(profile, count):
+    if not isinstance(profile, (list, tuple)) or len(profile) != count or count not in (3, 4):
+        return False
+    previous = -1.
+    for point in profile:
+        if not isinstance(point, (tuple, list)) or len(point) != 3:
+            return False
+        if not all(type(n) in (int, float) and 0 < n < 1 for n in point):
+            return False
+        x,y,width = point
+        if not (.009 <= width <= .16 and width/2 <= x <= 1-width/2 and x > previous):
+            return False
+        previous = x + width/2
+    return True
 
 
 def thumbnail(im):
@@ -109,7 +135,7 @@ class Matcher:
         return sorted(found,key=lambda hit:hit.box[1])
 
     def scan(self, image, profile, candidates, max_error=.120, min_gap=.023, *, partial=False,
-             blocked=None, wanted=()):
+             blocked=None, wanted=(), checks=None):
         keys, db = self._inputs(candidates)
         if db is None or len(db) < 2:
             return Recognition(None,'此英雄缺少可用图标')
@@ -118,14 +144,23 @@ class Matcher:
             if abs(width/height-16/9) > .065:
                 return Recognition(None,'游戏窗口比例不同，请校准商店')
             profile = DEFAULT_PROFILE
+        if not valid_profile(profile,len(profile)):
+            return Recognition(None,'商品位置无效，请重新校准')
         results = []
         icons=[]
         occluded = 0
         for slot,(rx, ry, rw) in enumerate(profile):
             x, y, w = rx*width, ry*height, rw*width
+            box=(round(x-w/2),round(y-w*.34),round(x+w/2),round(y+w*.34))
+            if box[1]<0 or box[3]>height or w<5:
+                if checks is not None:
+                    checks.append(SlotCheck(slot,box,'越界'))
+                continue
             if blocked:
                 left,top,right,bottom=blocked
                 if x+w/2>left and x-w/2<right and y+w*.36>top and y-w*.36<bottom:
+                    if checks is not None:
+                        checks.append(SlotCheck(slot,box,'被遮挡'))
                     occluded += 1
                     continue
             # Allow small center and size changes introduced by UI scaling.
@@ -143,12 +178,14 @@ class Matcher:
                 scores = np.minimum(scores,error)
             first, second = np.argsort(scores)[:2]
             best, runner = float(scores[first]), float(scores[second])
+            if checks is not None:
+                reason = '误差大' if best > max_error else '相近' if runner-best < min_gap else '通过'
+                checks.append(SlotCheck(slot,box,reason,keys[first],keys[second],best,runner-best))
             if best > max_error or runner-best < min_gap:
                 if partial:
                     continue
                 return Recognition(None, '商店未打开或图标不清晰，请用截图校准')
             results.append(keys[first])
-            box=(round(x-w/2),round(y-w*.34),round(x+w/2),round(y+w*.34))
             icons.append(ShopIcon(keys[first],slot,box))
         total = len(profile)
         if results and (len(results)==total or partial) and wanted and self.catalogue:
@@ -218,60 +255,6 @@ def foreground_dota_rect():
 
 def grab_player_view(box):
     return ImageGrab.grab(bbox=box, all_screens=True)
-
-
-class OverlayHotkeys:
-    SCAN = 0x77  # F8
-    RECOVER = 0x78  # F9
-    HIDE = 0x79  # F10
-    KEYS = (SCAN, RECOVER, HIDE)
-
-    def __init__(self):
-        self.events=SimpleQueue()
-        self.registered=frozenset(self.KEYS)
-        self.fallback_down=set()
-        self.stop=Event()
-        self.worker=None
-        if os.name=='nt':
-            self.worker=Thread(target=self._listen,daemon=True,name='overlay-hotkeys')
-            self.worker.start()
-
-    def _listen(self):
-        user32=ctypes.windll.user32
-        modifiers=0x4000 | 0x02 | 0x01  # No repeat, Ctrl, Alt.
-        self.registered=frozenset(
-            key for key in self.KEYS if user32.RegisterHotKey(None,key,modifiers,key)
-        )
-        try:
-            message=wintypes.MSG()
-            while not self.stop.is_set():
-                while user32.PeekMessageW(ctypes.byref(message),None,0x0312,0x0312,1):
-                    self.events.put(int(message.wParam))
-                self.stop.wait(.025)
-        finally:
-            for key in self.registered:
-                user32.UnregisterHotKey(None,key)
-
-    def take(self):
-        pressed=set()
-        try:
-            while True:
-                pressed.add(self.events.get_nowait())
-        except Empty:
-            pass
-        unregistered=set(self.KEYS)-self.registered
-        if unregistered:
-            down=ctypes.windll.user32.GetAsyncKeyState
-            ctrl_alt=down(0x11)&0x8000 and down(0x12)&0x8000
-            fallback={key for key in unregistered if ctrl_alt and down(key)&0x8000}
-            pressed.update(fallback-self.fallback_down)
-            self.fallback_down=fallback
-        return pressed
-
-    def close(self):
-        self.stop.set()
-        if self.worker:
-            self.worker.join(timeout=1)
 
 
 def set_click_through(hwnd, enabled):

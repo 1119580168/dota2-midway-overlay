@@ -106,7 +106,7 @@ class EstimateTests(unittest.TestCase):
 
     def test_new_antique_eligibility_and_recipe_offers(self):
         cases=(('item_dc_apex',31,3000),('item_dc_arcanists_armor',15,1500),
-               ('item_dc_vermillion_robe',10,1000),('item_dc_vindicators_axe',16,250))
+               ('item_dc_vermillion_robe',11,1000),('item_dc_vindicators_axe',16,250))
         for item,hero_count,cost in cases:
             with self.subTest(item=item):
                 heroes={hero for hero,pool in DATA['heroes'].items() if item in pool['antique']}
@@ -120,7 +120,7 @@ class EstimateTests(unittest.TestCase):
                     self.assertEqual(offer.remaining,cost)
                     self.assertGreater(offer.weight,0)
         self.assertIn('item_dc_arcanists_armor',DATA['heroes']['bex']['antique'])
-        self.assertNotIn('item_dc_vermillion_robe',DATA['heroes']['bex']['antique'])
+        self.assertIn('item_dc_vermillion_robe',DATA['heroes']['bex']['antique'])
         self.assertNotIn('item_dc_vindicators_axe',DATA['heroes']['bex']['antique'])
         for pool in DATA['heroes'].values():
             self.assertNotIn('item_dc_vambrace',pool['antique'])

@@ -74,7 +74,16 @@ def previous(stage):
     return None
 
 
-def header_crops(image):
+def valid_region(box):
+    return (isinstance(box, (list,tuple)) and len(box)==4 and
+            all(type(n) in (int,float) and 0<=n<=1 for n in box) and
+            .018 <= box[2]-box[0] <= .55 and .006 <= box[3]-box[1] <= .22)
+
+
+DEFAULT_REGIONS = {'title': (.445,0,.555,.046), 'next': (.429,.059,.571,.080)}
+
+
+def header_crops(image, regions=None):
     width,height=image.size
     def crop(rect, scale, style='gray'):
         source=image.crop(tuple(round(scale*axis) for scale,axis in zip(
@@ -92,7 +101,8 @@ def header_crops(image):
             border=20
         else:
             part=ImageOps.invert(ImageOps.autocontrast(source.convert('L')))
-        resized=part.resize((part.width*scale,part.height*scale),Image.Resampling.BICUBIC)
+        scale=min(scale, (2450-2*border)/max(1,part.width,part.height))
+        resized=part.resize((max(1,round(part.width*scale)),max(1,round(part.height*scale))),Image.Resampling.BICUBIC)
         return ImageOps.expand(resized,border=border,fill=255)
 
     title = crop((.463,.001,.537,.046),3)
@@ -101,14 +111,24 @@ def header_crops(image):
     upcoming = crop((.470,.059,.530,.080),5,'gold')
     upcoming_wide = crop((.429,.066,.571,.080),6)
     upcoming_small = crop((.465,.0656,.535,.0756),5,'small text')
-    return (title,timer_title,title_color),(upcoming,upcoming_wide,upcoming_small)
+    titles=(title,timer_title,title_color)
+    subtitles=(upcoming,upcoming_wide,upcoming_small)
+    for key,rect in (regions or {}).items():
+        if not valid_region(rect):
+            continue
+        if key=='title':
+            titles=(crop(rect,3),crop(rect,3,'gold'),crop(rect,4,'small text'))
+        elif key=='next':
+            subtitles=(crop(rect,5,'gold'),crop(rect,6),crop(rect,5,'small text'))
+    return titles,subtitles
 
 
 class RoundOcr:
     """Persistent Windows OCR helper. Inputs contain only two cropped HUD rows."""
-    def __init__(self, helper: Path):
+    def __init__(self, helper: Path, language='auto'):
+        self.language=language if language in ('auto','zh','en') else 'auto'
         self.process = subprocess.Popen(
-            ['powershell.exe','-NoProfile','-NonInteractive','-File',str(helper)],
+            ['powershell.exe','-NoProfile','-NonInteractive','-File',str(helper),self.language],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
             text=True,encoding='ascii',creationflags=subprocess.CREATE_NO_WINDOW
         )
@@ -116,15 +136,23 @@ class RoundOcr:
         self.reader=Thread(target=self._read,daemon=True)
         self.reader.start()
         try:
-            if self.output.get(timeout=6)!='READY':
-                raise OSError('Windows OCR unavailable')
+            info=self.output.get(timeout=7).split('|')
+            if info[0]!='READY':
+                if info[0]=='UNAVAILABLE':
+                    raise OSError('没有匹配的 OCR 语言，请安装文字识别组件或改用系统语言')
+                raise OSError('OCR 助手启动失败，请检查 PowerShell 和系统策略')
+            self.recognizer=info[1]
+            self.languages=info[2]
         except Exception:
             self.close()
             raise
 
     def _read(self):
-        for line in self.process.stdout:
-            self.output.put(line.strip())
+        try:
+            for line in self.process.stdout:
+                self.output.put(line.rstrip('\r\n'))
+        finally:
+            self.output.put('EXIT')
 
     def recognize(self,image):
         out=BytesIO()
@@ -133,21 +161,31 @@ class RoundOcr:
         self.process.stdin.write(packet+'\n')
         self.process.stdin.flush()
         answer=self.output.get(timeout=3)
-        return base64.b64decode(answer[3:]).decode('utf-8') if answer.startswith('OK ') else ''
+        if not answer.startswith('OK '):
+            raise OSError('Windows OCR 识别失败，请重试或缩小取字区域')
+        return base64.b64decode(answer[3:]).decode('utf-8')
 
-    def read_round(self,image):
-        titles, subtitles=header_crops(image)
+    def read_round(self,image,regions=None,trace=None):
+        titles, subtitles=header_crops(image,regions)
+        def read(part,key):
+            result=self.recognize(part)
+            if trace is not None:
+                trace[key].append(result)
+            return result
         for title in titles:
-            text=self.recognize(title)
+            text=read(title,'title')
             result=parse_round(text,'')
             if result.phase=='backstage':
                 for subtitle in subtitles:
-                    result=parse_round(text,self.recognize(subtitle))
+                    result=parse_round(text,read(subtitle,'next'))
                     if result.stage:
                         return result
                 return result
             if result.phase=='combat':
                 return result
+        if trace is not None:
+            for subtitle in subtitles:
+                read(subtitle,'next')
         return RoundReading(None,'unknown')
 
     def close(self):

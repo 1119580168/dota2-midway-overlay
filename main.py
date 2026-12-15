@@ -2,7 +2,6 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from queue import Empty
 from secrets import token_hex
 import argparse
 import json
@@ -12,7 +11,10 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import time
 
-from PIL import Image, ImageTk
+from shortcuts import ACTIONS, IDS, from_settings, label, unavailable, validate
+from shortcut_ui import KeyEditor
+from diagnosis_ui import DiagnosisWindow, capture
+from diagnostics import clean_regions, scan_shop, ocr_failure, OCR_ERRORS
 
 from gsi import GsiReceiver, FRESH_FOR, PORT, find_steam_game, install
 from model import ShopModel
@@ -20,7 +22,7 @@ from obs_source import BrowserOutput
 from overlay_ui import OverlayView, RANKED, TABS, BG, PANEL, EDGE, TEXT, GOLD
 from onboarding import Guide, STEAM_OPTION, first_launch, window_icon
 from roundocr import RoundOcr, RoundReading, STAGES
-from screen import Matcher, OverlayHotkeys, Recognition, dpi_aware, foreground_dota_rect, grab_player_view
+from screen import Matcher, OverlayHotkeys, Recognition, valid_profile, dpi_aware, foreground_dota_rect, grab_player_view
 
 ROOT = Path(__file__).resolve().parent
 SETTINGS = Path(os.environ.get('LOCALAPPDATA',str(ROOT))) / 'MidwayOverlay/settings.json'
@@ -96,7 +98,16 @@ class Overlay:
         self.session_hero = None
         self.source = '待连接'
         self.screen_status = '读屏待机'
-        self.profile = settings.get('profile')
+        slots=settings.get('slots',3)
+        slots=slots if type(slots) is int and slots in (3,4) else 3
+        profile=settings.get('profile')
+        self.profile=profile if valid_profile(profile,3) or valid_profile(profile,4) else None
+        self.ocr_regions=clean_regions(settings.get('ocr_regions'))
+        self.ocr_enabled=bool(settings.get('ocr_enabled',True))
+        language=settings.get('ocr_language','auto')
+        self.ocr_language=language if language in ('auto','zh','en') else 'auto'
+        self.ocr_note=''
+        self.diagnosis=None
         self.work = ThreadPoolExecutor(max_workers=1,thread_name_prefix='shop-scan')
         self.future = None
         self.matcher = None
@@ -108,7 +119,11 @@ class Overlay:
         self.previous_scan = ()
         self.scan_due = 0
         self.draw_due = None
-        self.hotkeys = OverlayHotkeys()
+        self.keymap=from_settings(settings.get('shortcuts'))
+        self.hotkeys=OverlayHotkeys(self.keymap)
+        self.key_editor=None
+        if not self.can_restore():
+            start_rect=None
         self.shop_visible = False
         self.shop_capture = None
         self.last_shop_time = 0
@@ -130,7 +145,7 @@ class Overlay:
         self.gold = tk.StringVar()
         self.luck = tk.StringVar(value=str(settings.get('luck','')))
         self.stage = tk.StringVar(value='未确认')
-        self.slots = tk.IntVar(value=settings.get('slots',3))
+        self.slots = tk.IntVar(value=slots)
         self.manual = tk.BooleanVar(value=settings.get('manual',True))
         self.extra_discount = tk.BooleanVar(value=settings.get('extra_discount',False))
         self.auto_scan = tk.BooleanVar(value=settings.get('auto_scan',True))
@@ -429,7 +444,7 @@ class Overlay:
             return
         self.guide_open=True
         try:
-            Guide(self.root,install=self.install_config,replay=True).run()
+            Guide(self.root,install=self.install_config,replay=True,bindings=self.keymap).run()
         finally:
             self.guide_open=False
 
@@ -460,47 +475,100 @@ class Overlay:
         self.view.go('pool',TABS[0])
         self.schedule()
 
-    def calibrate_file(self):
-        path=filedialog.askopenfilename(title='选择已打开商店的游戏截图',filetypes=[('游戏截图','*.png *.jpg *.jpeg *.webp')],parent=self.root)
-        if not path:
-            return
+    def shortcut(self,name):
+        return label(self.keymap,name)
+
+    def can_restore(self):
+        keys=self.hotkeys.registered
+        return not isinstance(keys,frozenset) or IDS['recover'] in keys
+
+    def edit_shortcuts(self):
+        if self.key_editor:
+            self.key_editor.win.lift()
+        else:
+            self.key_editor=KeyEditor(self)
+
+    def apply_shortcuts(self,requested):
+        validate(requested)
+        mapping=from_settings(requested)
+        old=self.hotkeys
+        original=set(unavailable(self.keymap,old.registered))
+        old.close()
+        trial=None
         try:
-            with Image.open(path) as original:
-                original.load()
-                screenshot=original.convert('RGB')
-        except (OSError,ValueError) as exc:
-            messagebox.showerror('商店校准',str(exc),parent=self.root)
-            return
-        win=tk.Toplevel(self.root)
-        win.title('校准常规商品图标')
-        win.configure(bg=BG)
-        win.attributes('-topmost',True)
-        caption=tk.StringVar(value=f'从左到右点击 {self.slots.get()} 个常规商品成品图标的中心。')
-        ttk.Label(win,textvariable=caption,padding=7).pack(fill='x')
-        screenshot.thumbnail((min(1100,self.root.winfo_screenwidth()-50),650))
-        photo=ImageTk.PhotoImage(screenshot)
-        canvas=tk.Canvas(win,width=photo.width(),height=photo.height(),highlightthickness=0)
-        canvas.pack()
-        canvas.create_image(0,0,anchor='nw',image=photo)
-        canvas.photo=photo
-        centers=[]
-        def click(evt):
-            centers.append([evt.x/photo.width(),evt.y/photo.height(),38/960])
-            canvas.create_oval(evt.x-9,evt.y-9,evt.x+9,evt.y+9,outline=GOLD,width=3)
-            if len(centers)==self.slots.get():
-                self.profile=centers
-                self.settings['profile']=centers
-                write_settings(self.settings)
-                self.screen_status='已校准，下次打开商店自动识别'
-                self.update_status()
-                win.destroy()
+            trial=OverlayHotkeys(mapping)
+            failures=[k for k in unavailable(mapping,trial.registered)
+                      if k not in original or mapping[k]!=self.keymap[k] or k in ('recover','hide')]
+            if failures:
+                k=failures[0]
+                raise ValueError(f'「{ACTIONS[k]}」的 {mapping[k]} 被占用或系统不允许注册。已保留原设置，请换一个组合。')
+            write_settings(dict(self.settings,shortcuts=mapping))
+        except Exception:
+            if trial:
+                trial.close()
+            self.hotkeys=OverlayHotkeys(self.keymap)
+            raise
+        self.settings['shortcuts']=self.keymap=mapping
+        self.hotkeys=trial
+        self.schedule()
+
+    def diagnose(self, live=False):
+        if self.diagnosis:
+            if live:
+                self.diagnosis.countdown(200)
             else:
-                caption.set(f'已标定 {len(centers)} 栏，请点击下一件成品。')
-        canvas.bind('<Button-1>',click)
+                self.diagnosis.win.lift()
+            return
+        frame=None
+        problem=''
+        if live:
+            try:
+                frame=capture()
+            except (ValueError,OSError):
+                problem='未抓到前台游戏，请在游戏中使用诊断快捷键，或用延时截取。'
+        self.diagnosis=DiagnosisWindow(self,frame,problem)
+        # Never publish diagnostic pixels, replay results or sample marks to OBS.
+        self.view.show('hidden')
+        if self.future:
+            self.future[3].cancel()
+            self.future=None
+
+    def reset_ocr(self):
+        if self.ocr is not None:
+            self.ocr.close()
+            self.ocr=None
+        self.ocr_unavailable=False
+        self.ocr_note=''
+
+    def configure_scanner(self,st,auto,highlight):
+        new=dict(self.settings,profile=st['profile'],slots=st['slots'],ocr_regions=st['regions'],
+                 ocr_enabled=st['enabled'],ocr_language=st['language'],
+                 auto_scan=auto,highlight_shop=highlight)
+        write_settings(new)
+        self.settings.update(new)
+        self.profile=st['profile']
+        self.slots.set(st['slots'])
+        self.ocr_regions=st['regions']
+        self.ocr_enabled=st['enabled']
+        self.ocr_language=st['language']
+        self.auto_scan.set(auto)
+        self.view.highlight_shop.set(highlight)
+        self.work.submit(self.reset_ocr)
+        self.pending_round=self.last_combat_round=self.active_stage=None
+        self.shop_capture=None
+        self.previous_scan=()
+        self.scan_due=0
+        self.screen_status='读屏设置已保存'
+        self.update_status()
 
     def scan_visible(self, manual=False):
         key=self.current_hero()
+        if self.diagnosis:
+            return
         if not key:
+            if manual:
+                self.screen_status='请先选英雄，或打开识别诊断'
+                self.update_status()
             return
         if self.future is not None:
             if manual:
@@ -514,7 +582,7 @@ class Overlay:
             return
         profile=self.profile
         slots=self.slots.get()
-        needs_profile = (not profile and slots!=3) or (profile and len(profile)!=slots)
+        enabled,language,regions=self.ocr_enabled,self.ocr_language,self.ocr_regions
         blocked=None
         if self.root.state()=='normal':
             rx=self.root.winfo_rootx()-rect[0]
@@ -530,24 +598,19 @@ class Overlay:
             if foreground_dota_rect()!=rect:
                 return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown')
             reading=RoundReading(None,'unknown')
-            try:
-                if self.ocr is None and not self.ocr_unavailable:
-                    self.ocr=RoundOcr(ROOT/'round-ocr.ps1')
-                if self.ocr:
-                    reading=self.ocr.read_round(picture)
-            except (OSError, Empty, ValueError):
-                if self.ocr:
-                    self.ocr.close()
-                    self.ocr=None
-                self.ocr_unavailable=True
-            if reading.phase=='combat':
-                return Recognition(None,'战斗中 · 商店识别待机'), reading
-            if needs_profile:
-                return Recognition(None,'栏位数有变化，请使用本局截图重新校准'), reading
+            if enabled:
+                try:
+                    if self.ocr is None and not self.ocr_unavailable:
+                        self.ocr=RoundOcr(ROOT/'round-ocr.ps1',language)
+                    if self.ocr:
+                        reading=self.ocr.read_round(picture,regions)
+                except OCR_ERRORS as exc:
+                    self.reset_ocr()
+                    self.ocr_unavailable=True
+                    self.ocr_note=ocr_failure(exc)
             if self.matcher is None:
                 self.matcher=Matcher(ROOT/'assets',self.data['items'],self.data)
-            detected=self.matcher.scan(picture,profile,candidates,partial=(reading.phase=='backstage' or manual),
-                                       blocked=blocked,wanted=wanted)
+            detected=scan_shop(self.matcher,picture,profile,slots,candidates,blocked,wanted,reading,manual)
             if foreground_dota_rect()!=rect:
                 return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown')
             return detected, reading
@@ -571,7 +634,7 @@ class Overlay:
         elif not result.items and time.monotonic()-self.last_shop_time>2.2:
             self.shop_visible=False
         self.previous_scan=result.items or ()
-        self.screen_status=result.message
+        self.screen_status=result.message + (" · OCR 异常，请打开识别诊断" if self.ocr_unavailable else "")
         if previous!=(self.active_stage,self.shop_visible,self.parts_shelf(),self.shop_capture):
             self.schedule()
 
@@ -677,10 +740,10 @@ class Overlay:
         if self.shop_capture and now-self.last_shop_time>2.5:
             self.shop_capture=None
             self.schedule()
-        if not self.guide_open and (self.live or self.assume_event.get() or self.shop_capture or self.view.game_active) and now>=self.next_focus_check:
+        if not self.key_editor and not self.diagnosis and not self.guide_open and (self.live or self.assume_event.get() or self.shop_capture or self.view.game_active) and now>=self.next_focus_check:
             self.next_focus_check=now+(.14 if self.shop_capture else .38)
             self.view.follow_game(foreground_dota_rect())
-        if self.auto_scan.get() and self.current_hero() and self.round_source!='演示' and now>=self.scan_due:
+        if not self.key_editor and not self.diagnosis and self.auto_scan.get() and self.current_hero() and self.round_source!='演示' and now>=self.scan_due:
             fast=(self.shop_visible or self.previous_scan) and self.watched_here() and self.view.highlight_shop.get()
             self.scan_due=now+(1.5 if self.active_stage else .36 if fast else .95)
             self.scan_visible()
@@ -696,8 +759,29 @@ class Overlay:
 
     def check_hotkeys(self):
         pressed=self.hotkeys.take()
-        if self.guide_open:
+        if self.guide_open or self.key_editor:
             return
+        if OverlayHotkeys.DEBUG in pressed:
+            self.diagnose(True)
+            return
+        if self.diagnosis:
+            return
+        if IDS['auto'] in pressed or IDS['highlight'] in pressed:
+            if IDS['auto'] in pressed:
+                self.auto_scan.set(not self.auto_scan.get())
+                self.scan_due=0
+            if IDS['highlight'] in pressed:
+                highlight=self.view.highlight_shop
+                highlight.set(not highlight.get())
+                if not highlight.get():
+                    self.view.highlights.hide()
+            self.screen_status=('自动识别' + ('开' if self.auto_scan.get() else '关') + ' · 商店高亮' +
+                                ('开' if self.view.highlight_shop.get() else '关'))
+            self.update_status()
+            try:
+                self.save_preferences()
+            except OSError:
+                self.view.info.set('未能保存，请检查设置目录权限')
         if OverlayHotkeys.SCAN in pressed:
             self.scan_visible(True)
         if OverlayHotkeys.RECOVER in pressed:
@@ -715,15 +799,20 @@ class Overlay:
         write_settings(self.settings)
 
     def close(self):
+        if self.key_editor:
+            self.key_editor.close()
+        if self.diagnosis:
+            self.diagnosis.close(restore=False)
         self.save_preferences()
         self.hotkeys.close()
         if self.obs:
             self.obs.close()
         if self.receiver:
             self.receiver.close()
-        if self.ocr:
-            self.ocr.close()
-        self.work.shutdown(wait=False,cancel_futures=True)
+        if self.future:
+            self.future[3].cancel()
+        self.work.submit(self.reset_ocr)
+        self.work.shutdown(wait=False)
         self.root.destroy()
 
 

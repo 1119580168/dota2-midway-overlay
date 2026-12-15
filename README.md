@@ -4,7 +4,7 @@
 
 **作者　b站：普普通通的异邦人**　 · 　Windows x64　 · 　玩家制作
 
-[**下载 Windows x64 免安装版 v1.1.1**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.1.1/MidwayOverlay-v1.1.1-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
+[**下载 Windows x64 免安装版 v1.2.0**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.2.0/MidwayOverlay-v1.2.0-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
 
 完整解压后进入 `MidwayOverlay` 文件夹，双击 `MidwayOverlay.exe`。首次启动可先试用离线演示。
 
@@ -14,14 +14,35 @@
 
 ## 下载与首次启动
 
-1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.1.1-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.1.1/MidwayOverlay-v1.1.1-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
+1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.2.0-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.2.0/MidwayOverlay-v1.2.0-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
 2. 首次打开会显示作者页和三步引导。可以跳过，也可以在最后一步试用离线演示。以后只在主动点击齿轮 →「查看引导」时显示。
 3. 需要同步游戏时，在引导或设置中点击「安装 GSI 配置」。在 Steam → Dota 2 → 属性 → 通用 → 启动选项中追加 `-gamestateintegration`，保留已有参数，再重启游戏。
 4. 选择无边框或窗口化模式。进入活动后，面板随英雄切换，也可以在未连接时选头像预览。
 
-## 本版古董池
+## 识别不到，或识别后没有高亮？
 
-新增极、秘术师铠甲、朱红长袍、正义之斧。极在全部 31 位活动英雄的古董池中，另外三件按英雄分配。选择英雄后打开「古董」，点星标可追踪成品和缺件。极可用臂甲搭配掠夺者之斧、神秘法杖或鹰歌弓，臂甲也可继续展开。
+打开主面板底部的「F7 诊断」，或点齿轮 →「界面与接入」→「识别诊断」。**商品靠图标匹配，关卡靠 Windows OCR。** 英雄、金币和背包由本机 GSI 同步，三项可以分开排查。
+
+1. **先点「示例自检」**。即使没开游戏，也应识别到散华、夜叉和空明杖。金框是散华，绿框是合成黑皇杖还缺的食人魔之斧。中文 OCR 正常时，会读到后台、已完成 1-1。
+2. **检查自己的画面**。打开后台商店，移开鼠标提示，按 **Ctrl + Alt + F7**。也可用 3 秒延时抓取或导入完整截图。选对英雄、栏数和识别语言，再看每一栏的匹配结果。
+3. **按问题校准**。商品位置不准就从左到右点选成品图标。关卡读错就框选标题和下一关。识别正确却没亮，先查星标、背包和配方分支，再点「测试高亮框」验证窗口能否画出来。
+4. **点「保存并应用」后关闭诊断**。回到游戏按 **Ctrl + Alt + F8** 实测。仍有问题可点「复制排查报告」，确认内容后自行发送。报告不含截图、OCR 原文、令牌和文件路径。
+
+![示例自检中识别到三栏，金框标出散华，绿框标出食人魔之斧](docs/diagnostics.png)
+
+## 快速检查与改键
+
+在「识别诊断」右上角点 **快速检查**，先看显示模式、前台窗口、分辨率与栏位，再检查 GSI、OCR、星标和快捷键。遇到疑似独占全屏，先把 Dota 2 视频模式调成无边框窗口，再次抓取。窗口铺满显示器时，插件会结合系统状态和游戏配置给出提示。请留意「仅供参考」和「无法确认」的区别。
+
+点齿轮 → **快捷键**，或在诊断窗口点 **自定义按键**。可以改 6 个全局动作和 3 个窗口内动作。自动识别、高亮两个开关默认未绑定。保存时检查重复和 Windows 注册冲突，可恢复默认。下表列出的是初始组合。
+
+<img src="docs/shortcuts.png" alt="全局快捷键、窗口内快捷键与注册状态" width="530">
+
+## 本版数据
+
+商店、纪念品和镶嵌强化同步至客户端 **7034**（Steam 构建 27397758）。覆盖 31 位英雄、368 个物品条目、184 条纪念品说明和 852 条镶嵌强化。本次有 10 位英雄的装备、古董或纪念品池发生变化。朱红长袍现在可由包括贝格至友在内的 11 位英雄刷到。
+
+选择英雄后打开「古董」，点星标可追踪成品和缺件。极可用臂甲搭配掠夺者之斧、神秘法杖或鹰歌弓，臂甲也可继续展开。
 
 ## 4K 缩放与副屏
 
@@ -40,6 +61,9 @@
 | 查物品池 | 查看常规装备、古董、纪念品、镶嵌强化及限时特惠 |
 | 看缺件 | 给装备加星，打开「只看关注」，按分支展开或合并为散件 |
 | 校正估算 | 在「局内数据」补充关卡、总运气、栏位数或背包，在「商店记录」登记跳过和固定 |
+| 截图诊断 | Dota 2 在前台时按 **Ctrl + Alt + F7**，只做预览 |
+| 诊断窗口内 | **F5** 示例自检，**Ctrl + R** 重新识别 |
+| 面板搜索 | **Ctrl + F**，在显示搜索框时生效 |
 | 手动识别 | Dota 2 在前台时按 **Ctrl + Alt + F8** |
 | 切换面板和小窗 | **Ctrl + Alt + F9**，实战小窗支持点击穿透 |
 | 隐藏或恢复 | **Ctrl + Alt + F10** |
@@ -50,13 +74,13 @@
 - GSI 只在本机 `127.0.0.1:27616` 接收英雄、金币、背包等数据。商店使用可见图标匹配，关卡使用 Windows OCR。切出游戏、遮挡和分辨率差异可能影响识别。可以通过设置校准或手动补录。
 - 程序在本机结合金币、背包、关卡和本关商店记录，估算下一批商品中目标至少出现一次的概率。服务端完整候选与权重不可见，结果仅供参考。运气不会直接乘到单件装备的概率上。
 - 透明浏览器源用独立的本机只读端口 `27617`。程序不保存实时截图或原始 GSI 报文。星标、偏好和随机令牌保存在 `%LOCALAPPDATA%\MidwayOverlay\settings.json`。请勿上传个人配置。
-- 此版本提供客户端 7022 的装备和配方快照，以及 7004 的镶嵌词条资料。游戏更新后可能存在差异。资料与图标已随仓库提供，运行和打包不需要提取游戏文件。
+- 资料为 7034 静态快照。部分技能的基础配置只列到传说，已核实的高阶效果另行标注。游戏更新后可能存在差异。资料与图标已随仓库提供，运行和打包不需要提取游戏文件。
 
 更多说明见 [使用说明](使用说明.md) 和 [版本说明](RELEASE_NOTES.md)。
 
 ## 从源码运行和打包
 
-在 Windows x64 上使用带 Tk 的 CPython 3.12，打开仓库目录中的 PowerShell。
+在 Windows x64 上使用带 Tk 的 CPython 3.12，打开仓库目录中的 PowerShell。完整测试需要 Windows 中文 OCR。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -66,7 +90,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build_release.py
 ```
 
-只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.1.1/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
+只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.2.0/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
 
 ## 说明
 

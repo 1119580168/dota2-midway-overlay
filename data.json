@@ -1,7 +1,7 @@
 {
-  "client": 7022,
-  "build": 27275492,
-  "affixClient": 7004,
+  "client": 7034,
+  "build": 27397758,
+  "affixClient": 7034,
   "heroes": {
     "arc_warden": {
       "name": "天穹守望者",
@@ -58,9 +58,9 @@
       "flex": [
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
-        "item_dark_carnival_relic_shukuchi",
+        "item_dark_carnival_relic_gummy_vitamin",
         "item_dark_carnival_relic_tag_team",
-        "item_dark_carnival_relic_unicycle",
+        "item_dark_carnival_relic_froglings",
         "item_dark_carnival_relic_arcane_bolt",
         "item_dark_carnival_relic_veil_of_avernus",
         "item_dark_carnival_relic_clasureme_cloak",
@@ -161,8 +161,7 @@
         "item_aghanims_shard",
         "item_dc_boots_of_bearing",
         "item_ristuls_devotion",
-        "item_starforge",
-        "item_radiance"
+        "item_starforge"
       ],
       "antique": [
         "item_wand_of_the_brine",
@@ -177,7 +176,8 @@
         "item_dc_arcanists_armor",
         "item_treads_of_ermacor",
         "item_dc_devils_will",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_vermillion_robe"
       ],
       "relic": [
         "item_dark_carnival_relic_bloated_bilesac",
@@ -186,7 +186,6 @@
         "item_dark_carnival_relic_engorgers_orb",
         "item_dark_carnival_relic_oyo_malt_draught",
         "item_dark_carnival_relic_stormcrafters_armor",
-        "item_dark_carnival_relic_trample_hooves",
         "item_dark_carnival_relic_chaotic_sacrifice",
         "item_dark_carnival_relic_frostbite_skull",
         "item_dark_carnival_relic_wisp_spirits",
@@ -194,19 +193,16 @@
         "item_dark_carnival_relic_veil_of_avernus",
         "item_dark_carnival_relic_proximity_mine",
         "item_dark_carnival_relic_deploy_turrets",
-        "item_dark_carnival_relic_shadow_wave",
-        "item_dark_carnival_relic_death_ward"
+        "item_dark_carnival_relic_death_ward",
+        "item_dark_carnival_relic_clasureme_cloak",
+        "item_dark_carnival_relic_shadow_wave"
       ],
       "flex": [
         "item_dark_carnival_relic_shopkeepers_favor",
         "item_dark_carnival_relic_goblins_greed",
         "item_dark_carnival_relic_strygwyrs_tooth",
-        "item_dark_carnival_relic_admirals_cutlass",
-        "item_dark_carnival_relic_dark_rift_scythe",
-        "item_dark_carnival_relic_wild_raptors",
         "item_dark_carnival_relic_nishai_totem",
         "item_dark_carnival_relic_runic_infusion",
-        "item_dark_carnival_relic_clasureme_cloak",
         "item_dark_carnival_relic_gorgons_gem",
         "item_dark_carnival_relic_overload",
         "item_dark_carnival_relic_healing_ward",
@@ -214,7 +210,11 @@
         "item_dark_carnival_relic_unicycle",
         "item_dark_carnival_relic_holy_persuasion",
         "item_dark_carnival_relic_bone_guard",
-        "item_dark_carnival_relic_aggrons_lucky_tibia"
+        "item_dark_carnival_relic_aggrons_lucky_tibia",
+        "item_dark_carnival_relic_caustic_finale",
+        "item_dark_carnival_relic_old_pebble",
+        "item_dark_carnival_relic_whirling_death",
+        "item_dark_carnival_relic_fatal_bonds"
       ]
     },
     "crystal_maiden": {
@@ -362,7 +362,6 @@
     "dawnbreaker": {
       "name": "破晓辰星",
       "normal": [
-        "item_desolator",
         "item_black_king_bar",
         "item_greater_crit",
         "item_assault",
@@ -375,7 +374,8 @@
         "item_aghanims_shard",
         "item_satanic",
         "item_berserkers_sabatons",
-        "item_ristuls_devotion"
+        "item_ristuls_devotion",
+        "item_monkey_king_bar"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -390,7 +390,8 @@
         "item_dc_vermillion_robe",
         "item_dc_apex",
         "item_dc_arcanists_armor",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_watchers_gaze"
       ],
       "relic": [
         "item_dark_carnival_relic_gleaming_hammer",
@@ -415,7 +416,6 @@
         "item_dark_carnival_relic_goblins_greed",
         "item_dark_carnival_relic_strygwyrs_tooth",
         "item_dark_carnival_relic_admirals_cutlass",
-        "item_dark_carnival_relic_froglings",
         "item_dark_carnival_relic_proximity_mine",
         "item_dark_carnival_relic_deploy_turrets",
         "item_dark_carnival_relic_wisp_spirits",
@@ -508,7 +508,6 @@
       "normal": [
         "item_hurricane_pike",
         "item_mjollnir",
-        "item_desolator",
         "item_greater_crit",
         "item_butterfly",
         "item_satanic",
@@ -524,7 +523,8 @@
         "item_aghanims_shard",
         "item_wind_waker",
         "item_berserkers_sabatons",
-        "item_starforge"
+        "item_starforge",
+        "item_monkey_king_bar"
       ],
       "antique": [
         "item_treads_of_ermacor",
@@ -536,7 +536,8 @@
         "item_slippers_of_the_abyss",
         "item_dc_princes_knife",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_watchers_gaze"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1007,7 +1008,6 @@
         "item_dark_carnival_relic_bone_guard",
         "item_dark_carnival_relic_curiosity",
         "item_dark_carnival_relic_bristleback",
-        "item_dark_carnival_relic_death_ward",
         "item_dark_carnival_relic_sun_beam",
         "item_dark_carnival_relic_unicycle"
       ]
@@ -1291,7 +1291,6 @@
         "item_dark_carnival_relic_admirals_cutlass",
         "item_dark_carnival_relic_jaw_of_the_vile",
         "item_dark_carnival_relic_nishai_totem",
-        "item_dark_carnival_relic_froglings",
         "item_dark_carnival_relic_proximity_mine",
         "item_dark_carnival_relic_deploy_turrets",
         "item_dark_carnival_relic_wisp_spirits",
@@ -1640,10 +1639,10 @@
         "item_dark_carnival_relic_autocannon",
         "item_dark_carnival_relic_dragon_shells",
         "item_dark_carnival_relic_wisp_spirits",
-        "item_dark_carnival_relic_froglings",
         "item_dark_carnival_relic_wild_raptors",
         "item_dark_carnival_relic_frostbite_skull",
-        "item_dark_carnival_relic_whirling_death"
+        "item_dark_carnival_relic_whirling_death",
+        "item_dark_carnival_relic_curiosity"
       ],
       "flex": [
         "item_dark_carnival_relic_shopkeepers_favor",
@@ -1652,7 +1651,6 @@
         "item_dark_carnival_relic_arcane_bolt",
         "item_dark_carnival_relic_aggrons_lucky_tibia",
         "item_dark_carnival_relic_supernova",
-        "item_dark_carnival_relic_curiosity",
         "item_dark_carnival_relic_gorgons_gem",
         "item_dark_carnival_relic_chaotic_sacrifice",
         "item_dark_carnival_relic_lightning_hands",
@@ -1661,7 +1659,8 @@
         "item_dark_carnival_relic_mark",
         "item_dark_carnival_relic_unicycle",
         "item_dark_carnival_relic_proximity_mine",
-        "item_dark_carnival_relic_deploy_turrets"
+        "item_dark_carnival_relic_deploy_turrets",
+        "item_dark_carnival_relic_bone_guard"
       ]
     },
     "sniper": {
@@ -1890,7 +1889,6 @@
         "item_aghanims_shard",
         "item_berserkers_sabatons",
         "item_hydras_breath",
-        "item_falcon_blade",
         "item_wind_waker",
         "item_ristuls_devotion"
       ],
@@ -1905,7 +1903,8 @@
         "item_watchers_gaze",
         "item_dc_ballista",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ],
       "relic": [
         "item_dark_carnival_relic_eldwurms_heart",
@@ -1964,7 +1963,6 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
-        "item_falcon_blade",
         "item_wind_waker",
         "item_ristuls_devotion"
       ],
@@ -1978,7 +1976,8 @@
         "item_dc_elven_tunic",
         "item_watchers_gaze",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ],
       "relic": [
         "item_dark_carnival_relic_rampage_paws",
@@ -2034,7 +2033,6 @@
         "item_ultimate_scepter",
         "item_black_king_bar",
         "item_aghanims_shard",
-        "item_falcon_blade",
         "item_devastator",
         "item_starforge"
       ],
@@ -2053,7 +2051,8 @@
         "item_dc_trident",
         "item_dc_vermillion_robe",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ],
       "relic": [
         "item_dark_carnival_relic_tether",
@@ -2811,20 +2810,20 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_goblins_greed"
     },
-    "item_dark_carnival_relic_shukuchi": {
-      "name": "织机卫士的护腿",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_shukuchi"
+    "item_dark_carnival_relic_gummy_vitamin": {
+      "name": "维生素软糖",
+      "cost": 5200,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_gummy_vitamin"
     },
     "item_dark_carnival_relic_tag_team": {
       "name": "钴蓝雪球",
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_tag_team"
     },
-    "item_dark_carnival_relic_unicycle": {
-      "name": "独轮车",
+    "item_dark_carnival_relic_froglings": {
+      "name": "青蛙铃铛",
       "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_unicycle"
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_froglings"
     },
     "item_dark_carnival_relic_arcane_bolt": {
       "name": "天裔之杖",
@@ -3194,20 +3193,10 @@
       "cost": 4400,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_nishai_totem"
     },
-    "item_dark_carnival_relic_froglings": {
-      "name": "青蛙铃铛",
-      "cost": 3600,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_froglings"
-    },
     "item_dark_carnival_relic_purification": {
       "name": "全能之神的圆环",
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_purification"
-    },
-    "item_dark_carnival_relic_gummy_vitamin": {
-      "name": "维生素软糖",
-      "cost": 5200,
-      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_gummy_vitamin"
     },
     "item_dark_carnival_relic_aggrons_lucky_tibia": {
       "name": "阿格隆的幸运胫骨",
@@ -3228,6 +3217,11 @@
       "name": "阿兹瑞斯的长矛",
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_juxtapose"
+    },
+    "item_dark_carnival_relic_unicycle": {
+      "name": "独轮车",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_unicycle"
     },
     "item_guardian_greaves": {
       "name": "卫士胫甲",
@@ -3320,21 +3314,6 @@
         }
       ]
     },
-    "item_radiance": {
-      "name": "辉耀",
-      "cost": 4700,
-      "texture": "radiance",
-      "recipes": [
-        {
-          "parts": [
-            "item_relic",
-            "item_talisman_of_evasion"
-          ],
-          "scroll": 0,
-          "recipe": "item_recipe_radiance"
-        }
-      ]
-    },
     "item_wand_of_the_brine": {
       "name": "苍洋魔杖",
       "cost": 5500,
@@ -3391,7 +3370,7 @@
       "texture": "file://{images}/spellicons/bex_cosmic_horrors.png"
     },
     "item_dark_carnival_relic_fertile_wraps": {
-      "name": "繁育裹布（暂译）",
+      "name": "丰饶外衣",
       "cost": 4000,
       "texture": "file://{images}/spellicons/bex_eldritch_grasp.png"
     },
@@ -3498,6 +3477,11 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_lightning_hands"
     },
+    "item_dark_carnival_relic_shukuchi": {
+      "name": "织机卫士的护腿",
+      "cost": 3600,
+      "texture": "item_dark_carnival_game_mode/dark_carnival_relic_shukuchi"
+    },
     "item_dark_carnival_relic_damathryx_belt": {
       "name": "达玛瑞克斯的腰带",
       "cost": 4000,
@@ -3523,19 +3507,19 @@
       "cost": 3600,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_counter_helix"
     },
-    "item_desolator": {
-      "name": "黯灭",
-      "cost": 3500,
-      "texture": "desolator",
+    "item_monkey_king_bar": {
+      "name": "金箍棒",
+      "cost": 5000,
+      "texture": "monkey_king_bar",
       "recipes": [
         {
           "parts": [
-            "item_mithril_hammer",
-            "item_mithril_hammer",
-            "item_blight_stone"
+            "item_demon_edge",
+            "item_blitz_knuckles",
+            "item_quarterstaff"
           ],
-          "scroll": 0,
-          "recipe": "item_recipe_desolator"
+          "scroll": 900,
+          "recipe": "item_recipe_monkey_king_bar"
         }
       ]
     },
@@ -3563,7 +3547,7 @@
       "texture": "file://{images}/spellicons/dawnbreaker_celestial_hammer.png"
     },
     "item_dark_carnival_relic_pulsar_explosion": {
-      "name": "脉冲星爆发（暂译）",
+      "name": "脉冲星爆炸",
       "cost": 4000,
       "texture": "file://{images}/spellicons/dawnbreaker_solar_guardian.png"
     },
@@ -3573,7 +3557,7 @@
       "texture": "file://{images}/spellicons/dawnbreaker_luminosity.png"
     },
     "item_dark_carnival_relic_sunward_armor": {
-      "name": "向阳护甲（暂译）",
+      "name": "向阳铠甲",
       "cost": 4000,
       "texture": "file://{images}/spellicons/dawnbreaker_fire_wreath.png"
     },
@@ -4062,22 +4046,6 @@
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_dragon_shells"
     },
-    "item_monkey_king_bar": {
-      "name": "金箍棒",
-      "cost": 5000,
-      "texture": "monkey_king_bar",
-      "recipes": [
-        {
-          "parts": [
-            "item_demon_edge",
-            "item_blitz_knuckles",
-            "item_quarterstaff"
-          ],
-          "scroll": 900,
-          "recipe": "item_recipe_monkey_king_bar"
-        }
-      ]
-    },
     "item_dark_carnival_relic_drum_magazine": {
       "name": "弹鼓",
       "cost": 4000,
@@ -4137,22 +4105,6 @@
       "name": "备用线圈",
       "cost": 4000,
       "texture": "item_dark_carnival_game_mode/dark_carnival_relic_spare_coil"
-    },
-    "item_falcon_blade": {
-      "name": "猎鹰战刃",
-      "cost": 1125,
-      "texture": "falcon_blade",
-      "recipes": [
-        {
-          "parts": [
-            "item_blades_of_attack",
-            "item_fluffy_hat",
-            "item_sobi_mask"
-          ],
-          "scroll": 250,
-          "recipe": "item_recipe_falcon_blade"
-        }
-      ]
     },
     "item_dark_carnival_relic_trick_hatchets": {
       "name": "飞斧戏法",
@@ -4335,6 +4287,22 @@
         }
       ]
     },
+    "item_falcon_blade": {
+      "name": "猎鹰战刃",
+      "cost": 1125,
+      "texture": "falcon_blade",
+      "recipes": [
+        {
+          "parts": [
+            "item_blades_of_attack",
+            "item_fluffy_hat",
+            "item_sobi_mask"
+          ],
+          "scroll": 250,
+          "recipe": "item_recipe_falcon_blade"
+        }
+      ]
+    },
     "item_solar_crest": {
       "name": "炎阳纹章",
       "cost": 2575,
@@ -4412,6 +4380,21 @@
           ],
           "scroll": 0,
           "recipe": "item_recipe_vladmir"
+        }
+      ]
+    },
+    "item_radiance": {
+      "name": "辉耀",
+      "cost": 4700,
+      "texture": "radiance",
+      "recipes": [
+        {
+          "parts": [
+            "item_relic",
+            "item_talisman_of_evasion"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_radiance"
         }
       ]
     },
@@ -4882,6 +4865,22 @@
         }
       ]
     },
+    "item_desolator": {
+      "name": "黯灭",
+      "cost": 3500,
+      "texture": "desolator",
+      "recipes": [
+        {
+          "parts": [
+            "item_mithril_hammer",
+            "item_mithril_hammer",
+            "item_blight_stone"
+          ],
+          "scroll": 0,
+          "recipe": "item_recipe_desolator"
+        }
+      ]
+    },
     "item_helm_of_iron_will": {
       "name": "铁意头盔",
       "cost": 975,
@@ -5165,10 +5164,10 @@
         }
       ]
     },
-    "item_blight_stone": {
-      "name": "枯萎之珠",
-      "cost": 300,
-      "texture": "blight_stone"
+    "item_blitz_knuckles": {
+      "name": "闪电指套",
+      "cost": 1000,
+      "texture": "blitz_knuckles"
     },
     "item_mask_of_madness": {
       "name": "疯狂面具",
@@ -5251,25 +5250,10 @@
         }
       ]
     },
-    "item_blitz_knuckles": {
-      "name": "闪电指套",
-      "cost": 1000,
-      "texture": "blitz_knuckles"
-    },
-    "item_blades_of_attack": {
-      "name": "攻击之爪",
-      "cost": 450,
-      "texture": "blades_of_attack"
-    },
     "item_fluffy_hat": {
       "name": "毛毛帽",
       "cost": 250,
       "texture": "fluffy_hat"
-    },
-    "item_sobi_mask": {
-      "name": "贤者面罩",
-      "cost": 175,
-      "texture": "sobi_mask"
     },
     "item_void_stone": {
       "name": "虚无宝石",
@@ -5295,6 +5279,16 @@
       "name": "敏捷便鞋",
       "cost": 140,
       "texture": "slippers"
+    },
+    "item_blades_of_attack": {
+      "name": "攻击之爪",
+      "cost": 450,
+      "texture": "blades_of_attack"
+    },
+    "item_sobi_mask": {
+      "name": "贤者面罩",
+      "cost": 175,
+      "texture": "sobi_mask"
     },
     "item_pavise": {
       "name": "长盾",
@@ -5407,6 +5401,11 @@
       "name": "法师长袍",
       "cost": 450,
       "texture": "robe"
+    },
+    "item_blight_stone": {
+      "name": "枯萎之珠",
+      "cost": 300,
+      "texture": "blight_stone"
     },
     "item_wizard_hat": {
       "name": "巫师帽",
@@ -5525,7 +5524,7 @@
       "keys": [
         "hoodwink_acorn_shot"
       ],
-      "description": "额外伤害 45 / 75 / 105 / 145 · 基础攻击力 5 / 10 / 15 / 20%"
+      "description": "额外伤害 60 / 90 / 120 / 150 · 基础攻击力 5 / 10 / 15 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_hoodwink_acorn_shot_AbilityCooldown_AbilityManaCost",
@@ -5569,7 +5568,7 @@
       "keys": [
         "hoodwink_bushwhack"
       ],
-      "description": "总伤害 90 / 135 / 180 / 225"
+      "description": "总伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_hoodwink_bushwack_AbilityCooldown_AbilityManaCost",
@@ -5613,7 +5612,7 @@
       "keys": [
         "hoodwink_scurry"
       ],
-      "description": "加成持续时间 2 / 2.5 / 3 / 3.5"
+      "description": "加成持续时间 1.5 / 2 / 2.5 / 3"
     },
     {
       "id": "item_dark_carnival_affix_hoodwink_scurry_level",
@@ -5712,7 +5711,7 @@
       "keys": [
         "hoodwink_decoy"
       ],
-      "description": "一箭穿心伤害 15 / 25 / 30 / 35% · 野地奇袭作用范围 50 / 75 / 100 / 125"
+      "description": "一箭穿心伤害 20 / 25 / 30 / 35% · 野地奇袭作用范围 50 / 75 / 100 / 125"
     },
     {
       "id": "item_dark_carnival_affix_muerta_the_calling_num_revenants",
@@ -5778,7 +5777,7 @@
       "keys": [
         "muerta_dead_shot"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_muerta_dead_shot_radius",
@@ -5892,14 +5891,14 @@
     },
     {
       "id": "item_dark_carnival_affix_muerta_supernatural_spell_amp_per_round",
-      "name": "每回合技能增强",
+      "name": "每个关卡技能增强",
       "category": "hero",
       "hero": "muerta",
       "target": "超自然",
       "keys": [
         "muerta_supernatural_dc"
       ],
-      "description": "每回合技能增强 0.4 / 0.6 / 0.8 / 1"
+      "description": "每个关卡技能增强 0.4 / 0.6 / 0.8 / 1%"
     },
     {
       "id": "item_dark_carnival_affix_muerta_spectral_blast_AbilityCooldown_AbilityManaCost",
@@ -5921,7 +5920,7 @@
       "keys": [
         "muerta_spectral_blast"
       ],
-      "description": "伤害 90 / 135 / 180 / 225 · 最远击退距离 50 / 75 / 100 / 125"
+      "description": "伤害 100 / 150 / 200 / 250 · 最远击退距离 50 / 75 / 100 / 125"
     },
     {
       "id": "item_dark_carnival_affix_muerta_dead_shot_ricochet_radius_expansion_per_second",
@@ -5954,7 +5953,7 @@
       "keys": [
         "techies_sticky_bomb"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_techies_sticky_bomb_radius",
@@ -5998,7 +5997,7 @@
       "keys": [
         "techies_reactive_tazer_dc"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_techies_reactive_tazer_bonus_ms",
@@ -6042,7 +6041,7 @@
       "keys": [
         "techies_suicide"
       ],
-      "description": "全额伤害 120 / 180 / 240 / 300"
+      "description": "全额伤害 175 / 250 / 325 / 400"
     },
     {
       "id": "item_dark_carnival_affix_techies_suicide_AbilityCooldown_AbilityManaCost",
@@ -6174,7 +6173,7 @@
       "keys": [
         "legion_commander_press_the_attack"
       ],
-      "description": "持续时间 1 / 1.5 / 1.5 / 2"
+      "description": "持续时间 0 / 1 / 1.5 / 2"
     },
     {
       "id": "item_dark_carnival_affix_legion_commander_press_the_attack_move_speed",
@@ -6247,7 +6246,7 @@
       "name": "范围 / 持续时间",
       "category": "hero",
       "hero": "legion_commander",
-      "target": "格斗士，团结起来！",
+      "target": "格斗士集结！",
       "keys": [
         "legion_commander_gladiators_unite"
       ],
@@ -6258,7 +6257,7 @@
       "name": "每个单位阵亡额外攻击力 / 每个队长阵亡额外攻击力 / 每次施法最高永久攻击力",
       "category": "hero",
       "hero": "legion_commander",
-      "target": "格斗士，团结起来！",
+      "target": "格斗士集结！",
       "keys": [
         "legion_commander_gladiators_unite"
       ],
@@ -6269,7 +6268,7 @@
       "name": "冷却缩减 / 魔耗降低",
       "category": "hero",
       "hero": "legion_commander",
-      "target": "格斗士，团结起来！",
+      "target": "格斗士集结！",
       "keys": [
         "legion_commander_gladiators_unite"
       ],
@@ -6280,7 +6279,7 @@
       "name": "额外等级",
       "category": "hero",
       "hero": "legion_commander",
-      "target": "格斗士，团结起来！",
+      "target": "格斗士集结！",
       "keys": [
         "legion_commander_gladiators_unite"
       ],
@@ -6306,7 +6305,7 @@
       "keys": [
         "legion_commander_overwhelming_odds_dc"
       ],
-      "description": "每个单位提供护盾 9 / 12 / 15 / 18 · 每个队长提供护盾 40 / 60 / 80 / 100"
+      "description": "每个单位提供护盾 6 / 9 / 12 / 15 · 每个队长提供护盾 30 / 50 / 70 / 90"
     },
     {
       "id": "item_dark_carnival_affix_legion_commander_overwhelming_odds_dc_shield_duration",
@@ -6317,7 +6316,7 @@
       "keys": [
         "legion_commander_overwhelming_odds_dc"
       ],
-      "description": "护盾持续时间 1 / 2 / 3 / 4"
+      "description": "护盾持续时间 0 / 1 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_legion_commander_press_the_attack_radius",
@@ -6339,7 +6338,7 @@
       "keys": [
         "kez_echo_slash"
       ],
-      "description": "攻击次数 0 / 0 / 1 / 2"
+      "description": "已停用随机掉落 · 攻击次数 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_kez_echo_slash_katana_echo_damage",
@@ -6442,7 +6441,7 @@
       "keys": [
         "kez_talon_toss"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_kez_talon_toss_bounces",
@@ -6498,7 +6497,7 @@
       "keys": [
         "kez_shodo_sai"
       ],
-      "description": "致命一击概率 3 / 4 / 5 / 6%"
+      "description": "致命一击概率 3 / 5 / 7 / 9%"
     },
     {
       "id": "item_dark_carnival_affix_kez_kazurai_katana_shodo_sai_AbilityCooldown_AbilityManaCost",
@@ -6670,14 +6669,14 @@
     },
     {
       "id": "item_dark_carnival_affix_venomancer_plague_ward_ward_base_damage",
-      "name": "守卫攻击力",
+      "name": "守卫攻击力 / 守卫生命值",
       "category": "hero",
       "hero": "venomancer",
       "target": "瘟疫守卫",
       "keys": [
         "venomancer_plague_ward"
       ],
-      "description": "守卫攻击力 15 / 20 / 25 / 30"
+      "description": "守卫攻击力 20 / 30 / 40 / 50 · 守卫生命值 50 / 100 / 150 / 200"
     },
     {
       "id": "item_dark_carnival_affix_venomancer_plague_ward_level",
@@ -6754,7 +6753,7 @@
       "keys": [
         "largo_encore"
       ],
-      "description": "额外持续时间 6 / 9 / 12 / 15%"
+      "description": "额外持续时间 4 / 7 / 10 / 13%"
     },
     {
       "id": "item_dark_carnival_affix_largo_catchy_lick_damage",
@@ -6765,7 +6764,7 @@
       "keys": [
         "largo_dc_catchy_lick"
       ],
-      "description": "额外生命恢复 3 / 4 / 5 / 6 · 伤害 90 / 135 / 180 / 225"
+      "description": "额外生命恢复 3 / 4 / 5 / 6 · 伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_largo_catchy_lick_AbilityCooldown_AbilityManaCost",
@@ -6809,7 +6808,7 @@
       "keys": [
         "largo_frogstomp"
       ],
-      "description": "作用范围 50 / 75 / 100 / 125"
+      "description": "作用范围 25 / 50 / 75 / 100"
     },
     {
       "id": "item_dark_carnival_affix_largo_frogstomp_total_ticks",
@@ -6820,7 +6819,7 @@
       "keys": [
         "largo_frogstomp"
       ],
-      "description": "每次践踏伤害 12 / 18 / 24 / 30 · 践踏次数 1 / 2 / 3 / 4"
+      "description": "每次践踏伤害 12 / 18 / 24 / 30 · 践踏次数 0 / 1 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_largo_frogstomp_AbilityCooldown_AbilityManaCost",
@@ -6853,7 +6852,7 @@
       "keys": [
         "largo_croak_of_genius"
       ],
-      "description": "魔法消耗降低 5 / 6 / 7 / 8%"
+      "description": "魔法消耗降低 4 / 5 / 6 / 7%"
     },
     {
       "id": "item_dark_carnival_affix_largo_croak_of_genius_damage_portion_pct",
@@ -6864,7 +6863,7 @@
       "keys": [
         "largo_croak_of_genius"
       ],
-      "description": "伤害回响 5 / 6 / 7 / 8%"
+      "description": "伤害回响 4 / 5 / 6 / 7%"
     },
     {
       "id": "item_dark_carnival_affix_largo_croak_of_genius_level",
@@ -6897,7 +6896,7 @@
       "keys": [
         "largo_song_fight_song"
       ],
-      "description": "伤害 12 / 18 / 24 / 30"
+      "description": "伤害 12 / 20 / 28 / 36"
     },
     {
       "id": "item_dark_carnival_affix_largo_healing_song",
@@ -6908,7 +6907,7 @@
       "keys": [
         "largo_song_good_vibrations"
       ],
-      "description": "治疗 15 / 20 / 25 / 30"
+      "description": "治疗 12 / 20 / 28 / 36"
     },
     {
       "id": "item_dark_carnival_affix_largo_double_time",
@@ -6919,7 +6918,7 @@
       "keys": [
         "largo_song_double_time"
       ],
-      "description": "移动速度 6 / 8 / 10 / 12%"
+      "description": "移动速度 5 / 7 / 9 / 11%"
     },
     {
       "id": "item_dark_carnival_affix_snapfire_boomstick_damage_amp_max",
@@ -6941,7 +6940,7 @@
       "keys": [
         "snapfire_scatterblast"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_snapfire_scatterblast_AbilityCastRange",
@@ -6985,7 +6984,7 @@
       "keys": [
         "snapfire_firesnap_cookie"
       ],
-      "description": "撞击伤害 90 / 135 / 180 / 225"
+      "description": "撞击伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_snapfire_firesnap_cookie_impact_radius",
@@ -7029,7 +7028,7 @@
       "keys": [
         "snapfire_lil_shredder"
       ],
-      "description": "每次射击基础伤害 16 / 24 / 32 / 40 · 攻击伤害 4 / 6 / 8 / 10%"
+      "description": "每次射击基础伤害 20 / 30 / 40 / 50 · 攻击伤害 4 / 6 / 8 / 10%"
     },
     {
       "id": "item_dark_carnival_affix_snapfire_lil_shredder_buffed_attacks",
@@ -7073,7 +7072,7 @@
       "keys": [
         "snapfire_mortimer_kisses"
       ],
-      "description": "火团伤害 80 / 120 / 160 / 200 · 每秒烧灼 20 / 30 / 40 / 50"
+      "description": "火团伤害 80 / 120 / 160 / 200 · 每秒烧灼 35 / 50 / 65 / 80"
     },
     {
       "id": "item_dark_carnival_affix_snapfire_mortimer_kisses_burn_ground_duration_impact_radius",
@@ -7139,7 +7138,7 @@
       "keys": [
         "mirana_starfall_dc"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_mirana_starfall_radius",
@@ -7183,7 +7182,7 @@
       "keys": [
         "mirana_arrow"
       ],
-      "description": "最大额外伤害 90 / 135 / 180 / 225"
+      "description": "最大额外伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_mirana_arrow_AbilityCooldown_AbilityManaCost",
@@ -7304,7 +7303,7 @@
       "keys": [
         "lina_dragon_slave_dc"
       ],
-      "description": "伤害 60 / 90 / 120 / 150"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_lina_dragon_slave_width",
@@ -7348,7 +7347,7 @@
       "keys": [
         "lina_light_strike_array"
       ],
-      "description": "伤害 50 / 75 / 100 / 125"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_lina_light_strike_array_aoe_stun_duration",
@@ -7458,7 +7457,7 @@
       "keys": [
         "lina_flame_cloak"
       ],
-      "description": "持续时间 1 / 2 / 3 / 4"
+      "description": "持续时间 0 / 1 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_lina_flame_cloak_spell_amp_magic_resistance",
@@ -7469,7 +7468,7 @@
       "keys": [
         "lina_flame_cloak"
       ],
-      "description": "技能增强 6 / 8 / 10 / 12% · 魔法抗性 6 / 8 / 10 / 12%"
+      "description": "技能增强 3 / 5 / 7 / 9% · 魔法抗性 6 / 8 / 10 / 12%"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_glacial_guard_mana_multiplier_barrier_duration",
@@ -7491,7 +7490,7 @@
       "keys": [
         "crystal_maiden_crystal_nova"
       ],
-      "description": "伤害 75 / 125 / 175 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_crystal_nova_duration",
@@ -7535,7 +7534,7 @@
       "keys": [
         "crystal_maiden_frostbite_dc"
       ],
-      "description": "每秒伤害 40 / 60 / 80 / 100"
+      "description": "每秒伤害 35 / 50 / 65 / 80"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_frostbite_duration",
@@ -7546,7 +7545,7 @@
       "keys": [
         "crystal_maiden_frostbite_dc"
       ],
-      "description": "持续时间 1.5 / 2 / 2.5 / 3"
+      "description": "持续时间 1.75 / 2 / 2.25 / 2.5"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_frostbite_AbilityCooldown_AbilityManaCost",
@@ -7579,7 +7578,7 @@
       "keys": [
         "crystal_maiden_brilliance_aura_dc"
       ],
-      "description": "魔法恢复 0.5 / 0.75 / 1 / 1.25 · 魔法回复 50 / 75 / 100 / 125"
+      "description": "魔法恢复 1 / 1.25 / 1.5 / 1.75 · 魔法回复 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_brilliance_aura_AbilityCooldown_AbilityManaCost",
@@ -7623,7 +7622,7 @@
       "keys": [
         "crystal_maiden_freezing_field_dc"
       ],
-      "description": "冰爆伤害 75 / 125 / 175 / 225 · 爆炸次数 10 / 20 / 30 / 40"
+      "description": "冰爆伤害 60 / 90 / 120 / 150 · 爆炸次数 12 / 16 / 20 / 24"
     },
     {
       "id": "item_dark_carnival_affix_crystal_maiden_freezing_field_AbilityCooldown_AbilityManaCost",
@@ -7667,7 +7666,7 @@
       "keys": [
         "sniper_shrapnel"
       ],
-      "description": "伤害 16 / 24 / 32 / 40"
+      "description": "伤害 20 / 35 / 50 / 65"
     },
     {
       "id": "item_dark_carnival_affix_sniper_shrapnel_radius",
@@ -7777,7 +7776,7 @@
       "keys": [
         "sniper_assassinate_dc"
       ],
-      "description": "伤害 150 / 225 / 300 / 375"
+      "description": "伤害 175 / 250 / 325 / 400"
     },
     {
       "id": "item_dark_carnival_affix_sniper_assassinate_AbilityCooldown_AbilityManaCost",
@@ -7799,7 +7798,7 @@
       "keys": [
         "sniper_concussive_grenade"
       ],
-      "description": "伤害 50 / 100 / 150 / 200 · 击退距离 50 / 100 / 150 / 200"
+      "description": "伤害 100 / 150 / 200 / 250 · 击退距离 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_sniper_concussive_grenade_radius_slow_debuff_duration",
@@ -7810,7 +7809,7 @@
       "keys": [
         "sniper_concussive_grenade"
       ],
-      "description": "作用范围 25 / 50 / 75 / 100 · 移动速度减缓 5 / 10 / 15 / 20% · 减速持续时间 0.5 / 1 / 1.5 / 2"
+      "description": "作用范围 50 / 75 / 100 / 125 · 移动速度减缓 10 / 15 / 20 / 25% · 减速持续时间 1.25 / 1.5 / 1.75 / 2"
     },
     {
       "id": "item_dark_carnival_affix_sniper_assassinate_level",
@@ -7898,7 +7897,7 @@
       "keys": [
         "shredder_timber_chain_dc"
       ],
-      "description": "范围 40 / 60 / 80 / 100 · 伤害 60 / 90 / 120 / 150"
+      "description": "范围 40 / 60 / 80 / 100 · 伤害 80 / 120 / 160 / 200"
     },
     {
       "id": "item_dark_carnival_affix_shredder_timber_chain_AbilityCooldown_AbilityManaCost",
@@ -7986,7 +7985,7 @@
       "keys": [
         "shredder_chakram"
       ],
-      "description": "飞行伤害 80 / 100 / 120 / 140 · 每秒造成伤害 50 / 60 / 70 / 80"
+      "description": "飞行伤害 80 / 120 / 160 / 200 · 每秒造成伤害 40 / 60 / 80 / 100"
     },
     {
       "id": "item_dark_carnival_affix_shredder_chakram_level",
@@ -8008,7 +8007,7 @@
       "keys": [
         "shredder_flamethrower"
       ],
-      "description": "每秒伤害 40 / 50 / 60 / 70 · 宽度 30 / 45 / 60 / 75 · 距离 40 / 60 / 80 / 100"
+      "description": "每秒伤害 24 / 36 / 48 / 60 · 宽度 30 / 45 / 60 / 75 · 距离 40 / 60 / 80 / 100"
     },
     {
       "id": "item_dark_carnival_affix_shredder_flamethrower_duration",
@@ -8041,7 +8040,7 @@
       "keys": [
         "gyrocopter_rocket_barrage_dc"
       ],
-      "description": "范围 45 / 85 / 125 / 165"
+      "description": "范围 75 / 100 / 125 / 150"
     },
     {
       "id": "item_dark_carnival_affix_gyrocopter_rocket_barrage_rockets_per_second",
@@ -8052,7 +8051,7 @@
       "keys": [
         "gyrocopter_rocket_barrage_dc"
       ],
-      "description": "每秒发射导弹数 3 / 4 / 5 / 6"
+      "description": "每秒发射导弹数 4 / 5 / 6 / 7"
     },
     {
       "id": "item_dark_carnival_affix_gyrocopter_rocket_barrage_AbilityCooldown_AbilityManaCost",
@@ -8085,7 +8084,7 @@
       "keys": [
         "gyrocopter_homing_missile_dc"
       ],
-      "description": "伤害加深 3 / 4 / 5 / 6% · 伤害加深持续时间 1 / 2 / 3 / 4"
+      "description": "伤害加深 3 / 4 / 5 / 6% · 伤害加深持续时间 1.5 / 2 / 2.5 / 3"
     },
     {
       "id": "item_dark_carnival_affix_gyrocopter_homing_missile_damage",
@@ -8096,7 +8095,7 @@
       "keys": [
         "gyrocopter_homing_missile_dc"
       ],
-      "description": "伤害 110 / 205 / 300 / 395"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_gyrocopter_homing_missile_AbilityChargeRestoreTime_AbilityManaCost",
@@ -8184,7 +8183,7 @@
       "keys": [
         "gyrocopter_call_down"
       ],
-      "description": "打击次数 1 / 2 / 3 / 4 · 导弹伤害 150 / 200 / 250 / 300"
+      "description": "打击次数 1 / 2 / 3 / 4 · 导弹伤害 200 / 275 / 350 / 425"
     },
     {
       "id": "item_dark_carnival_affix_gyrocopter_call_down_AbilityCooldown_AbilityManaCost",
@@ -8251,7 +8250,7 @@
         "troll_warlord_whirling_axes_ranged",
         "troll_warlord_whirling_axes_melee"
       ],
-      "description": "飞斧伤害 90 / 135 / 180 / 225 · 伤害 90 / 135 / 180 / 225"
+      "description": "飞斧伤害 100 / 150 / 200 / 250 · 伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_troll_warlord_whirling_axes_range_radius",
@@ -8267,7 +8266,7 @@
     },
     {
       "id": "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
-      "name": "冷却时间 / 魔法消耗 / 冷却时间 / 魔法消耗",
+      "name": "飞斧冷却与魔法消耗",
       "category": "hero",
       "hero": "troll_warlord",
       "target": "旋风飞斧（远程） / 旋风飞斧（近战）",
@@ -8275,7 +8274,7 @@
         "troll_warlord_whirling_axes_ranged",
         "troll_warlord_whirling_axes_melee"
       ],
-      "description": "冷却时间 8 / 12 / 16 / 20 · 魔法消耗 4 / 6 / 8 / 10 · 冷却时间 8 / 12 / 16 / 20 · 魔法消耗 4 / 6 / 8 / 10"
+      "description": "近战、远程飞斧均生效。冷却时间降低 8% / 12% / 16% / 20%，魔耗降低的配置值为 4 / 6 / 8 / 10。本地实测，神杖加 4 枚同品质镶嵌后，传说冷却 1.84 秒，远古 1.50 秒。"
     },
     {
       "id": "item_dark_carnival_affix_troll_warlord_whirling_axes_level",
@@ -8430,7 +8429,7 @@
       "keys": [
         "kunkka_admirals_rum"
       ],
-      "description": "延后结算伤害 6 / 9 / 12 / 15% · 冷却时间 8 / 12 / 16 / 20"
+      "description": "延后结算伤害 3 / 5 / 7 / 9% · 冷却时间 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_torrent_torrent_damage",
@@ -8441,7 +8440,7 @@
       "keys": [
         "kunkka_torrent"
       ],
-      "description": "伤害 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_torrent_radius_movespeed_bonus",
@@ -8485,7 +8484,7 @@
       "keys": [
         "kunkka_tidebringer"
       ],
-      "description": "攻击力加成 35 / 55 / 75 / 95 · 分裂伤害 25 / 30 / 35 / 40%"
+      "description": "攻击力加成 40 / 70 / 100 / 130 · 分裂伤害 25 / 30 / 35 / 40%"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_tidebringer_cleave_distance",
@@ -8540,7 +8539,7 @@
       "keys": [
         "kunkka_x_marks_the_spot_dc"
       ],
-      "description": "返回伤害 75 / 125 / 175 / 225"
+      "description": "返回伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_x_marks_the_spot_ally_ms_armor",
@@ -8562,7 +8561,7 @@
       "keys": [
         "kunkka_ghostship"
       ],
-      "description": "技能伤害 150 / 225 / 300 / 375"
+      "description": "技能伤害 160 / 240 / 320 / 400"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_ghostship_width_stun_duration",
@@ -8628,7 +8627,7 @@
       "keys": [
         "kunkka_ghostship"
       ],
-      "description": "额外舰船数量 0 / 0 / 1 / 2"
+      "description": "额外舰船数量 0 / 0 / 0 / 1"
     },
     {
       "id": "item_dark_carnival_affix_kunkka_ghostship_cannon_ball_damage_pct",
@@ -8639,7 +8638,7 @@
       "keys": [
         "kunkka_ghostship"
       ],
-      "description": "炮弹伤害 20 / 25 / 30 / 35% · 炮击轮数 0 / 1 / 2 / 3"
+      "description": "炮弹伤害 10 / 15 / 20 / 25% · 炮击轮数 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_dark_seer_aggrandize_int_to_damage",
@@ -8661,7 +8660,7 @@
       "keys": [
         "dark_seer_vacuum_dc"
       ],
-      "description": "范围 50 / 75 / 100 / 150"
+      "description": "范围 75 / 100 / 125 / 150"
     },
     {
       "id": "item_dark_carnival_affix_dark_seer_vacuum_dc_damage",
@@ -8672,7 +8671,7 @@
       "keys": [
         "dark_seer_vacuum_dc"
       ],
-      "description": "伤害 100 / 150 / 200 / 250"
+      "description": "伤害 125 / 175 / 225 / 275"
     },
     {
       "id": "item_dark_carnival_affix_dark_seer_vacuum_dc_AbilityCooldown_AbilityManaCost",
@@ -8716,7 +8715,7 @@
       "keys": [
         "dark_seer_ion_shell"
       ],
-      "description": "每秒伤害 20 / 30 / 40 / 50"
+      "description": "每秒伤害 24 / 36 / 48 / 60"
     },
     {
       "id": "item_dark_carnival_affix_dark_seer_ion_shell_AbilityCooldown_AbilityManaCost",
@@ -8859,7 +8858,7 @@
       "keys": [
         "dark_seer_normal_punch_dc"
       ],
-      "description": "伤害上限 100 / 150 / 200 / 250"
+      "description": "伤害上限 100 / 175 / 250 / 325"
     },
     {
       "id": "item_dark_carnival_affix_dark_seer_normal_punch_dc_max_stun_knockback_distance",
@@ -8980,7 +8979,7 @@
       "keys": [
         "axe_counter_helix_dc"
       ],
-      "description": "伤害 40 / 60 / 80 / 100"
+      "description": "伤害 40 / 70 / 100 / 130"
     },
     {
       "id": "item_dark_carnival_affix_axe_counter_helix_dc_radius",
@@ -8991,7 +8990,7 @@
       "keys": [
         "axe_counter_helix_dc"
       ],
-      "description": "范围 50 / 75 / 125 / 150"
+      "description": "范围 50 / 75 / 100 / 125"
     },
     {
       "id": "item_dark_carnival_affix_axe_counter_helix_dc_level",
@@ -9079,18 +9078,18 @@
       "keys": [
         "void_spirit_aether_remnant_dc"
       ],
-      "description": "伤害 90 / 125 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_void_spirit_aether_remnant_dc_pull_duration",
-      "name": "牵引持续时间",
+      "name": "牵引持续时间 / 观察距离 / 观察范围",
       "category": "hero",
       "hero": "void_spirit",
       "target": "残阴",
       "keys": [
         "void_spirit_aether_remnant_dc"
       ],
-      "description": "牵引持续时间 0.6 / 0.8 / 1 / 1.2"
+      "description": "牵引持续时间 0.6 / 0.8 / 1 / 1.2 · 观察距离 60 / 90 / 120 / 150 · 观察范围 20 / 30 / 40 / 50"
     },
     {
       "id": "item_dark_carnival_affix_void_spirit_aether_remnant_dc_AbilityCooldown_AbilityManaCost",
@@ -9156,7 +9155,7 @@
       "keys": [
         "void_spirit_resonant_pulse_dc"
       ],
-      "description": "伤害 80 / 120 / 160 / 200"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_void_spirit_resonant_pulse_dc_barrier",
@@ -9192,15 +9191,37 @@
       "description": "额外等级 0 / 0 / 1 / 2"
     },
     {
+      "id": "item_dark_carnival_affix_void_spirit_resonant_pulse_dc_scepter_mark_pct",
+      "name": "印记威力",
+      "category": "hero",
+      "hero": "void_spirit",
+      "target": "共鸣脉冲",
+      "keys": [
+        "void_spirit_resonant_pulse_dc"
+      ],
+      "description": "印记威力 5 / 10 / 15 / 20%"
+    },
+    {
+      "id": "item_dark_carnival_affix_void_spirit_resonant_pulse_dc_max_charges",
+      "name": "最大能量点数",
+      "category": "hero",
+      "hero": "void_spirit",
+      "target": "共鸣脉冲",
+      "keys": [
+        "void_spirit_resonant_pulse_dc"
+      ],
+      "description": "最大能量点数 0 / 0 / 0 / 1"
+    },
+    {
       "id": "item_dark_carnival_affix_void_spirit_astral_step_max_travel_distance",
-      "name": "距离",
+      "name": "距离 / 额外物品威力",
       "category": "hero",
       "hero": "void_spirit",
       "target": "太虚之径",
       "keys": [
         "void_spirit_astral_step"
       ],
-      "description": "距离 100 / 150 / 200 / 250"
+      "description": "距离 100 / 150 / 200 / 250 · 额外物品威力 10 / 15 / 20 / 25%"
     },
     {
       "id": "item_dark_carnival_affix_void_spirit_astral_step_pop_damage_movement_slow",
@@ -9277,7 +9298,7 @@
       "keys": [
         "invoker_cold_snap_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_cold_snap_dc_freeze_damage_duration",
@@ -9288,7 +9309,7 @@
       "keys": [
         "invoker_cold_snap_dc"
       ],
-      "description": "冷却伤害（冰） 7 / 14 / 21 / 28 · 急速冷却持续时间（冰） 0.35 / 0.7 / 1.05 / 1.4"
+      "description": "冷却伤害（冰） 8 / 16 / 24 / 32 · 急速冷却持续时间（冰） 0.35 / 0.7 / 1.05 / 1.4"
     },
     {
       "id": "item_dark_carnival_affix_invoker_ghost_walk_AbilityCooldown_AbilityManaCost",
@@ -9299,7 +9320,7 @@
       "keys": [
         "invoker_ghost_walk"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_ghost_walk_self_slow_health_regen",
@@ -9310,7 +9331,7 @@
       "keys": [
         "invoker_ghost_walk"
       ],
-      "description": "自身速度变化（雷） 4 / 8 / 12 / 16% · 生命恢复（冰） 2 / 4 / 6 / 8"
+      "description": "自身速度变化（雷） 4 / 8 / 12 / 16% · 生命恢复（冰） 4 / 6 / 8 / 10"
     },
     {
       "id": "item_dark_carnival_affix_invoker_tornado_dc_AbilityCooldown_AbilityManaCost",
@@ -9321,7 +9342,7 @@
       "keys": [
         "invoker_tornado_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_tornado_dc_base_damage_travel_distance",
@@ -9332,7 +9353,7 @@
       "keys": [
         "invoker_tornado_dc"
       ],
-      "description": "基础伤害 20 / 40 / 60 / 80 · 行进距离（雷） 135 / 255 / 375 / 495"
+      "description": "基础伤害 100 / 150 / 200 / 250 · 行进距离（雷） 135 / 255 / 375 / 495"
     },
     {
       "id": "item_dark_carnival_affix_invoker_emp_dc_AbilityCooldown_AbilityManaCost",
@@ -9343,7 +9364,7 @@
       "keys": [
         "invoker_emp_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_emp_dc_mana_restore_damage",
@@ -9354,7 +9375,7 @@
       "keys": [
         "invoker_emp_dc"
       ],
-      "description": "每个击中单位恢复魔法 2 / 4 / 6 / 8 · 每个击中队长恢复魔法 15 / 25 / 35 / 45 · 伤害（雷） 25 / 50 / 75 / 100"
+      "description": "每个击中单位恢复魔法 2 / 3 / 4 / 5 · 每个击中队长恢复魔法 20 / 30 / 40 / 50 · 伤害（雷） 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_invoker_emp_dc_area_of_effect",
@@ -9365,7 +9386,7 @@
       "keys": [
         "invoker_emp_dc"
       ],
-      "description": "范围 45 / 85 / 125 / 165"
+      "description": "范围 100 / 125 / 150 / 175"
     },
     {
       "id": "item_dark_carnival_affix_invoker_alacrity_AbilityCooldown_AbilityManaCost",
@@ -9376,18 +9397,18 @@
       "keys": [
         "invoker_alacrity"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_alacrity_bonus_attack_speed_duration",
-      "name": "攻击速度提升（雷） / 持续时间",
+      "name": "攻击速度提升（雷） / 攻击力提升（火） / 持续时间",
       "category": "hero",
       "hero": "invoker",
       "target": "灵动迅捷",
       "keys": [
         "invoker_alacrity"
       ],
-      "description": "攻击速度提升（雷） 15 / 25 / 35 / 45 · 持续时间 1 / 2 / 3 / 4"
+      "description": "攻击速度提升（雷） 16 / 24 / 32 / 40 · 攻击力提升（火） 16 / 24 / 32 / 40 · 持续时间 1 / 2 / 3 / 4"
     },
     {
       "id": "item_dark_carnival_affix_invoker_chaos_meteor_AbilityCooldown_AbilityManaCost",
@@ -9398,18 +9419,18 @@
       "keys": [
         "invoker_chaos_meteor_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_chaos_meteor_burn_dps_travel_distance",
-      "name": "每秒烧灼伤害（火） / 滚动距离（雷）",
+      "name": "撞击伤害（火） / 每秒烧灼伤害（火） / 滚动距离（雷）",
       "category": "hero",
       "hero": "invoker",
       "target": "混沌陨石",
       "keys": [
         "invoker_chaos_meteor_dc"
       ],
-      "description": "每秒烧灼伤害（火） 7 / 14 / 21 / 28 · 滚动距离（雷） 90 / 170 / 250 / 330"
+      "description": "撞击伤害（火） 100 / 150 / 200 / 250 · 每秒烧灼伤害（火） 8 / 16 / 32 / 40 · 滚动距离（雷） 90 / 170 / 250 / 330"
     },
     {
       "id": "item_dark_carnival_affix_invoker_sun_strike_dc_AbilityCooldown_AbilityManaCost",
@@ -9420,7 +9441,7 @@
       "keys": [
         "invoker_sun_strike_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_sun_strike_dc_area_of_effect_damage",
@@ -9442,7 +9463,7 @@
       "keys": [
         "invoker_forge_spirit"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_forge_spirit_spirit_damage_spirit_hp",
@@ -9453,7 +9474,18 @@
       "keys": [
         "invoker_forge_spirit"
       ],
-      "description": "攻击力（火） 9 / 17 / 25 / 33 · 生命值（冰） 90 / 170 / 250 / 330"
+      "description": "攻击力（火） 16 / 24 / 32 / 40 · 生命值（冰） 200 / 300 / 400 / 500"
+    },
+    {
+      "id": "item_dark_carnival_affix_invoker_forge_spirit_spirit_count",
+      "name": "精灵数量（冰） / 精灵数量（火）",
+      "category": "hero",
+      "hero": "invoker",
+      "target": "熔炉精灵",
+      "keys": [
+        "invoker_forge_spirit"
+      ],
+      "description": "精灵数量（冰） 0 / 0 / 0 / 1 · 精灵数量（火） 0 / 0 / 0 / 1"
     },
     {
       "id": "item_dark_carnival_affix_invoker_ice_wall_AbilityCooldown_AbilityManaCost",
@@ -9464,7 +9496,7 @@
       "keys": [
         "invoker_ice_wall"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_ice_wall_damage_per_second_duration",
@@ -9475,7 +9507,7 @@
       "keys": [
         "invoker_ice_wall"
       ],
-      "description": "每秒伤害（火） 9 / 17 / 25 / 33 · 持续时间（冰） 0.45 / 0.85 / 1.25 / 1.65"
+      "description": "每秒伤害（火） 16 / 24 / 32 / 40 · 持续时间（冰） 2.5 / 3 / 3.5 / 4"
     },
     {
       "id": "item_dark_carnival_affix_invoker_deafening_blast_AbilityCooldown_AbilityManaCost",
@@ -9486,7 +9518,7 @@
       "keys": [
         "invoker_deafening_blast"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 8 / 12 / 16 / 20"
     },
     {
       "id": "item_dark_carnival_affix_invoker_deafening_blast_damage_knockback_duration",
@@ -9497,7 +9529,7 @@
       "keys": [
         "invoker_deafening_blast"
       ],
-      "description": "伤害（火） 35 / 70 / 105 / 140 · 击退持续时间（冰） 0.2 / 0.35 / 0.5 / 0.65"
+      "description": "伤害（火） 100 / 150 / 200 / 250 · 击退持续时间（冰） 0.4 / 0.6 / 0.8 / 1"
     },
     {
       "id": "item_dark_carnival_affix_marci_grapple_impact_damage",
@@ -9508,7 +9540,7 @@
       "keys": [
         "marci_grapple_dc"
       ],
-      "description": "冲击伤害 90 / 135 / 180 / 225"
+      "description": "冲击伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_marci_grapple_debuff_duration_movement_slow_pct_landing_radius",
@@ -9519,7 +9551,7 @@
       "keys": [
         "marci_grapple_dc"
       ],
-      "description": "减速持续时间 0.5 / 0.75 / 1 / 1.25 · 移动速度降低 10 / 15 / 20 / 25% · 范围 50 / 75 / 100 / 125"
+      "description": "减速持续时间 0.5 / 0.75 / 1 / 1.25 · 移动速度降低 15 / 20 / 25 / 30% · 范围 50 / 75 / 100 / 125"
     },
     {
       "id": "item_dark_carnival_affix_marci_grapple_AbilityCooldown_AbilityManaCost",
@@ -9552,7 +9584,7 @@
       "keys": [
         "marci_companion_run"
       ],
-      "description": "撞击伤害 90 / 135 / 180 / 225 · 眩晕时间 0.5 / 0.75 / 1 / 1.25"
+      "description": "撞击伤害 100 / 150 / 200 / 250 · 眩晕时间 0.5 / 0.75 / 1 / 1.25"
     },
     {
       "id": "item_dark_carnival_affix_marci_companion_run_AbilityCastRange",
@@ -9684,7 +9716,7 @@
       "keys": [
         "marci_special_delivery_dc"
       ],
-      "description": "范围 50 / 75 / 100 / 125 · 伤害 25 / 50 / 75 / 100"
+      "description": "范围 20 / 40 / 60 / 80 · 伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_dazzle_poison_touch_targets",
@@ -9706,7 +9738,7 @@
       "keys": [
         "dazzle_poison_touch"
       ],
-      "description": "每秒伤害 6 / 9 / 12 / 15"
+      "description": "每秒伤害 16 / 24 / 32 / 40"
     },
     {
       "id": "item_dark_carnival_affix_dazzle_poison_touch_AbilityCooldown_AbilityManaCost",
@@ -9783,7 +9815,7 @@
       "keys": [
         "dazzle_shadow_wave_dc"
       ],
-      "description": "伤害 30 / 45 / 60 / 75"
+      "description": "伤害 60 / 90 / 120 / 150"
     },
     {
       "id": "item_dark_carnival_affix_dazzle_shadow_wave_max_targets",
@@ -9871,7 +9903,7 @@
       "keys": [
         "dazzle_innate_weave"
       ],
-      "description": "每次叠加改变护甲 0.4 / 0.6 / 0.8 / 1"
+      "description": "每次叠加改变护甲 0.2 / 0.3 / 0.4 / 0.5"
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_charge_of_darkness_movement_speed",
@@ -9882,7 +9914,7 @@
       "keys": [
         "spirit_breaker_charge_of_darkness_dc"
       ],
-      "description": "冲刺移速加成 50 / 75 / 100 / 125"
+      "description": "冲刺移速加成 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_charge_of_darkness_AbilityCooldown_AbilityManaCost",
@@ -9915,7 +9947,7 @@
       "keys": [
         "spirit_breaker_bulldoze"
       ],
-      "description": "移动速度提升 3 / 4 / 5 / 6%"
+      "description": "移动速度提升 6 / 8 / 10 / 12%"
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_bulldoze_duration",
@@ -9926,7 +9958,7 @@
       "keys": [
         "spirit_breaker_bulldoze"
       ],
-      "description": "持续时间 1 / 1.5 / 2 / 2.5"
+      "description": "持续时间 2 / 2.5 / 3 / 3.5"
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_bulldoze_AbilityCooldown_AbilityManaCost",
@@ -9984,6 +10016,17 @@
       "description": "额外等级 0 / 0 / 1 / 2"
     },
     {
+      "id": "item_dark_carnival_affix_spirit_breaker_greater_bash_debuff_immune_bonus_damage_pct",
+      "name": "对减益免疫的额外伤害",
+      "category": "hero",
+      "hero": "spirit_breaker",
+      "target": "巨力重击",
+      "keys": [
+        "spirit_breaker_greater_bash_dc"
+      ],
+      "description": "对减益免疫的额外伤害 10 / 15 / 20 / 25%"
+    },
+    {
       "id": "item_dark_carnival_affix_spirit_breaker_nether_strike_AbilityCastRange",
       "name": "施法距离",
       "category": "hero",
@@ -9996,14 +10039,14 @@
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_nether_strike_damage",
-      "name": "额外攻击力",
+      "name": "额外伤害",
       "category": "hero",
       "hero": "spirit_breaker",
       "target": "幽冥一击",
       "keys": [
         "spirit_breaker_nether_strike_dc"
       ],
-      "description": "额外攻击力 50 / 75 / 100 / 125"
+      "description": "额外伤害 150 / 200 / 250 / 300"
     },
     {
       "id": "item_dark_carnival_affix_spirit_breaker_nether_strike_AbilityCooldown_AbilityManaCost",
@@ -10080,7 +10123,7 @@
       "keys": [
         "ursa_earthshock"
       ],
-      "description": "作用范围 40 / 60 / 80 / 100 · 跳跃距离 40 / 60 / 80 / 100 · 移动速度减缓 -4 / -6 / -8 / -10%"
+      "description": "作用范围 50 / 75 / 100 / 125 · 跳跃距离 50 / 75 / 100 / 125 · 移动速度减缓 -4 / -6 / -8 / -10%"
     },
     {
       "id": "item_dark_carnival_affix_ursa_earthshock_AbilityDamage",
@@ -10091,7 +10134,7 @@
       "keys": [
         "ursa_earthshock"
       ],
-      "description": "技能伤害 90 / 135 / 180 / 225"
+      "description": "技能伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_ursa_overpower_AbilityCooldown_AbilityManaCost",
@@ -10135,7 +10178,7 @@
       "keys": [
         "ursa_fury_swipes_dc"
       ],
-      "description": "每次攻击伤害 3 / 4 / 5 / 6"
+      "description": "每次攻击伤害 8 / 10 / 12 / 14"
     },
     {
       "id": "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack",
@@ -10146,7 +10189,7 @@
       "keys": [
         "ursa_fury_swipes_dc"
       ],
-      "description": "最大叠加层数 0 / 1 / 1 / 2"
+      "description": "最大叠加层数 1 / 2 / 3 / 4"
     },
     {
       "id": "item_dark_carnival_affix_ursa_fury_swipes_dc_bonus_reset_time",
@@ -10190,7 +10233,7 @@
       "keys": [
         "ursa_enrage"
       ],
-      "description": "持续时间 0.25 / 0.5 / 0.75 / 1"
+      "description": "持续时间 0.6 / 0.9 / 1.2 / 1.5"
     },
     {
       "id": "item_dark_carnival_affix_item_stat_bonus",
@@ -10199,7 +10242,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "把这个强化拖到有空镶孔的物品上，使该物品的属性加成和被动技能数值提升该等级对应的百分比。"
+      "description": "提高装备的属性加成和被动技能数值。普通至传说分别为 +25% / 50% / 75% / 100%，远古 +125%。本地测试中，神圣 +150%、不朽 +175%，后两档暂未开放常规获取。"
     },
     {
       "id": "item_dark_carnival_affix_item_active_bonus",
@@ -10208,7 +10251,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "把这个强化拖到有空镶孔的物品上，使该物品的主动技能数值提升该等级对应的百分比。"
+      "description": "把这个强化拖到有空镶孔的物品上，使该物品的主动技能数值提升该等级对应的百分比。 · 主动技能加成 30 / 55 / 80 / 105%"
     },
     {
       "id": "item_dark_carnival_affix_item_extra_charge",
@@ -10217,7 +10260,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "把这个强化拖到有空镶孔的物品上，使其获得相应主动技能的第二次充能。"
+      "description": "把这个强化拖到有空镶孔的物品上，使其获得相应主动技能的第二次充能。 · 额外充能次数 0 / 0 / 0 / 1"
     },
     {
       "id": "item_dark_carnival_affix_support_adjacent",
@@ -10226,7 +10269,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "把这个强化拖到有空镶孔的物品上，使其正上方和正下方镶孔的强化威力提升该等级对应的百分比。"
+      "description": "已停用随机掉落 · 把这个强化拖到有空镶孔的物品上，使其正上方和正下方镶孔的强化威力提升该等级对应的百分比。 · 相邻强化威力 25 / 50 / 75 / 100%"
     },
     {
       "id": "item_dark_carnival_affix_support_all",
@@ -10235,7 +10278,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "把这个强化拖到有空镶孔的物品上，使该物品所有其他镶孔的强化威力提升该等级对应的百分比。"
+      "description": "把这个强化拖到有空镶孔的物品上，使该物品所有其他镶孔的强化威力提升该等级对应的百分比。 · 强化威力 0 / 15 / 25 / 35%"
     },
     {
       "id": "item_dark_carnival_affix_support_ability_hoodwink_acorn_shot",
@@ -10268,7 +10311,7 @@
       "keys": [
         "arc_warden_summon_runes_dc"
       ],
-      "description": "神符数量 0 / 1 / 2 / 3"
+      "description": "神符数量 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_flux_dc_duration",
@@ -10279,7 +10322,7 @@
       "keys": [
         "arc_warden_flux_dc"
       ],
-      "description": "持续时间 1 / 2 / 3 / 4"
+      "description": "持续时间 1.5 / 3 / 4.5 / 6"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_flux_dc_damage_per_second",
@@ -10290,7 +10333,7 @@
       "keys": [
         "arc_warden_flux_dc"
       ],
-      "description": "每秒伤害/治疗 10 / 20 / 30 / 40"
+      "description": "每秒伤害/治疗 20 / 30 / 40 / 50"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_flux_dc_AbilityCooldown_AbilityManaCost",
@@ -10323,18 +10366,18 @@
       "keys": [
         "arc_warden_magnetic_field_dc"
       ],
-      "description": "攻击速度加成 15 / 30 / 45 / 60"
+      "description": "攻击速度加成 20 / 40 / 60 / 80"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_magnetic_field_dc_radius",
-      "name": "范围",
+      "name": "范围 / 持续时间",
       "category": "hero",
       "hero": "arc_warden",
       "target": "磁场",
       "keys": [
         "arc_warden_magnetic_field_dc"
       ],
-      "description": "范围 40 / 80 / 120 / 160"
+      "description": "范围 50 / 75 / 100 / 125 · 持续时间 0.5 / 1 / 1.5 / 2"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_magnetic_field_dc_AbilityCooldown_AbilityManaCost",
@@ -10367,29 +10410,29 @@
       "keys": [
         "arc_warden_spark_wraith_dc"
       ],
-      "description": "额外伤害 40 / 80 / 120 / 160"
+      "description": "额外伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_spark_wraith_dc_damage_radius",
-      "name": "幽魂攻击作用范围",
+      "name": "幽魂攻击作用范围 / 搜寻范围",
       "category": "hero",
       "hero": "arc_warden",
       "target": "闪光幽魂",
       "keys": [
         "arc_warden_spark_wraith_dc"
       ],
-      "description": "幽魂攻击作用范围 40 / 80 / 120 / 160"
+      "description": "幽魂攻击作用范围 75 / 125 / 175 / 225 · 搜寻范围 75 / 125 / 175 / 225"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_spark_wraith_dc_AbilityCooldown_AbilityManaCost",
-      "name": "冷却缩减 / 魔耗降低",
+      "name": "冷却缩减 / 魔耗降低 / 减速持续时间",
       "category": "hero",
       "hero": "arc_warden",
       "target": "闪光幽魂",
       "keys": [
         "arc_warden_spark_wraith_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10 · 减速持续时间 0.2 / 0.3 / 0.4 / 0.5"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_spark_wraith_dc_level",
@@ -10422,7 +10465,7 @@
       "keys": [
         "arc_warden_tempest_double_dc"
       ],
-      "description": "持续时间 2 / 4 / 6 / 8"
+      "description": "持续时间 0 / 3 / 5 / 7"
     },
     {
       "id": "item_dark_carnival_affix_arc_warden_tempest_double_dc_AbilityCooldown_AbilityCastRange",
@@ -10433,29 +10476,29 @@
       "keys": [
         "arc_warden_tempest_double_dc"
       ],
-      "description": "冷却缩减（配置值） 5 / 10 / 15 / 20 · 施法距离 75 / 150 / 225 / 300"
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 施法距离 75 / 150 / 225 / 300"
     },
     {
       "id": "item_dark_carnival_affix_oracle_diviners_deck_dc_cards_pulled",
-      "name": "已抽取卡牌",
+      "name": "塔罗牌加成",
       "category": "hero",
       "hero": "oracle",
       "target": "占卜师牌组",
       "keys": [
         "oracle_diviners_deck_dc"
       ],
-      "description": "已抽取卡牌 0 / 0 / 0 / 1"
+      "description": "塔罗牌加成 50 / 75 / 100 / 125%"
     },
     {
       "id": "item_dark_carnival_affix_oracle_fortunes_end_dc_damage",
-      "name": "攻击力",
+      "name": "伤害",
       "category": "hero",
       "hero": "oracle",
       "target": "气运之末",
       "keys": [
         "oracle_fortunes_end_dc"
       ],
-      "description": "攻击力 50 / 100 / 150 / 200"
+      "description": "伤害 50 / 100 / 150 / 200"
     },
     {
       "id": "item_dark_carnival_affix_oracle_fortunes_end_dc_purge_duration_radius",
@@ -10499,7 +10542,7 @@
       "keys": [
         "oracle_fates_edict_dc"
       ],
-      "description": "攻击力/技能伤害降低 6 / 9 / 12 / 15%"
+      "description": "攻击力/技能伤害降低 1 / 2 / 3 / 4%"
     },
     {
       "id": "item_dark_carnival_affix_oracle_fates_edict_dc_duration",
@@ -10536,14 +10579,14 @@
     },
     {
       "id": "item_dark_carnival_affix_oracle_purifying_flames_dc_damage",
-      "name": "攻击力",
+      "name": "伤害",
       "category": "hero",
       "hero": "oracle",
       "target": "涤罪之焰",
       "keys": [
         "oracle_purifying_flames_dc"
       ],
-      "description": "攻击力 90 / 135 / 180 / 225"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_oracle_purifying_flames_dc_heal_per_second",
@@ -10554,7 +10597,7 @@
       "keys": [
         "oracle_purifying_flames_dc"
       ],
-      "description": "每秒治疗量 5 / 10 / 15 / 20 · 治疗生命值总量 50 / 100 / 150 / 200"
+      "description": "每秒治疗量 12 / 16 / 20 / 24 · 治疗生命值总量 120 / 160 / 200 / 240"
     },
     {
       "id": "item_dark_carnival_affix_oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost",
@@ -10587,7 +10630,7 @@
       "keys": [
         "oracle_false_promise_dc"
       ],
-      "description": "持续时间 1 / 2 / 3 / 4"
+      "description": "持续时间 1 / 1.5 / 2 / 2.5"
     },
     {
       "id": "item_dark_carnival_affix_oracle_false_promise_dc_heal_amp_pct",
@@ -10598,7 +10641,7 @@
       "keys": [
         "oracle_false_promise_dc"
       ],
-      "description": "结算治疗增强 15 / 30 / 45 / 60%"
+      "description": "结算治疗增强 20 / 30 / 40 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_oracle_false_promise_dc_AbilityCooldown_AbilityManaCost",
@@ -10631,7 +10674,7 @@
       "keys": [
         "oracle_rain_of_destiny_dc"
       ],
-      "description": "每秒伤害/治疗 5 / 10 / 15 / 20 · 持续时间 1 / 2 / 3 / 4 · 范围 50 / 100 / 150 / 200"
+      "description": "每秒伤害/治疗 5 / 10 / 15 / 20 · 持续时间 0.5 / 1 / 1.5 / 2 · 范围 50 / 100 / 150 / 200"
     },
     {
       "id": "item_dark_carnival_affix_oracle_rain_of_destiny_dc_AbilityCooldown_AbilityManaCost",
@@ -10653,7 +10696,7 @@
       "keys": [
         "keeper_of_the_light_illuminate"
       ],
-      "description": "最高伤害 80 / 120 / 160 / 200"
+      "description": "最高伤害 160 / 240 / 320 / 400"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_illuminate_range",
@@ -10664,7 +10707,7 @@
       "keys": [
         "keeper_of_the_light_illuminate"
       ],
-      "description": "距离 150 / 225 / 300 / 375"
+      "description": "距离 200 / 300 / 400 / 500"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_illuminate_AbilityCooldown_AbilityManaCost",
@@ -10678,15 +10721,15 @@
       "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
     },
     {
-      "id": "item_dark_carnival_affix_keeper_of_the_light_blinding_light_miss_rate",
-      "name": "落空概率",
+      "id": "item_dark_carnival_affix_keeper_of_the_light_blinding_light_damage",
+      "name": "伤害",
       "category": "hero",
       "hero": "keeper_of_the_light",
       "target": "致盲之光",
       "keys": [
         "keeper_of_the_light_blinding_light"
       ],
-      "description": "落空概率 10 / 15 / 20 / 25%"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_blinding_light_duration",
@@ -10730,7 +10773,7 @@
       "keys": [
         "keeper_of_the_light_chakra_magic"
       ],
-      "description": "魔法回复 40 / 60 / 80 / 100"
+      "description": "魔法回复 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_chakra_magic_cooldown_reduction",
@@ -10767,14 +10810,14 @@
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_spirit_form_duration",
-      "name": "持续时间",
+      "name": "持续时间 / 施法距离加成",
       "category": "hero",
       "hero": "keeper_of_the_light",
       "target": "灵魂形态",
       "keys": [
         "keeper_of_the_light_spirit_form"
       ],
-      "description": "持续时间 8 / 12 / 16 / 20"
+      "description": "持续时间 4 / 6 / 8 / 10 · 施法距离加成 20 / 30 / 40 / 50"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_spirit_form_illuminate_heal",
@@ -10818,7 +10861,7 @@
       "keys": [
         "keeper_of_the_light_will_o_wisp"
       ],
-      "description": "伤害 80 / 120 / 160 / 200"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_keeper_of_the_light_bright_speed_movement_speed_bonus",
@@ -10840,7 +10883,7 @@
       "keys": [
         "windrunner_tailwind_dc"
       ],
-      "description": "持续时间 0.25 / 0.5 / 0.75 / 1"
+      "description": "持续时间 0.5 / 0.75 / 1 / 1.25"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_tailwind_dc_movespeed_bonus_max_movespeed",
@@ -10851,7 +10894,7 @@
       "keys": [
         "windrunner_tailwind_dc"
       ],
-      "description": "每层叠加移动速度加成 4 / 6 / 8 / 10% · 最大移动速度 25 / 50 / 75 / 100"
+      "description": "每层叠加移动速度加成 4 / 6 / 8 / 10% · 最大移动速度 40 / 60 / 80 / 100"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_shackleshot_dc_stun_duration",
@@ -10862,7 +10905,7 @@
       "keys": [
         "windrunner_shackleshot_dc"
       ],
-      "description": "束缚时间 0.5 / 0.75 / 1 / 1.25"
+      "description": "束缚时间 0.8 / 1.2 / 1.6 / 2"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_shackleshot_dc_AbilityCooldown_AbilityManaCost",
@@ -10876,15 +10919,15 @@
       "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
     },
     {
-      "id": "item_dark_carnival_affix_windrunner_shackleshot_dc_shackle_distance",
-      "name": "束缚距离",
+      "id": "item_dark_carnival_affix_windrunner_shackleshot_dc_damage_amplification",
+      "name": "伤害",
       "category": "hero",
       "hero": "windrunner",
       "target": "束缚击",
       "keys": [
         "windrunner_shackleshot_dc"
       ],
-      "description": "束缚距离 125 / 175 / 225 / 275"
+      "description": "伤害 80 / 120 / 160 / 200"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_shackleshot_dc_level",
@@ -10899,25 +10942,25 @@
     },
     {
       "id": "item_dark_carnival_affix_windrunner_powershot_dc_slow_slow_duration",
-      "name": "移动速度减缓 / 减速持续时间",
+      "name": "额外伤害",
       "category": "hero",
       "hero": "windrunner",
       "target": "强力击",
       "keys": [
         "windrunner_powershot_dc"
       ],
-      "description": "移动速度减缓 5 / 10 / 15 / 20% · 减速持续时间 0.5 / 1 / 1.5 / 2"
+      "description": "额外伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange",
-      "name": "弩箭宽度 / 作用范围 / 施法距离",
+      "name": "弩箭宽度 / 移动速度减缓 / 减速持续时间",
       "category": "hero",
       "hero": "windrunner",
       "target": "强力击",
       "keys": [
         "windrunner_powershot_dc"
       ],
-      "description": "弩箭宽度 10 / 15 / 20 / 25 · 作用范围 200 / 300 / 400 / 500 · 施法距离 200 / 300 / 400 / 500"
+      "description": "弩箭宽度 10 / 20 / 30 / 40 · 移动速度减缓 10 / 15 / 20 / 25% · 减速持续时间 1 / 1.5 / 2 / 2.5"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_powershot_dc_AbilityCooldown_AbilityManaCost",
@@ -10928,7 +10971,7 @@
       "keys": [
         "windrunner_powershot_dc"
       ],
-      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+      "description": "冷却缩减（配置值） 10 / 15 / 20 / 25 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_powershot_dc_level",
@@ -10950,7 +10993,7 @@
       "keys": [
         "windrunner_windrun_dc"
       ],
-      "description": "移动速度加成 5 / 10 / 15 / 20%"
+      "description": "移动速度加成 10 / 15 / 20 / 25%"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_windrun_dc_AbilityDuration",
@@ -10961,7 +11004,7 @@
       "keys": [
         "windrunner_windrun_dc"
       ],
-      "description": "持续时间 0.4 / 0.6 / 0.8 / 1"
+      "description": "持续时间 0.75 / 1 / 1.25 / 1.5"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_windrun_dc_AbilityCooldown_AbilityManaCost",
@@ -10998,14 +11041,14 @@
     },
     {
       "id": "item_dark_carnival_affix_windrunner_focusfire_dc_AbilityDuration",
-      "name": "DURATION",
+      "name": "持续时间",
       "category": "hero",
       "hero": "windrunner",
       "target": "集中火力",
       "keys": [
         "windrunner_focusfire_dc"
       ],
-      "description": "DURATION 2 / 4 / 6 / 8"
+      "description": "持续时间 2 / 3 / 4 / 5"
     },
     {
       "id": "item_dark_carnival_affix_windrunner_focusfire_dc_AbilityCooldown_AbilityManaCost",
@@ -11038,18 +11081,18 @@
       "keys": [
         "mars_spear_dc"
       ],
-      "description": "伤害 50 / 75 / 100 / 125"
+      "description": "伤害 100 / 150 / 200 / 250"
     },
     {
       "id": "item_dark_carnival_affix_mars_spear_dc_stun_duration",
-      "name": "眩晕时间",
+      "name": "眩晕时间 / 长矛宽度",
       "category": "hero",
       "hero": "mars",
       "target": "战神迅矛",
       "keys": [
         "mars_spear_dc"
       ],
-      "description": "眩晕时间 0.2 / 0.3 / 0.4 / 0.5"
+      "description": "眩晕时间 0.4 / 0.6 / 0.8 / 1 · 长矛宽度 20 / 30 / 40 / 50"
     },
     {
       "id": "item_dark_carnival_affix_mars_spear_dc_AbilityCooldown_AbilityManaCost",
@@ -11082,18 +11125,18 @@
       "keys": [
         "mars_gods_rebuke_dc"
       ],
-      "description": "致命一击伤害 20 / 30 / 40 / 50%"
+      "description": "致命一击伤害 40 / 60 / 80 / 100%"
     },
     {
       "id": "item_dark_carnival_affix_mars_gods_rebuke_dc_radius",
-      "name": "距离",
+      "name": "对队长和首领的额外伤害",
       "category": "hero",
       "hero": "mars",
       "target": "神之谴戒",
       "keys": [
         "mars_gods_rebuke_dc"
       ],
-      "description": "距离 50 / 75 / 100 / 125"
+      "description": "对队长和首领的额外伤害 25 / 50 / 75 / 100"
     },
     {
       "id": "item_dark_carnival_affix_mars_gods_rebuke_dc_AbilityCooldown_AbilityManaCost",
@@ -11126,18 +11169,18 @@
       "keys": [
         "mars_bulwark_dc"
       ],
-      "description": "正面伤害降低 4 / 6 / 8 / 10% · 侧面伤害降低 2 / 3 / 4 / 5%"
+      "description": "正面伤害降低 2 / 3 / 4 / 5% · 侧面伤害降低 1 / 2 / 3 / 4%"
     },
     {
       "id": "item_dark_carnival_affix_mars_bulwark_dc_redirect_speed_penatly",
-      "name": "开启后移速损失",
+      "name": "开启后移速损失 / 护甲加成",
       "category": "hero",
       "hero": "mars",
       "target": "护身甲盾",
       "keys": [
         "mars_bulwark_dc"
       ],
-      "description": "开启后移速损失 -4 / -8 / -12 / -16%"
+      "description": "开启后移速损失 -3 / -6 / -9 / -12% · 护甲加成 2 / 3 / 4 / 5"
     },
     {
       "id": "item_dark_carnival_affix_mars_bulwark_dc_level",
@@ -11159,7 +11202,7 @@
       "keys": [
         "mars_dauntless_dc"
       ],
-      "description": "每个单位提供生命恢复 1 / 2 / 3 / 4% · 每个队长提供生命恢复 5 / 10 / 15 / 20% · 每个首领提供生命恢复 10 / 20 / 30 / 40%"
+      "description": "每个单位提供生命恢复 0.5 / 1 / 1.5 / 2% · 每个队长提供生命恢复 2.5 / 5 / 7.5 / 10% · 每个首领提供生命恢复 5 / 10 / 15 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_mars_arena_of_blood_dc_spear_damage",
@@ -11170,18 +11213,7 @@
       "keys": [
         "mars_arena_of_blood_dc"
       ],
-      "description": "战矛伤害 40 / 60 / 80 / 100"
-    },
-    {
-      "id": "item_dark_carnival_affix_mars_arena_of_blood_dc_duration",
-      "name": "持续时间",
-      "category": "hero",
-      "hero": "mars",
-      "target": "热血竞技场",
-      "keys": [
-        "mars_arena_of_blood_dc"
-      ],
-      "description": "持续时间 0.5 / 0.75 / 1 / 1.25"
+      "description": "战矛伤害 80 / 120 / 160 / 200"
     },
     {
       "id": "item_dark_carnival_affix_mars_arena_of_blood_dc_health_regen",
@@ -11192,7 +11224,7 @@
       "keys": [
         "mars_arena_of_blood_dc"
       ],
-      "description": "友军生命恢复 20 / 30 / 40 / 50"
+      "description": "友军生命恢复 40 / 60 / 80 / 100"
     },
     {
       "id": "item_dark_carnival_affix_mars_arena_of_blood_dc_AbilityCooldown_AbilityManaCost",
@@ -11218,25 +11250,14 @@
     },
     {
       "id": "item_dark_carnival_affix_mars_spear_dc_shard_dps",
-      "name": "每秒伤害",
+      "name": "长矛每秒伤害 / 最多刺中队长数量",
       "category": "hero",
       "hero": "mars",
       "target": "战神迅矛",
       "keys": [
         "mars_spear_dc"
       ],
-      "description": "每秒伤害 15 / 20 / 25 / 30"
-    },
-    {
-      "id": "item_dark_carnival_affix_mars_spear_dc_max_impale_captains",
-      "name": "最多刺中队长数量",
-      "category": "hero",
-      "hero": "mars",
-      "target": "战神迅矛",
-      "keys": [
-        "mars_spear_dc"
-      ],
-      "description": "最多刺中队长数量 0 / 0 / 1 / 1"
+      "description": "长矛每秒伤害 6 / 9 / 12 / 15% · 最多刺中队长数量 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_mars_arena_of_blood_dc_arena_kill_buff",
@@ -11248,6 +11269,415 @@
         "mars_arena_of_blood_dc"
       ],
       "description": "击杀后攻击力 10 / 15 / 20 / 25% · 击杀后生命/魔法 5 / 10 / 15 / 20%"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_fire_wreath_damage",
+      "name": "挥击/撞击额外伤害 / 重击伤害",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "星破天惊",
+      "keys": [
+        "dawnbreaker_fire_wreath"
+      ],
+      "description": "挥击/撞击额外伤害 40 / 60 / 80 / 100 · 重击伤害 40 / 60 / 80 / 100"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_fire_wreath_radius_stun",
+      "name": "挥击/撞击范围 / 重击范围 / 撞击眩晕时间",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "星破天惊",
+      "keys": [
+        "dawnbreaker_fire_wreath"
+      ],
+      "description": "挥击/撞击范围 40 / 60 / 80 / 100 · 重击范围 40 / 60 / 80 / 100 · 撞击眩晕时间 0.2 / 0.3 / 0.4 / 0.5"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_fire_wreath_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "星破天惊",
+      "keys": [
+        "dawnbreaker_fire_wreath"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_fire_wreath_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "星破天惊",
+      "keys": [
+        "dawnbreaker_fire_wreath"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_celestial_hammer_damage",
+      "name": "战锤伤害 / 炽烈之径每秒烧灼 / 炽烈之径持续时间",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "上界重锤",
+      "keys": [
+        "dawnbreaker_celestial_hammer"
+      ],
+      "description": "战锤伤害 50 / 75 / 100 / 125 · 炽烈之径每秒烧灼 16 / 24 / 32 / 40 · 炽烈之径持续时间 0.5 / 0.75 / 1 / 1.25"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_celestial_hammer_range_radius",
+      "name": "施法距离 / 炽烈之径作用范围",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "上界重锤",
+      "keys": [
+        "dawnbreaker_celestial_hammer"
+      ],
+      "description": "施法距离 150 / 225 / 300 / 375 · 炽烈之径作用范围 40 / 60 / 80 / 100"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_celestial_hammer_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "上界重锤",
+      "keys": [
+        "dawnbreaker_celestial_hammer"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_celestial_hammer_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "上界重锤",
+      "keys": [
+        "dawnbreaker_celestial_hammer"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_luminosity_heal",
+      "name": "来自队长的治疗 / 来自单位的治疗 / 治疗作用范围",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "熠熠生辉",
+      "keys": [
+        "dawnbreaker_luminosity_dc"
+      ],
+      "description": "来自队长的治疗 4 / 8 / 12 / 16% · 来自单位的治疗 2 / 4 / 6 / 8% · 治疗作用范围 100 / 150 / 200 / 250"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_luminosity_bonus_damage",
+      "name": "致命一击伤害",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "熠熠生辉",
+      "keys": [
+        "dawnbreaker_luminosity_dc"
+      ],
+      "description": "致命一击伤害 20 / 30 / 40 / 50%"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_luminosity_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "熠熠生辉",
+      "keys": [
+        "dawnbreaker_luminosity_dc"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_break_of_dawn_damage",
+      "name": "每层攻击力",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "辰星破晓",
+      "keys": [
+        "dawnbreaker_break_of_dawn_dc"
+      ],
+      "description": "每层攻击力 0.1 / 0.2 / 0.3 / 0.4%"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_solar_guardian_pulse",
+      "name": "每次脉冲治疗 / 每次脉冲伤害",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "天光现世",
+      "keys": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "description": "每次脉冲治疗 45 / 50 / 65 / 80 · 每次脉冲伤害 30 / 40 / 50 / 60"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_solar_guardian_radius_landing",
+      "name": "落地作用范围 / 落地眩晕时间 / 落地伤害",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "天光现世",
+      "keys": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "description": "落地作用范围 50 / 75 / 100 / 125 · 落地眩晕时间 0.2 / 0.3 / 0.4 / 0.5 · 落地伤害 40 / 60 / 80 / 100"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_solar_guardian_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "天光现世",
+      "keys": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_solar_guardian_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "天光现世",
+      "keys": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "description": "额外等级 0 / 0 / 0 / 1"
+    },
+    {
+      "id": "item_dark_carnival_affix_dawnbreaker_solar_guardian_scepter_aura_duration",
+      "name": "神杖升级光环持续时间",
+      "category": "hero",
+      "hero": "dawnbreaker",
+      "target": "天光现世",
+      "keys": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "description": "神杖升级光环持续时间 1 / 1.5 / 2 / 2.5"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_cosmic_horrors_impact",
+      "name": "冲击伤害 / 作用范围 / 缠绕持续时间",
+      "category": "hero",
+      "hero": "bex",
+      "target": "寰宇魔物",
+      "keys": [
+        "bex_cosmic_horrors"
+      ],
+      "description": "冲击伤害 80 / 120 / 160 / 200 · 作用范围 50 / 75 / 100 / 125 · 缠绕持续时间 0.6 / 0.8 / 1 / 1.2"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_cosmic_horrors_horror_stats",
+      "name": "魔物生命值 / 魔物伤害 / 魔物最低生命值 / 魔物最高生命值 / 魔物移动速度",
+      "category": "hero",
+      "hero": "bex",
+      "target": "寰宇魔物",
+      "keys": [
+        "bex_cosmic_horrors"
+      ],
+      "description": "魔物生命值 80 / 120 / 160 / 200 · 魔物伤害 15 / 20 / 25 / 30 · 魔物最低生命值 15 / 20 / 25 / 30 · 魔物最高生命值 15 / 20 / 25 / 30 · 魔物移动速度 20 / 30 / 40 / 50"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_cosmic_horrors_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "bex",
+      "target": "寰宇魔物",
+      "keys": [
+        "bex_cosmic_horrors"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_cosmic_horrors_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "bex",
+      "target": "寰宇魔物",
+      "keys": [
+        "bex_cosmic_horrors"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_eldritch_grasp_damage",
+      "name": "每秒伤害 / 拉拽伤害",
+      "category": "hero",
+      "hero": "bex",
+      "target": "邪异之握",
+      "keys": [
+        "bex_eldritch_grasp"
+      ],
+      "description": "每秒伤害 10 / 15 / 20 / 25 · 拉拽伤害 80 / 120 / 160 / 200"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_eldritch_grasp_radius_slow_snap",
+      "name": "作用范围 / 抓取范围 / 移动减速 / 挣脱距离",
+      "category": "hero",
+      "hero": "bex",
+      "target": "邪异之握",
+      "keys": [
+        "bex_eldritch_grasp"
+      ],
+      "description": "作用范围 50 / 75 / 100 / 125 · 抓取范围 50 / 75 / 100 / 125 · 移动减速 8 / 12 / 16 / 20% · 挣脱距离 50 / 175 / 100 / 125"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_eldritch_grasp_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "bex",
+      "target": "邪异之握",
+      "keys": [
+        "bex_eldritch_grasp"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_eldritch_grasp_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "bex",
+      "target": "邪异之握",
+      "keys": [
+        "bex_eldritch_grasp"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_shriek_damage_instances",
+      "name": "每次伤害 / 伤害次数",
+      "category": "hero",
+      "hero": "bex",
+      "target": "舒格斯尖啸",
+      "keys": [
+        "bex_shriek"
+      ],
+      "description": "每次伤害 12 / 18 / 24 / 30 · 伤害次数 4 / 5 / 6 / 7"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_shriek_radius",
+      "name": "作用范围 / 神嚎之沌作用范围",
+      "category": "hero",
+      "hero": "bex",
+      "target": "舒格斯尖啸",
+      "keys": [
+        "bex_shriek"
+      ],
+      "description": "作用范围 30 / 60 / 90 / 120 · 神嚎之沌作用范围 30 / 60 / 90 / 120"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_shriek_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "bex",
+      "target": "舒格斯尖啸",
+      "keys": [
+        "bex_shriek"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_shriek_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "bex",
+      "target": "舒格斯尖啸",
+      "keys": [
+        "bex_shriek"
+      ],
+      "description": "额外等级 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_howling_mass_duration_barrier",
+      "name": "持续时间 / 护盾",
+      "category": "hero",
+      "hero": "bex",
+      "target": "神嚎之沌",
+      "keys": [
+        "bex_howling_mass"
+      ],
+      "description": "持续时间 1 / 1.5 / 2 / 2.5 · 护盾 300 / 400 / 500 / 600"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_howling_mass_damage",
+      "name": "每秒伤害 / 伤害范围 / 伤害",
+      "category": "hero",
+      "hero": "bex",
+      "target": "神嚎之沌 / 鲸吞",
+      "keys": [
+        "bex_howling_mass",
+        "bex_engorge"
+      ],
+      "description": "每秒伤害 35 / 50 / 65 / 80 · 伤害范围 50 / 75 / 100 / 125 · 伤害 100 / 150 / 200 / 250"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_howling_mass_AbilityCooldown_AbilityManaCost",
+      "name": "冷却缩减 / 魔耗降低 / 冷却缩减 / 魔耗降低",
+      "category": "hero",
+      "hero": "bex",
+      "target": "神嚎之沌 / 鲸吞",
+      "keys": [
+        "bex_howling_mass",
+        "bex_engorge"
+      ],
+      "description": "冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10 · 冷却缩减（配置值） 8 / 12 / 16 / 20 · 魔耗降低（配置值） 4 / 6 / 8 / 10"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_howling_mass_level",
+      "name": "额外等级",
+      "category": "hero",
+      "hero": "bex",
+      "target": "神嚎之沌",
+      "keys": [
+        "bex_howling_mass"
+      ],
+      "description": "额外等级 0 / 0 / 0 / 1"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_howling_mass_horror_release_threshold",
+      "name": "护盾临界值",
+      "category": "hero",
+      "hero": "bex",
+      "target": "神嚎之沌",
+      "keys": [
+        "bex_howling_mass"
+      ],
+      "description": "护盾临界值 8 / 12 / 16 / 20"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_madness_damage",
+      "name": "额外魔法伤害 / 爆发伤害",
+      "category": "hero",
+      "hero": "bex",
+      "target": "疯狂之渊",
+      "keys": [
+        "bex_madness"
+      ],
+      "description": "额外魔法伤害 20 / 30 / 40 / 50 · 爆发伤害 80 / 120 / 160 / 200"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_tendril_damage_attack_rate",
+      "name": "伤害 / 攻击频率",
+      "category": "hero",
+      "hero": "bex",
+      "target": "彼端触须",
+      "keys": [
+        "bex_tendril"
+      ],
+      "description": "伤害 100 / 150 / 200 / 250 · 攻击频率 8 / 12 / 16 / 20"
+    },
+    {
+      "id": "item_dark_carnival_affix_bex_tendril_attack_range_slow",
+      "name": "攻击距离 / 减速持续时间",
+      "category": "hero",
+      "hero": "bex",
+      "target": "彼端触须",
+      "keys": [
+        "bex_tendril"
+      ],
+      "description": "攻击距离 75 / 125 / 175 / 200 · 减速持续时间 0.2 / 0.3 / 0.4 / 0.5"
     },
     {
       "id": "item_dark_carnival_affix_eldritch_move_speed",
@@ -11357,7 +11787,7 @@
       "keys": [
         "item_dark_carnival_relic_eldwurms_heart"
       ],
-      "description": "持续时间 0 / 0 / 4 / 5"
+      "description": "持续时间 0 / 0 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_relic_eldwurms_heart_splash",
@@ -11412,7 +11842,7 @@
       "keys": [
         "item_dark_carnival_relic_moon_glaive"
       ],
-      "description": "每次弹跳伤害损失 0 / 0 / -8 / -10% · 弹跳范围 0 / 0 / 75 / 100"
+      "description": "每次弹跳伤害损失 0 / 0 / 8 / 10% · 弹跳范围 0 / 0 / 75 / 100"
     },
     {
       "id": "item_dark_carnival_affix_relic_strygwyrs_tooth_heal",
@@ -11489,7 +11919,7 @@
       "keys": [
         "item_dark_carnival_relic_aggrons_lucky_tibia"
       ],
-      "description": "刷新概率 0 / 0 / 10 / 15%"
+      "description": "刷新概率 0 / 0 / 7 / 12%"
     },
     {
       "id": "item_dark_carnival_affix_relic_side_gunner_gunners",
@@ -11522,7 +11952,7 @@
       "keys": [
         "item_dark_carnival_relic_clasureme_cloak"
       ],
-      "description": "触发几率 0 / 0 / 10 / 15% · 持续时间 0 / 0 / 0.5 / 0.75 · 移动速度 0 / 0 / 300 / 400"
+      "description": "触发几率 0 / 0 / 5 / 10% · 持续时间 0 / 0 / 0.25 / 0.5 · 移动速度 0 / 0 / 300 / 400"
     },
     {
       "id": "item_dark_carnival_affix_relic_gorgons_gem_mana_leech",
@@ -11658,14 +12088,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_admirals_cutlass_damage_cleave",
-      "name": "额外攻击力 / 分裂伤害",
+      "name": "额外攻击力 / 分裂伤害 / 冷却缩减",
       "category": "souvenir",
       "hero": "",
       "target": "统帅的弯刀",
       "keys": [
         "item_dark_carnival_relic_admirals_cutlass"
       ],
-      "description": "额外攻击力 0 / 0 / 0 / 35 · 分裂伤害 0 / 0 / 0 / 75%"
+      "description": "额外攻击力 0 / 0 / 35 / 70 · 分裂伤害 0 / 0 / 75 / 150% · 冷却缩减（配置值） 0 / 0 / 10 / 20"
     },
     {
       "id": "item_dark_carnival_affix_relic_admirals_cutlass_cleave_size",
@@ -11698,7 +12128,7 @@
       "keys": [
         "item_dark_carnival_relic_wild_raptors"
       ],
-      "description": "俯冲伤害 0 / 0 / 10 / 10 · 来自力量的俯冲伤害 0 / 0 / 15 / 20%"
+      "description": "俯冲伤害 0 / 0 / 10 / 20 · 来自力量的俯冲伤害 0 / 0 / 50 / 75%"
     },
     {
       "id": "item_dark_carnival_affix_relic_holy_persuasion_health",
@@ -11922,14 +12352,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_supernova_egg",
-      "name": "眩晕时间 / 摧毁凤凰蛋所需攻击次数",
+      "name": "眩晕时间 / 生命格数",
       "category": "souvenir",
       "hero": "",
       "target": "凤凰余烬",
       "keys": [
         "item_dark_carnival_relic_supernova"
       ],
-      "description": "眩晕时间 0 / 0 / 1 / 1.5 · 摧毁凤凰蛋所需攻击次数 0 / 0 / 4 / 6"
+      "description": "眩晕时间 0 / 0 / 1 / 1.5 · 生命格数 0 / 0 / 4 / 6"
     },
     {
       "id": "item_dark_carnival_affix_relic_shopkeepers_favor_rerolls",
@@ -11988,14 +12418,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_tag_team_slow",
-      "name": "移动速度减缓 / 范围",
+      "name": "移动速度减缓 / 海象飞踢暴击伤害",
       "category": "souvenir",
       "hero": "",
       "target": "钴蓝雪球",
       "keys": [
         "item_dark_carnival_relic_tag_team"
       ],
-      "description": "移动速度减缓 0 / 0 / 0 / 10% · 范围 0 / 0 / 0 / 100"
+      "description": "移动速度减缓 0 / 0 / 10 / 20% · 海象飞踢暴击伤害 0 / 0 / 50 / 100%"
     },
     {
       "id": "item_dark_carnival_affix_relic_tag_team_damage",
@@ -12006,7 +12436,7 @@
       "keys": [
         "item_dark_carnival_relic_tag_team"
       ],
-      "description": "承受物理伤害 0 / 0 / 8 / 10% · 攻击速度减少 0 / 0 / 15 / 20"
+      "description": "承受物理伤害 0 / 0 / 10 / 20% · 攻击速度减少 0 / 0 / 30 / 60"
     },
     {
       "id": "item_dark_carnival_affix_relic_purification_damage",
@@ -12054,14 +12484,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_lightning_hands_damage",
-      "name": "智力转为伤害",
+      "name": "基础伤害 / 智力转为伤害 / 触发几率",
       "category": "souvenir",
       "hero": "",
       "target": "奥林匹斯护手",
       "keys": [
         "item_dark_carnival_relic_lightning_hands"
       ],
-      "description": "智力转为伤害 0 / 0 / 0.1 / 0.2"
+      "description": "基础伤害 0 / 0 / 10 / 20 · 智力转为伤害 0 / 0 / 25 / 50% · 触发几率 0 / 0 / 5 / 10%"
     },
     {
       "id": "item_dark_carnival_affix_relic_lightning_hands_jumps",
@@ -12094,18 +12524,18 @@
       "keys": [
         "item_dark_carnival_relic_captains_wheel"
       ],
-      "description": "持续时间 0 / 0 / 2 / 3"
+      "description": "持续时间 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_claddish_cutlass_speed_stacks",
-      "name": "每层移速和攻击力 / 最大叠加层数",
+      "name": "每层移速和攻击力 / 最大叠加层数 / 潮汐使者充能",
       "category": "souvenir",
       "hero": "",
       "target": "铁帆弯刀",
       "keys": [
         "item_dark_carnival_relic_claddish_cutlass"
       ],
-      "description": "每层移速和攻击力 0 / 0 / 2 / 3% · 最大叠加层数 0 / 0 / 5 / 10"
+      "description": "每层移速和攻击力 0 / 0 / 2 / 3% · 最大叠加层数 0 / 0 / 5 / 10 · 潮汐使者充能 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_tiny_boat_factor",
@@ -12138,29 +12568,29 @@
       "keys": [
         "item_dark_carnival_relic_conifer_caltrops"
       ],
-      "description": "树木距离 0 / 0 / 16 / 20 · 爆栗出击弹跳次数 0 / 0 / 15 / 20%"
+      "description": "树木距离 0 / 0 / 10 / 20 · 爆栗出击弹跳次数 0 / 0 / 13 / 25%"
     },
     {
       "id": "item_dark_carnival_affix_relic_squirrel_scope_spell_amp",
-      "name": "每个队长技能增强 / 每回合技能增强上限",
+      "name": "每个队长技能增强 / 每关最高技能增强",
       "category": "souvenir",
       "hero": "",
       "target": "松鼠瞄准镜",
       "keys": [
         "item_dark_carnival_relic_squirrel_scope"
       ],
-      "description": "每个队长技能增强 0 / 0 / 0.5 / 1% · 每回合技能增强上限 0 / 0 / 1 / 2"
+      "description": "每个队长技能增强 0 / 0 / 0.5 / 1% · 每关最高技能增强 0 / 0 / 1 / 2%"
     },
     {
       "id": "item_dark_carnival_affix_relic_frosty_locket_damage",
-      "name": "新星伤害",
+      "name": "伤害转为护盾",
       "category": "souvenir",
       "hero": "",
       "target": "霜冻吊坠",
       "keys": [
         "item_dark_carnival_relic_frosty_locket"
       ],
-      "description": "新星伤害 0 / 0 / 20 / 30%"
+      "description": "伤害转为护盾 0 / 0 / 25 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_miniature_igloo_duration_heal",
@@ -12171,29 +12601,29 @@
       "keys": [
         "item_dark_carnival_relic_miniature_igloo"
       ],
-      "description": "额外持续时间 0 / 0 / 0.5 / 1 · 治疗 0 / 0 / 15 / 30% · 冰封禁制反击持续时间 0 / 0 / 25 / 50%"
+      "description": "额外持续时间 0 / 0 / 0.5 / 1 · 治疗 0 / 0 / 25 / 50% · 冰封禁制反击持续时间 0 / 0 / 25 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_pyrebrand_damage",
-      "name": "恢复转为伤害",
+      "name": "恢复转为伤害 / 最大生命值恢复",
       "category": "souvenir",
       "hero": "",
       "target": "焚火烙印",
       "keys": [
         "item_dark_carnival_relic_pyrebrand"
       ],
-      "description": "恢复转为伤害 0 / 0 / 50 / 100%"
+      "description": "恢复转为伤害 0 / 0 / 50 / 100% · 最大生命值恢复 0 / 0 / 0.5 / 1%"
     },
     {
       "id": "item_dark_carnival_affix_relic_bronze_legion_emblem_strikes",
-      "name": "概率系数 / 冷却缩减",
+      "name": "优势效果 / 冷却缩减",
       "category": "souvenir",
       "hero": "",
       "target": "古铜军团徽章",
       "keys": [
         "item_dark_carnival_relic_bronze_legion_emblem"
       ],
-      "description": "概率系数 0 / 0 / 10 / 15% · 冷却缩减（配置值） 0 / 0 / 10 / 20"
+      "description": "优势效果 0 / 0 / 10 / 15% · 冷却缩减（配置值） 0 / 0 / 10 / 20"
     },
     {
       "id": "item_dark_carnival_affix_relic_stonehall_gauntlet_chance",
@@ -12215,7 +12645,7 @@
       "keys": [
         "item_dark_carnival_relic_chilling_cane"
       ],
-      "description": "额外伤害 0 / 0 / 20 / 30% · 额外魔法消耗 0 / 0 / 40 / 50%"
+      "description": "额外伤害 0 / 0 / 10 / 15% · 额外魔法消耗 0 / 0 / 10 / 15%"
     },
     {
       "id": "item_dark_carnival_affix_relic_commanders_warhorn_troopers",
@@ -12248,7 +12678,7 @@
       "keys": [
         "item_dark_carnival_relic_aviators_radio"
       ],
-      "description": "召唤飞弹威力 0 / 0 / 20 / 30%"
+      "description": "召唤飞弹威力 0 / 0 / 30 / 40%"
     },
     {
       "id": "item_dark_carnival_affix_relic_berserkers_blood_burn",
@@ -12259,7 +12689,7 @@
       "keys": [
         "item_dark_carnival_relic_berserkers_blood"
       ],
-      "description": "每层叠加灼烧伤害 0 / 0 / 9 / 12"
+      "description": "每层叠加灼烧伤害 0 / 0 / 9 / 18"
     },
     {
       "id": "item_dark_carnival_affix_relic_berserkers_blood_regen",
@@ -12270,7 +12700,7 @@
       "keys": [
         "item_dark_carnival_relic_berserkers_blood"
       ],
-      "description": "来自力量的生命恢复 0 / 0 / 2 / 3%"
+      "description": "来自力量的生命恢复 0 / 0 / 3 / 4%"
     },
     {
       "id": "item_dark_carnival_affix_relic_blade_dance_chance",
@@ -12325,7 +12755,7 @@
       "keys": [
         "item_dark_carnival_relic_bristleback"
       ],
-      "description": "侧面伤害减少 0 / 0 / 7 / 10% · 背后伤害减少 0 / 0 / 15 / 20%"
+      "description": "侧面伤害减少 0 / 0 / 3 / 5% · 背后伤害减少 0 / 0 / 5 / 10%"
     },
     {
       "id": "item_dark_carnival_affix_relic_bristleback_quills",
@@ -12336,7 +12766,7 @@
       "keys": [
         "item_dark_carnival_relic_bristleback"
       ],
-      "description": "刺针伤害 0 / 0 / 30 / 40 · 刺针叠加伤害 0 / 0 / 8 / 10"
+      "description": "刺针伤害 0 / 0 / 30 / 40 · 刺针叠加伤害 0 / 0 / 12 / 15"
     },
     {
       "id": "item_dark_carnival_affix_relic_caustic_finale_damage",
@@ -12479,7 +12909,7 @@
       "keys": [
         "item_dark_carnival_relic_napalm_array"
       ],
-      "description": "燃烧伤害 0 / 0 / 25 / 50% · 路径持续时间 0 / 0 / 1.5 / 3 · 燃油攻击次数 0 / 0 / 1 / 2"
+      "description": "燃烧伤害 0 / 0 / 20 / 40% · 路径持续时间 0 / 0 / 1 / 2 · 燃油攻击次数 0 / 0 / 0 / 1"
     },
     {
       "id": "item_dark_carnival_affix_relic_pocket_mirror_duration",
@@ -12512,7 +12942,7 @@
       "keys": [
         "item_dark_carnival_relic_proximity_mine"
       ],
-      "description": "每颗地雷距离 0 / 0 / -120 / -160"
+      "description": "每颗地雷距离 0 / 0 / 20 / 40"
     },
     {
       "id": "item_dark_carnival_affix_relic_quantum_knuckles_int",
@@ -12571,25 +13001,25 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_sun_beam_damage",
-      "name": "光束持续时间 / 光束长度",
+      "name": "光束持续时间 / 每秒伤害 / 每秒治疗量",
       "category": "souvenir",
       "hero": "",
       "target": "夺目之羽",
       "keys": [
         "item_dark_carnival_relic_sun_beam"
       ],
-      "description": "光束持续时间 0 / 0 / 2 / 3 · 光束长度 0 / 0 / 200 / 300"
+      "description": "光束持续时间 0 / 0 / 2 / 3 · 每秒伤害 0 / 0 / 40 / 60 · 每秒治疗量 0 / 0 / 20 / 30"
     },
     {
       "id": "item_dark_carnival_affix_relic_sun_beam_heal",
-      "name": "每秒伤害 / 每秒治疗量",
+      "name": "力量转为伤害 / 力量转为治疗",
       "category": "souvenir",
       "hero": "",
       "target": "夺目之羽",
       "keys": [
         "item_dark_carnival_relic_sun_beam"
       ],
-      "description": "每秒伤害 0 / 0 / 40 / 60 · 每秒治疗量 0 / 0 / 20 / 30"
+      "description": "力量转为伤害 0 / 0 / 40 / 60% · 力量转为治疗 0 / 0 / 20 / 30%"
     },
     {
       "id": "item_dark_carnival_affix_relic_wingmans_badge_count",
@@ -12600,7 +13030,7 @@
       "keys": [
         "item_dark_carnival_relic_wingmans_badge"
       ],
-      "description": "僚机数量 0 / 0 / 2 / 3"
+      "description": "僚机数量 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_adepts_talon_lifesteal",
@@ -12615,14 +13045,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_kraws_old_faithful_slash",
-      "name": "制敌爪钩吸血 / 猛禽之舞威力",
+      "name": "制敌爪钩吸血 / 猛禽之舞范围",
       "category": "souvenir",
       "hero": "",
       "target": "克洛的老伙计",
       "keys": [
         "item_dark_carnival_relic_kraws_old_faithful"
       ],
-      "description": "制敌爪钩吸血 0 / 0 / 20 / 30% · 猛禽之舞威力 0 / 0 / 10 / 20%"
+      "description": "制敌爪钩吸血 0 / 0 / 20 / 30% · 猛禽之舞范围 0 / 0 / 25 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_shadowhawks_charm_cooldown_reduction",
@@ -12633,18 +13063,18 @@
       "keys": [
         "item_dark_carnival_relic_shadowhawks_charm"
       ],
-      "description": "冷却时间减少 0 / 0 / 1 / 1.5 · 隐身持续时间 0 / 0 / 1 / 1.5"
+      "description": "冷却时间减少 0 / 0 / 2 / 3 · 隐身持续时间 0 / 0 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_relic_dancing_dragon_cast_range",
-      "name": "施法距离加成",
+      "name": "施法距离加成 / 光击阵威力",
       "category": "souvenir",
       "hero": "",
       "target": "龙翼",
       "keys": [
         "item_dark_carnival_relic_dancing_dragon"
       ],
-      "description": "施法距离加成 0 / 0 / 50 / 100"
+      "description": "施法距离加成 0 / 0 / 250 / 500 · 光击阵威力 0 / 0 / 10 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_relic_brightest_core_fireballs",
@@ -12670,14 +13100,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_splintered_bolt_damage",
-      "name": "额外攻击力 / 额外光束数量",
+      "name": "额外光束数量",
       "category": "souvenir",
       "hero": "",
       "target": "碎裂之矢",
       "keys": [
         "item_dark_carnival_relic_splintered_bolt"
       ],
-      "description": "额外攻击力 0 / 0 / 100 / 200 · 额外光束数量 0 / 0 / 1 / 2"
+      "description": "额外光束数量 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_barbed_plate_damage",
@@ -12714,7 +13144,7 @@
     },
     {
       "id": "item_dark_carnival_affix_shredder_twisted_chakram_range",
-      "name": "目标最小距离 / 目标最大距离 / 最大抛掷时长",
+      "name": "距离 / 目标最大距离 / 行进时间",
       "category": "souvenir",
       "hero": "",
       "target": "扭曲锯刃 / 锯齿轮旋",
@@ -12722,18 +13152,19 @@
         "item_dark_carnival_relic_warped_saw",
         "shredder_twisted_chakram"
       ],
-      "description": "目标最小距离 0 / 0 / 300 / 600 · 目标最大距离 0 / 0 / 300 / 600 · 最大抛掷时长 0 / 0 / 0.25 / 0.5"
+      "description": "距离 0 / 0 / 300 / 600 · 目标最大距离 0 / 0 / 300 / 600 · 行进时间 0 / 0 / 0.25 / 0.5"
     },
     {
       "id": "item_dark_carnival_affix_relic_resonant_uchigatana_width",
-      "name": "宽度加成",
+      "name": "宽度加成 / 攻击次数 / 回音延迟",
       "category": "souvenir",
       "hero": "",
-      "target": "共鸣打刀",
+      "target": "共鸣打刀 / 回音重斩",
       "keys": [
-        "item_dark_carnival_relic_resonant_uchigatana"
+        "item_dark_carnival_relic_resonant_uchigatana",
+        "kez_echo_slash"
       ],
-      "description": "宽度加成 0 / 0 / 5 / 10"
+      "description": "宽度加成 0 / 0 / 5 / 10 · 攻击次数 0 / 0 / 1 / 2 · 回音延迟 0 / 0 / 10 / 20"
     },
     {
       "id": "item_dark_carnival_affix_relic_revenant_charm_base_attack_time",
@@ -12762,7 +13193,7 @@
       "name": "亡魂持续时间 / 亡魂打击次数",
       "category": "souvenir",
       "hero": "",
-      "target": "Restless Stage",
+      "target": "无休之弹",
       "keys": [
         "item_dark_carnival_relic_restless_round"
       ],
@@ -12781,14 +13212,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_medic_spring_heal",
-      "name": "治疗",
+      "name": "治疗 / 爆破起飞！额外施法距离",
       "category": "souvenir",
       "hero": "",
       "target": "医疗弹簧",
       "keys": [
         "item_dark_carnival_relic_medic_spring"
       ],
-      "description": "治疗 0 / 0 / 20 / 30%"
+      "description": "治疗 0 / 0 / 25 / 50% · 爆破起飞！额外施法距离 0 / 0 / 200 / 400"
     },
     {
       "id": "item_dark_carnival_affix_relic_spare_coil_attack_rate",
@@ -12799,7 +13230,7 @@
       "keys": [
         "item_dark_carnival_relic_spare_coil"
       ],
-      "description": "攻击间隔 0 / 0 / -10 / -15"
+      "description": "攻击间隔 0 / 0 / 10 / 20"
     },
     {
       "id": "item_dark_carnival_affix_relic_cluster_charge_bombs",
@@ -12836,25 +13267,25 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_sawed_off_barrel_multiplier_distance",
-      "name": "减速倍数 / 距离",
+      "name": "减速倍数 / 伤害倍数 / 距离",
       "category": "souvenir",
       "hero": "",
       "target": "短管枪筒",
       "keys": [
         "item_dark_carnival_relic_sawed_off_barrel"
       ],
-      "description": "减速倍数 0 / 0 / 4 / 6 · 距离 0 / 0 / 150 / 225"
+      "description": "减速倍数 0 / 0 / 4 / 6 · 伤害倍数 0 / 0 / 0.25 / 0.5 · 距离 0 / 0 / 150 / 225"
     },
     {
       "id": "item_dark_carnival_affix_relic_training_scope_captain_agility_gain",
-      "name": "每个队长阵亡获得敏捷 / 锥形伤害 / 每个队长阵亡额外暗杀伤害 / 施法前摇缩减",
+      "name": "每个队长阵亡获得敏捷 / 锥形伤害 / 每个队长阵亡额外暗杀伤害 / 每次击杀队长减少施法前摇",
       "category": "souvenir",
       "hero": "",
       "target": "训练瞄准镜",
       "keys": [
         "item_dark_carnival_relic_training_scope"
       ],
-      "description": "每个队长阵亡获得敏捷 0 / 0 / 2 / 3 · 锥形伤害 0 / 0 / 25 / 33% · 每个队长阵亡额外暗杀伤害 0 / 0 / 25 / 50 · 施法前摇缩减 0 / 0 / 2.5 / 5%"
+      "description": "每个队长阵亡获得敏捷 0 / 0 / 2 / 3 · 锥形伤害 0 / 0 / 25 / 33% · 每个队长阵亡额外暗杀伤害 0 / 0 / 20 / 30 · 每次击杀队长减少施法前摇 0 / 0 / 2.5 / 5%"
     },
     {
       "id": "item_dark_carnival_affix_relic_flak_bombs_damage_pct_stun_duration",
@@ -12913,14 +13344,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_dimensional_blade_cleave_size",
-      "name": "分裂距离 / 分裂末端宽度",
+      "name": "分裂距离 / 分裂末端宽度 / 分裂攻击次数",
       "category": "souvenir",
       "hero": "",
       "target": "跨维度之刃",
       "keys": [
         "item_dark_carnival_relic_dimensional_blade"
       ],
-      "description": "分裂距离 0 / 0 / 200 / 300 · 分裂末端宽度 0 / 0 / 100 / 150"
+      "description": "分裂距离 0 / 0 / 200 / 300 · 分裂末端宽度 0 / 0 / 100 / 150 · 分裂攻击次数 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_rift_aid_kit_heal_pct",
@@ -12942,7 +13373,7 @@
       "keys": [
         "item_dark_carnival_relic_reverberating_gloves"
       ],
-      "description": "护盾转为攻击速度 0 / 0 / 20 / 30%"
+      "description": "护盾转为攻击速度 0 / 0 / 25 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_aether_echoes_remnant_effectiveness_pct",
@@ -12997,7 +13428,7 @@
       "keys": [
         "item_dark_carnival_relic_stomping_metronome"
       ],
-      "description": "蛙力千钧伤害 0 / 0 / 20 / 30%"
+      "description": "蛙力千钧伤害 0 / 0 / 10 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_relic_starcallers_sight_cast_range",
@@ -13019,7 +13450,7 @@
       "keys": [
         "item_dark_carnival_relic_moonlit_fletching"
       ],
-      "description": "每次击杀提升伤害 0 / 0 / 1 / 2%"
+      "description": "每次击杀提升伤害 0 / 0 / 2 / 3%"
     },
     {
       "id": "item_dark_carnival_affix_relic_moonstrider_saddle_magic_resistance",
@@ -13228,7 +13659,7 @@
       "keys": [
         "item_dark_carnival_relic_unicycle"
       ],
-      "description": "伤害 0 / 0 / 400 / 600 · 最大速度 0 / 0 / 100 / 150"
+      "description": "伤害 0 / 0 / 400 / 600 · 最大速度 0 / 0 / 50 / 75"
     },
     {
       "id": "item_dark_carnival_affix_relic_healing_ward_heal",
@@ -13320,25 +13751,25 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_fire_remnant_damage",
-      "name": "冲刺伤害",
+      "name": "主属性转为冲刺伤害",
       "category": "souvenir",
       "hero": "",
       "target": "炘之烈焰",
       "keys": [
         "item_dark_carnival_relic_fire_remnant"
       ],
-      "description": "冲刺伤害 0 / 0 / 150 / 180"
+      "description": "主属性转为冲刺伤害 0 / 0 / 400 / 500%"
     },
     {
       "id": "item_dark_carnival_affix_relic_fire_remnant_radius",
-      "name": "爆炸作用范围",
+      "name": "主属性转为伤害",
       "category": "souvenir",
       "hero": "",
       "target": "炘之烈焰",
       "keys": [
         "item_dark_carnival_relic_fire_remnant"
       ],
-      "description": "爆炸作用范围 0 / 0 / 50 / 75"
+      "description": "主属性转为伤害 0 / 0 / 40 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_red_mist_war_drum_active_duration",
@@ -13397,14 +13828,14 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_royal_escort_sash_barrier_multiplier",
-      "name": "护盾倍数",
+      "name": "护盾系数",
       "category": "souvenir",
       "hero": "",
       "target": "皇家护卫肩带",
       "keys": [
         "item_dark_carnival_relic_royal_escort_sash"
       ],
-      "description": "护盾倍数 0 / 0 / 0.5 / 0.75"
+      "description": "护盾系数 0 / 0 / 25 / 50%"
     },
     {
       "id": "item_dark_carnival_affix_relic_tempest_wraps_cooldown_reduction",
@@ -13485,25 +13916,25 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_heavy_dice_chance",
-      "name": "再次重击几率",
+      "name": "再次重击几率 / 重击回血比例",
       "category": "souvenir",
       "hero": "",
       "target": "沉重骰子",
       "keys": [
         "item_dark_carnival_relic_heavy_dice"
       ],
-      "description": "再次重击几率 0 / 0 / 15 / 20%"
+      "description": "再次重击几率 0 / 0 / 15 / 20% · 重击回血比例 0 / 0 / 10 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_relic_planeshifting_gauntlets_attack_speed",
-      "name": "攻击速度",
+      "name": "虚无持续时间 / 攻击速度 / 移动速度",
       "category": "souvenir",
       "hero": "",
       "target": "位面转移护手",
       "keys": [
         "item_dark_carnival_relic_planeshifting_gauntlets"
       ],
-      "description": "攻击速度 0 / 0 / 30 / 40"
+      "description": "虚无持续时间 0 / 0 / 0.5 / 1 · 攻击速度 0 / 0 / 50 / 75 · 移动速度 0 / 0 / 50 / 75"
     },
     {
       "id": "item_dark_carnival_affix_relic_rampage_paws_interval",
@@ -13584,47 +14015,47 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_whirling_death_attributes",
-      "name": "每个敌人提供属性 / 持续时间",
+      "name": "每层叠加护甲 / 每层生命恢复",
       "category": "souvenir",
       "hero": "",
       "target": "瑞兹拉克的电锯",
       "keys": [
         "item_dark_carnival_relic_whirling_death"
       ],
-      "description": "每个敌人提供属性 0 / 0 / 0.7 / 1 · 持续时间 0 / 0 / 2 / 3"
+      "description": "每层叠加护甲 0 / 0 / 0.5 / 1 · 每层生命恢复 0 / 0 / 0.5 / 1"
     },
     {
       "id": "item_dark_carnival_affix_relic_flux_repulsor_push_damage_multiplier",
-      "name": "伤害系数",
+      "name": "伤害系数 / 额外击退范围",
       "category": "souvenir",
       "hero": "",
       "target": "乱流电容器",
       "keys": [
         "item_dark_carnival_relic_flux_repulsor"
       ],
-      "description": "伤害系数 0 / 0 / 0.75 / 1"
+      "description": "伤害系数 0 / 0.5 / 1 / 1.5 · 额外击退范围 0 / 40 / 80 / 120"
     },
     {
       "id": "item_dark_carnival_affix_relic_double_bubble_bonus_charges",
-      "name": "攻击次数",
+      "name": "额外攻击伤害 / 攻击距离加成",
       "category": "souvenir",
       "hero": "",
       "target": "双倍泡泡",
       "keys": [
         "item_dark_carnival_relic_double_bubble"
       ],
-      "description": "攻击次数 0 / 0 / 1 / 2"
+      "description": "额外攻击伤害 0 / 15 / 25 / 35 · 攻击距离加成 0 / 15 / 25 / 35"
     },
     {
       "id": "item_dark_carnival_affix_relic_blastfire_wraith_num_attacks",
-      "name": "所需攻击次数",
+      "name": "闪光幽魂伤害",
       "category": "souvenir",
       "hero": "",
       "target": "爆火幽魂",
       "keys": [
         "item_dark_carnival_relic_blastfire_wraith"
       ],
-      "description": "所需攻击次数 0 / 0 / -1 / -2"
+      "description": "闪光幽魂伤害 0 / 25 / 50 / 75%"
     },
     {
       "id": "item_dark_carnival_affix_relic_attunement_core_duration_AbilityCooldown",
@@ -13636,18 +14067,18 @@
         "item_dark_carnival_relic_attunement_core",
         "arc_warden_tempest_double_dc"
       ],
-      "description": "额外持续时间 0 / 0 / 4 / 6 · 冷却缩减（配置值） 0 / 0 / 8 / 12"
+      "description": "额外持续时间 0 / 0 / 4 / 6 · 冷却缩减（配置值） 0 / 0 / 6 / 9"
     },
     {
       "id": "item_dark_carnival_affix_relic_frostbound_compass_damage_distance",
-      "name": "每根冰锥冻结伤害 / 冰锥距离",
+      "name": "每根冰锥冻结伤害 / 冰锥距离 / 寒冰之墙伤害",
       "category": "souvenir",
       "hero": "",
       "target": "塞卓昂的四重碎片",
       "keys": [
         "item_dark_carnival_relic_frostbound_compass"
       ],
-      "description": "每根冰锥冻结伤害 0 / 0 / 20 / 30% · 冰锥距离 0 / 0 / 200 / 300"
+      "description": "每根冰锥冻结伤害 0 / 0 / 20 / 30% · 冰锥距离 0 / 0 / 200 / 300 · 寒冰之墙伤害 0 / 0 / 20 / 30%"
     },
     {
       "id": "item_dark_carnival_affix_relic_emberfall_gauntlets_attack_damage_burn_duration",
@@ -13662,14 +14093,25 @@
     },
     {
       "id": "item_dark_carnival_affix_relic_solar_mirror_chill_damage_duration",
-      "name": "寒冰之墙伤害 / 冰冻持续时间",
+      "name": "阳炎冲击范围 / 陨石烧灼伤害",
       "category": "souvenir",
       "hero": "",
       "target": "邪阳之镜",
       "keys": [
         "item_dark_carnival_relic_solar_mirror"
       ],
-      "description": "寒冰之墙伤害 0 / 0 / 20 / 30% · 冰冻持续时间 0 / 0 / 2 / 3"
+      "description": "阳炎冲击范围 0 / 0 / 50 / 75 · 陨石烧灼伤害 0 / 0 / 20 / 30%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_resounding_gong_duration_attack_speed_damage",
+      "name": "混乱持续时间 / 混乱攻击速度 / 混乱额外伤害",
+      "category": "souvenir",
+      "hero": "",
+      "target": "布鲁冯特之金辉光环",
+      "keys": [
+        "item_dark_carnival_relic_resounding_gong"
+      ],
+      "description": "混乱持续时间 0 / 0 / 25 / 50% · 混乱攻击速度 0 / 0 / 30 / 50 · 混乱额外伤害 0 / 0 / 10 / 15%"
     },
     {
       "id": "item_dark_carnival_affix_relic_meteoric_lodestone_bonus_meteors",
@@ -13691,7 +14133,7 @@
       "keys": [
         "item_dark_carnival_relic_wheel_of_fortune"
       ],
-      "description": "致命一击伤害 0 / 0 / 100 / 150%"
+      "description": "致命一击伤害 0 / 100 / 150 / 200%"
     },
     {
       "id": "item_dark_carnival_affix_relic_fatespinners_threads_reflect_damage_pct",
@@ -13702,7 +14144,7 @@
       "keys": [
         "item_dark_carnival_relic_fatespinners_threads"
       ],
-      "description": "反弹伤害 0 / 0 / 35 / 50%"
+      "description": "反弹伤害 0 / 50 / 100 / 150%"
     },
     {
       "id": "item_dark_carnival_affix_relic_pyromancers_flint_efficacy_pct",
@@ -13713,7 +14155,7 @@
       "keys": [
         "item_dark_carnival_relic_pyromancers_flint"
       ],
-      "description": "涤罪之焰威力 0 / 0 / 40 / 60%"
+      "description": "涤罪之焰威力 0 / 20 / 30 / 40%"
     },
     {
       "id": "item_dark_carnival_affix_relic_false_prophets_manuscripts_damage_amp",
@@ -13724,29 +14166,29 @@
       "keys": [
         "item_dark_carnival_relic_false_prophets_manuscripts"
       ],
-      "description": "每层叠加伤害增强 0 / 0 / 10 / 15%"
+      "description": "每层叠加伤害增强 0 / 0 / 5 / 10%"
     },
     {
       "id": "item_dark_carnival_affix_relic_celestial_saddle_solar_bind_duration",
-      "name": "炎阳之缚持续时间",
+      "name": "炎阳之缚持续时间 / 移动速度持续时间",
       "category": "souvenir",
       "hero": "",
       "target": "天界鞍座",
       "keys": [
         "item_dark_carnival_relic_celestial_saddle"
       ],
-      "description": "炎阳之缚持续时间 0 / 0 / 1.5 / 2"
+      "description": "炎阳之缚持续时间 0 / 0 / 1.5 / 2 · 移动速度持续时间 0 / 0 / 1.5 / 2"
     },
     {
       "id": "item_dark_carnival_affix_relic_sanctified_shroud_evasion_pct",
-      "name": "落空几率转为闪避",
+      "name": "伤害转为护盾",
       "category": "souvenir",
       "hero": "",
       "target": "神圣法衣",
       "keys": [
         "item_dark_carnival_relic_sanctified_shroud"
       ],
-      "description": "落空几率转为闪避 0 / 0 / 20 / 25%"
+      "description": "伤害转为护盾 0 / 0 / 15 / 20%"
     },
     {
       "id": "item_dark_carnival_affix_relic_prayer_beads_additional_heroes",
@@ -13760,15 +14202,26 @@
       "description": "额外英雄数量 0 / 0 / 1 / 2"
     },
     {
-      "id": "item_dark_carnival_affix_relic_wizards_staff_health_restoration_pct",
-      "name": "生命回复",
+      "id": "item_dark_carnival_affix_relic_wizards_staff_empower_pct",
+      "name": "每次施法伤害和范围",
       "category": "souvenir",
       "hero": "",
       "target": "巫师法杖",
       "keys": [
         "item_dark_carnival_relic_wizards_staff"
       ],
-      "description": "生命回复 0 / 0 / 12 / 15%"
+      "description": "每次施法伤害和范围 0 / 0 / 40 / 50%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_wizards_staff_empower_duration",
+      "name": "增强持续时间",
+      "category": "souvenir",
+      "hero": "",
+      "target": "巫师法杖",
+      "keys": [
+        "item_dark_carnival_relic_wizards_staff"
+      ],
+      "description": "增强持续时间 0 / 0 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_relic_sunbreeze_twine_buff_duration",
@@ -13779,18 +14232,18 @@
       "keys": [
         "item_dark_carnival_relic_sunbreeze_twine"
       ],
-      "description": "效果持续时间 0 / 0 / 3 / 4"
+      "description": "效果持续时间 0 / 0 / 2 / 3"
     },
     {
       "id": "item_dark_carnival_affix_relic_behemoths_sinew_damage_per_marked_kill",
-      "name": "每次击杀非小兵提升伤害",
+      "name": "每次击杀提升伤害",
       "category": "souvenir",
       "hero": "",
       "target": "巨兽之筋",
       "keys": [
         "item_dark_carnival_relic_behemoths_sinew"
       ],
-      "description": "每次击杀非小兵提升伤害 0 / 0 / 4 / 5"
+      "description": "每次击杀提升伤害 3 / 5 / 7 / 9"
     },
     {
       "id": "item_dark_carnival_affix_relic_bladed_fletchettes_attack_damage_pct",
@@ -13801,7 +14254,7 @@
       "keys": [
         "item_dark_carnival_relic_bladed_fletchettes"
       ],
-      "description": "攻击伤害 0 / 0 / 30 / 40%"
+      "description": "攻击伤害 15 / 25 / 35 / 45%"
     },
     {
       "id": "item_dark_carnival_affix_relic_scattering_prism_attacks_per_second",
@@ -13823,18 +14276,18 @@
       "keys": [
         "item_dark_carnival_relic_boomstick"
       ],
-      "description": "基于迅矛伤害的爆炸伤害 25 / 50 / 75 / 100%"
+      "description": "基于迅矛伤害的爆炸伤害 0 / 0 / 75 / 100%"
     },
     {
       "id": "item_dark_carnival_affix_relic_total_rebuke_bonus_knockback_distance",
-      "name": "额外击退距离",
+      "name": "额外距离",
       "category": "souvenir",
       "hero": "",
       "target": "全面谴戒",
       "keys": [
         "item_dark_carnival_relic_total_rebuke"
       ],
-      "description": "额外击退距离 50 / 100 / 150 / 200"
+      "description": "额外距离 0 / 0 / 75 / 100"
     },
     {
       "id": "item_dark_carnival_affix_relic_legion_standard_scepter_bonus_damage",
@@ -13845,18 +14298,106 @@
       "keys": [
         "item_dark_carnival_relic_legion_standard"
       ],
-      "description": "士兵额外伤害 25 / 50 / 75 / 100"
+      "description": "士兵额外伤害 0 / 0 / 75 / 100"
     },
     {
       "id": "item_dark_carnival_affix_relic_colosseum_ring_count",
-      "name": "盾墙数量",
+      "name": "额外竞技场持续时间",
       "category": "souvenir",
       "hero": "",
       "target": "大角斗场",
       "keys": [
         "item_dark_carnival_relic_colosseum"
       ],
-      "description": "盾墙数量 1 / 1 / 2 / 2"
+      "description": "额外竞技场持续时间 0 / 0 / 1 / 2"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_gleaming_hammer_solar_guardian_pct",
+      "name": "天光现世威力",
+      "category": "souvenir",
+      "hero": "",
+      "target": "闪光重锤",
+      "keys": [
+        "item_dark_carnival_relic_gleaming_hammer"
+      ],
+      "description": "天光现世威力 0 / 0 / 20 / 40%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_pulsar_explosion_break_of_dawn_duration",
+      "name": "重锤数量 / 辰星破晓保持时间",
+      "category": "souvenir",
+      "hero": "",
+      "target": "脉冲星爆炸",
+      "keys": [
+        "item_dark_carnival_relic_pulsar_explosion"
+      ],
+      "description": "重锤数量 0 / 0 / 2 / 4 · 辰星破晓保持时间 0 / 0 / 4 / 6"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_solar_battery_bonuses",
+      "name": "持续时间 / 攻击速度加成",
+      "category": "souvenir",
+      "hero": "",
+      "target": "太阳能电池",
+      "keys": [
+        "item_dark_carnival_relic_solar_battery"
+      ],
+      "description": "持续时间 0 / 0 / 1 / 2 · 攻击速度加成 0 / 0 / 40 / 60"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_sunward_armor_counter_chance",
+      "name": "反击几率",
+      "category": "souvenir",
+      "hero": "",
+      "target": "向阳铠甲",
+      "keys": [
+        "item_dark_carnival_relic_sunward_armor"
+      ],
+      "description": "反击几率 0 / 0 / 10 / 20%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_bloated_bilesac_impact_pct",
+      "name": "冲击伤害和疯狂值 / 减速持续时间",
+      "category": "souvenir",
+      "hero": "",
+      "target": "胆囊肿胀",
+      "keys": [
+        "item_dark_carnival_relic_bloated_bilesac"
+      ],
+      "description": "冲击伤害和疯狂值 0 / 0 / 10 / 20% · 减速持续时间 0 / 0 / 0.1 / 0.2"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_fertile_wraps_spawn_chance",
+      "name": "寰宇魔物产生几率",
+      "category": "souvenir",
+      "hero": "",
+      "target": "丰饶外衣",
+      "keys": [
+        "item_dark_carnival_relic_fertile_wraps"
+      ],
+      "description": "寰宇魔物产生几率 0 / 0 / 10 / 20%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_curse_whistle_lifesteal_pct",
+      "name": "物理和魔法吸血",
+      "category": "souvenir",
+      "hero": "",
+      "target": "诅咒口哨",
+      "keys": [
+        "item_dark_carnival_relic_curse_whistle"
+      ],
+      "description": "物理和魔法吸血 0 / 0 / 5 / 10%"
+    },
+    {
+      "id": "item_dark_carnival_affix_relic_engorgers_orb_aoe_per_kill",
+      "name": "每次击杀提供作用范围",
+      "category": "souvenir",
+      "hero": "",
+      "target": "鲸吞宝珠",
+      "keys": [
+        "item_dark_carnival_relic_engorgers_orb"
+      ],
+      "description": "每次击杀提供作用范围 0 / 0 / 1 / 2"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_tiny_grow",
@@ -13865,7 +14406,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+25%最大生命值 · -25移动速度"
+      "description": "+25%最大生命值 · -15移动速度"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_tiny_shrink",
@@ -13874,7 +14415,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+65移动速度 · -15%最大生命值"
+      "description": "+65移动速度 · -10%最大生命值"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_tonko_cooldown_reduction",
@@ -13883,16 +14424,16 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "冷却时间减少 9%，作用范围减少 45。"
+      "description": "+9% 冷却时间减少 · -30 作用范围"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_tonko_aoe_bonus",
-      "name": "憨包的作用范围加成",
+      "name": "憨包的作用范围",
       "category": "event",
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "作用范围增加 60，冷却时间增加 11%。"
+      "description": "+65 作用范围 · -8% 冷却时间减少"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_glass_cannon",
@@ -13910,7 +14451,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 力量 · -30 敏捷"
+      "description": "+30 力量 · -20 敏捷"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_plunge_str_int",
@@ -13919,7 +14460,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 力量 · -30 智力"
+      "description": "+30 力量 · -20 智力"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_plunge_agi_str",
@@ -13928,7 +14469,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 敏捷 · -30 力量"
+      "description": "+30 敏捷 · -20 力量"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_plunge_agi_int",
@@ -13937,7 +14478,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 敏捷 · -30 智力"
+      "description": "+30 敏捷 · -20 智力"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_plunge_int_str",
@@ -13946,7 +14487,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 智力 · -30 力量"
+      "description": "+30 智力 · -20 力量"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_plunge_int_agi",
@@ -13955,7 +14496,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+30 智力 · -30 敏捷"
+      "description": "+30 智力 · -20 敏捷"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_str_agi",
@@ -13964,7 +14505,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 力量 · -10 敏捷"
+      "description": "+10 力量 · -5 敏捷"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_str_int",
@@ -13973,7 +14514,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 力量 · -10 敏捷"
+      "description": "+10 力量 · -5 智力"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_agi_str",
@@ -13982,7 +14523,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 敏捷 · -10 力量"
+      "description": "+10 敏捷 · -5 力量"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_agi_int",
@@ -13991,7 +14532,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 敏捷 · -10 智力"
+      "description": "+10 敏捷 · -5 智力"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_int_str",
@@ -14000,7 +14541,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 智力 · -10 力量"
+      "description": "+10 智力 · -5 力量"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_splashy_splash_int_agi",
@@ -14009,7 +14550,7 @@
       "hero": "",
       "target": "",
       "keys": [],
-      "description": "+10 智力 · -10 敏捷"
+      "description": "+10 智力 · -5 敏捷"
     },
     {
       "id": "item_dark_carnival_affix_event_npc_life_broker_shop_discount",
@@ -14259,118 +14800,118 @@
     "slots": 3
   },
   "relicDetails": {
-    "item_dark_carnival_relic_eldwurms_heart": "击杀20个敌人后变身为远程攻击的龙，持续15秒。 变为巨龙时获得35移动速度，300攻击距离和150技能施法距离。另外你的攻击会对275范围内的敌人造成50%溅射伤害。",
-    "item_dark_carnival_relic_oyo_malt_draught": "获得 20% 状态抗性。 每 1 秒在增加 25% 移速与降低 10% 移速之间切换。生命低于 25% 时，获得 2% 最大生命值的生命恢复。",
-    "item_dark_carnival_relic_moon_glaive": "攻击产生月刃，在 500 范围内的敌人之间弹射 3 次，每次弹射伤害降低 50%。",
+    "item_dark_carnival_relic_eldwurms_heart": "击杀20个敌人后变身为远程攻击的龙，持续15秒。 变为巨龙时获得35移动速度，300攻击距离和150技能施法距离。另外你的攻击会对275范围内的敌人造成35%溅射伤害。",
+    "item_dark_carnival_relic_oyo_malt_draught": "获得20%状态抗性。 每1秒在25%移动速度加成与10%移动速度减速之间交替。生命低于25%时，获得2%最大生命值恢复。",
+    "item_dark_carnival_relic_moon_glaive": "你的攻击会产生战刃，在500距离内的敌人之间弹跳3次，每次弹跳造成的伤害降低50%。",
     "item_dark_carnival_relic_strygwyrs_tooth": "击杀单位时治疗1%最大生命值。 施放你的第一个技能会在目标处画出一个600范围的血祭。2.6秒后，对其中的敌人造成150 + 10%自身当前生命值的纯粹伤害。 冷却时间：10秒",
-    "item_dark_carnival_relic_tether": "自动连接 600 范围内最近的 1 名友方英雄，双方均获得 8% 移速。你恢复生命或魔法时，连接目标也获得该恢复量的 60%。 相距超过 1000 时断开连接。",
+    "item_dark_carnival_relic_tether": "自动与600距离内最近的1名友方英雄建立羁绊，为双方提供8%移动速度加成。你回复生命或魔法时，羁绊单位会获得回复量的40%。 与友方单位的距离超过1000时，羁绊会断开。",
     "item_dark_carnival_relic_gummy_vitamin": "攻击敌人时，召唤1个僵尸，僵尸造成20 + 自身10%力量的伤害，持续4秒。",
     "item_dark_carnival_relic_aggrons_lucky_tibia": "技能施法后，有25%的几率刷新该技能。",
-    "item_dark_carnival_relic_side_gunner": "获得 1 挺侧翼机枪。机枪每 1.5 秒可随你的攻击对敌人开火。",
-    "item_dark_carnival_relic_clasureme_cloak": "受到伤害时有 20% 概率获得相位移动、无敌和 1000 移速，持续 1.5 秒。每 5 秒最多触发一次。",
-    "item_dark_carnival_relic_gorgons_gem": "将 100% 的基础力量转换为智力，魔法值转为全伤害屏障。技能造成伤害时，恢复相当于伤害量 15% 的魔法。",
-    "item_dark_carnival_relic_spectral_prowlers": "永久获得相位移动和 20% 移速。 移动时留下持续 1 秒的幽影轨迹。轨迹上的友军获得相位移动和同等移速；敌人每秒受到 20 + 50% 自身敏捷的纯粹伤害。",
+    "item_dark_carnival_relic_side_gunner": "获得1个侧翼机枪，每1.5秒用你的攻击对敌人进行攻击。",
+    "item_dark_carnival_relic_clasureme_cloak": "受到伤害时拥有20%几率获得相位移动，无敌状态和1000移动速度，持续1.5秒，每5秒触发一次。",
+    "item_dark_carnival_relic_gorgons_gem": "你的100%基础力量会转化为智力。魔法变为全伤害护盾。技能会恢复相当于其所造成伤害的15%的魔法。",
+    "item_dark_carnival_relic_spectral_prowlers": "永久获得相位状态，并获得20%移动速度。 移动时会留下持续1秒的幽灵轨迹。轨迹上的友军会进入相位状态，并获得相同的移动速度。轨迹上的敌人每秒受到20 + 50%自身敏捷的纯粹伤害。",
     "item_dark_carnival_relic_stormcrafters_armor": "受到的伤害超过15%最大生命值会将400范围内的敌人击退到该距离外50的距离，并对他们造成该击退量的100% + 300%自身智力值的魔法伤害。你会在0.4秒内进入无敌状态。",
-    "item_dark_carnival_relic_trample_hooves": "每移动 350 距离，对 300 范围内的敌人造成相当于自身攻击力 60% 的伤害。",
+    "item_dark_carnival_relic_trample_hooves": "每移动350距离，就会对附近300的敌人造成相当于自身60%攻击力的伤害。",
     "item_dark_carnival_relic_gatling_core": "每次攻击时获得一层20攻击速度（最高为10层）。移动会移除所有层数。",
-    "item_dark_carnival_relic_chaotic_sacrifice": "关卡开始或自身阵亡时，会召唤一个可控制的地狱火，持续360秒。地狱火拥有500点最大生命值，5/秒生命恢复，8点护甲，50点攻击力。",
+    "item_dark_carnival_relic_chaotic_sacrifice": "关卡开始、自身阵亡或友方英雄阵亡时，会召唤一个可控制的地狱火，持续360秒。地狱火拥有500点最大生命值，5/秒生命恢复，8点护甲，50点攻击力。",
     "item_dark_carnival_relic_goblins_greed": "击杀单位会掉落金袋，可获得2-5金钱。",
-    "item_dark_carnival_relic_admirals_cutlass": "下一次攻击造成35点额外伤害，并在长度为775，宽度为550的区域内造成150%分裂伤害。 冷却时间：13秒",
-    "item_dark_carnival_relic_wild_raptors": "获得2只环绕你飞行的猛禽,它们会俯冲攻击附近的敌人，造成5 + 50%自身力量值的伤害，并将其缠绕0.8秒。",
+    "item_dark_carnival_relic_admirals_cutlass": "下一次攻击造成35 + 150%自身力量值的额外伤害，并在长度为775，宽度为550的区域内造成150%分裂伤害。 冷却时间：10秒",
+    "item_dark_carnival_relic_wild_raptors": "获得2只环绕你飞行的猛禽，它们会俯冲攻击附近的敌人，造成5 + 75%自身力量值的伤害，并将其缠绕0.8秒。",
     "item_dark_carnival_relic_holy_persuasion": "击杀单位时，有25%的几率使其复活为不可控制的友军，拥有25%额外生命值和20移动速度加成。复活的单位将存活10秒。",
     "item_dark_carnival_relic_overload": "施放技能后，你接下来的3次攻击会在300范围内造成等同于10%自身最大魔法值的伤害。",
     "item_dark_carnival_relic_mark": "700范围内血量最高的敌人会被标记，持续10秒。攻击被标记的目标会造成175%暴击伤害，并使其与250范围内的所有敌人眩晕0.6秒。 下一次标记将在4秒后施加。",
     "item_dark_carnival_relic_healing_hammer": "你对敌人的攻击会造成相当于你20%攻击力的额外纯粹伤害，并获得一层热忱。拥有热忱时，你可以攻击友军并消耗一层热忱，治疗相当于你75%攻击力的生命值。",
-    "item_dark_carnival_relic_tailwind": "每次攻击给予一层叠加效果，每层提供6%移动速度和3%闪避，持续6秒。",
+    "item_dark_carnival_relic_tailwind": "每次攻击给予一层叠加效果，每层提供6%移动速度和3%闪避，持续6秒。移动速度没有上限。",
     "item_dark_carnival_relic_kazurai_katana": "攻击会对敌人施加可叠加的流血效果，每秒造成相当于原攻击伤害4%的物理伤害，持续7秒。",
-    "item_dark_carnival_relic_frostbite_skull": "对敌人造成魔法或纯粹伤害时施加一层持续 4 秒的冻伤。负面效果造成 10 基础伤害，每层使敌人减速 3%，并每秒额外造成相当于自身智力 10% 的魔法伤害。",
+    "item_dark_carnival_relic_frostbite_skull": "对敌人造成魔法伤害或纯粹伤害时，会施加一层冻伤效果，持续4秒。该减益效果会造成10点基础伤害，每层还会减速3%，并每秒额外造成相当于自身10%智力的魔法伤害。",
     "item_dark_carnival_relic_veil_of_avernus": "自身最大生命值的20%转为全伤害护盾。每22秒获得一个强驱散效果和一个新护盾。 护盾被完全耗尽或替换后会引爆，对675范围内敌人造成等同于80%护盾最大数值的伤害。",
     "item_dark_carnival_relic_nishai_totem": "施放技能会眩晕350范围内的敌人1.1秒，并造成90点伤害。被你的技能击杀的敌人会被击飞，对其穿过的敌人造成100 + 50%自身力量值的魔法伤害，并将其眩晕1.1秒。",
-    "item_dark_carnival_relic_old_pebble": "获得后以及每次完成战斗关卡时都会长大7%，永久获得1点护甲，20点基础攻击力和4移动速度，但损失5%移动速度。",
-    "item_dark_carnival_relic_supernova": "阵亡时变为烈日，每秒对附近敌人造成 40 + 100% 自身力量的魔法伤害。6 秒后烈日爆炸，眩晕附近敌人 1.5 秒，使你满血复活并刷新技能。烈日有 8 点计数生命。 每关最多触发一次。",
-    "item_dark_carnival_relic_shopkeepers_favor": "每关前 2 次商店刷新免费，且不会提高后续刷新价格。",
-    "item_dark_carnival_relic_dark_rift_scythe": "击杀敌人会给予分裂效果，每次击杀使分裂距离延展35，（击杀队长则延展%captain_kill_distance_multiplier倍）。每次延展持续8秒。近战攻击会分裂，造成40%的伤害。",
+    "item_dark_carnival_relic_old_pebble": "获得后以及每次完成战斗关卡时都会长大7%，永久获得1点护甲，20点基础攻击力和4移动速度，但损失5%攻击速度。",
+    "item_dark_carnival_relic_supernova": "阵亡时，化为一颗燃烧的恒星，每秒对附近的敌人造成40 + 100%自身力量值的魔法伤害。6秒后，恒星会爆炸，使附近的敌人眩晕1.5秒，并使你以满生命和魔法，还有已刷新的技能复活。恒星拥有8格生命。 每回合只能触发一次。",
+    "item_dark_carnival_relic_shopkeepers_favor": "每关的前2次商店重选是免费的，不会提高重选价格。",
+    "item_dark_carnival_relic_dark_rift_scythe": "击杀敌人会给予分裂效果，每次击杀使分裂距离延展35，（击杀队长则延展4倍）。每次延展持续8秒。近战攻击会分裂，造成40%的伤害。",
     "item_dark_carnival_relic_jaw_of_the_vile": "给予18%吸血。每击杀10个小兵，永久获得1点最大生命值，每击杀一名队长，永久获得10点最大生命值。",
-    "item_dark_carnival_relic_tag_team": "350范围内的敌人减速10%，失去40攻击速度，受到的物理伤害增加10%。",
+    "item_dark_carnival_relic_tag_team": "350范围内的敌人被减速10%，失去40攻击速度并且承受的物理伤害增加10%。 你的攻击有20%几率触发海象神拳，造成250%致命一击，还有5%几率触发海象飞踢，造成150%致命一击。",
     "item_dark_carnival_relic_purification": "治疗单位时，会对450范围内的敌人造成相当于治疗量75%的魔法伤害。生命恢复加成也视为治疗。",
-    "item_dark_carnival_relic_arcane_bolt": "每1.2秒，对1200范围内的一个随机敌人发射一个奥法鹰隼。鹰隼造成25 + 150%自身智力值的魔法伤害。",
-    "item_dark_carnival_relic_lightning_hands": "你的攻击有50%几率会释放一道弧形闪电，造成等同于0.35倍自身智力值的魔法伤害，并在450范围内的最多6个敌人之间跳跃。",
-    "item_dark_carnival_relic_berserkers_blood": "你不再拥有魔法。你的技能消耗2倍魔法消耗的生命。获得等同于3%自身力量值的生命恢复。你的攻击会灼烧敌人，在8秒内每秒造成12点魔法伤害。每次攻击增加一层叠加效果。",
-    "item_dark_carnival_relic_blade_dance": "你的攻击有15%的几率造成致命一击。致命一击造成100%% + agility_crit_multiplier%%% * 敏捷值的伤害。 你的下一次攻击会触发迅风斩，持续2秒，提供50攻击速度。迅风斩期间的每次攻击都会造成致命一击。 冷却时间：15秒",
-    "item_dark_carnival_relic_bone_guard": "每次击杀会召唤一个骷髅战士或骷髅弓手，持续 10 秒。骷髅自行作战。 战士拥有 200 生命值，造成 30 伤害；弓手拥有 150 生命值，造成 25 伤害。骷髅上限为 20 个。",
+    "item_dark_carnival_relic_arcane_bolt": "每1.2秒，对1200范围内的一个最近的敌人发射一个奥法鹰隼。鹰隼造成25 + 150%自身智力值的魔法伤害。",
+    "item_dark_carnival_relic_lightning_hands": "你的攻击有50%几率会释放一道弧形闪电，造成等同于10 + 50%自身智力值的魔法伤害，并在450范围内的最多6个敌人之间跳跃。",
+    "item_dark_carnival_relic_berserkers_blood": "你不再拥有魔法。你的技能消耗1.5倍魔法消耗的生命。获得等同于4%自身力量值的生命恢复。你的攻击会灼烧敌人，在8秒内每秒造成12点魔法伤害。每次攻击增加一层叠加效果。",
+    "item_dark_carnival_relic_blade_dance": "你的攻击有15%的几率造成致命一击。致命一击造成100% + 1% * 敏捷值的伤害。 你的下一次攻击会触发迅风斩，持续2秒，提供50攻击速度。迅风斩期间的每次攻击都会造成致命一击。结束后0.3秒内无敌。 冷却时间：15秒",
+    "item_dark_carnival_relic_bone_guard": "每次击杀都会召唤一名骷髅战士或骷髅弓手，持续10秒。骷髅会自行战斗，无法被控制。 骷髅战士拥有200点生命，造成30点伤害。骷髅弓手拥有150点生命，造成25点伤害。 最大骷髅数量：20",
     "item_dark_carnival_relic_seed_repeater": "你的攻击拥有24%几率向目标发射爆栗出击。",
     "item_dark_carnival_relic_sea_legs": "在X标记作用下，每移动300距离都会在所在位置召唤一次洪流，造成其60%的伤害。",
-    "item_dark_carnival_relic_captains_wheel": "幽灵船可在1级时学习，且最高等级+1。 幽灵船撞毁后，每隔0.25秒在撞毁地点300范围内的随机位置爆发洪流,持续3秒。",
+    "item_dark_carnival_relic_captains_wheel": "幽灵船可在1级时学习，且最高等级+1。 幽灵船撞毁后，每隔0.25秒在撞毁地点300范围内的随机位置爆发洪流，持续3秒。",
     "item_dark_carnival_relic_claddish_cutlass": "潮汐使者获得2点能量点数。潮汐使者的分裂效果每击中一个敌人，都会获得4%移动速度和攻击力加成，持续5秒，最多叠加10次。",
-    "item_dark_carnival_relic_tiny_boat": "施放洪流时，派出一艘小型幽灵船驶向目标，并在洪流喷发时撞毁。船体大小及对沿途敌人的伤害均为幽灵船的 20%；为友方英雄提供 20% 强度和持续时间的朗姆酒效果。",
+    "item_dark_carnival_relic_tiny_boat": "幽灵船可在1级时学习。 释放洪流时会向洪流发射一艘小型幽灵船，船只会在洪流喷发时撞入其中。该船的大小为幽灵船的20%，对其穿过的敌人造成相当于幽灵船20%的伤害，并给予友方英雄相当于幽灵船20%的朗姆酒效果和持续时间。",
     "item_dark_carnival_relic_bandits_net": "野地奇袭的网在落地处还会长出一棵树，持续9秒。你种下的每一棵树都是一颗野地奇袭地雷，每3秒会在自身周围引爆一次。",
-    "item_dark_carnival_relic_conifer_caltrops": "急速奔逃激活时立即种下一棵树，此后每移动 300 距离再种下一棵。树立即对 500 范围内的一名敌人发射爆栗出击，弹射次数为原技能的 30%。",
-    "item_dark_carnival_relic_squirrel_scope": "一箭穿心可在 1 级学习，最高等级 +1。 用一箭穿心击杀队长会刷新其冷却，并永久获得 1% 技能增强，每关最多获得 3%。",
-    "item_dark_carnival_relic_frosty_locket": "冰霜新星拥有全地图施法距离。冰晶新星范围内的友军会获得本次施法的冰川护体+冰晶新星50%伤害的护盾。",
-    "item_dark_carnival_relic_miniature_igloo": "冰封禁制的持续时间延长1秒，并且能以水晶室女或友军为目标。对友方的冰封禁制不会缠绕,，会治疗相当于其伤害30%的生命值，攻击目标的敌人会受到冰封禁制的作用，持续时间为50%。",
-    "item_dark_carnival_relic_pyrebrand": "强攻灼烧 600 范围内的敌人，每秒造成魔法伤害，数值为受增益单位总生命恢复的 100%。",
-    "item_dark_carnival_relic_bronze_legion_emblem": "压倒性优势范围内有敌人时，每 3 秒对范围内随机敌人施放一次 25% 大小的压倒性优势，并获得正常数值 25% 的攻速和魔晶屏障。",
+    "item_dark_carnival_relic_conifer_caltrops": "密林奔走生效时会立刻种下一棵树，并且每行进400距离都会种下一棵。树木会立刻向附近500范围内的一个敌人发射爆栗出击，弹跳次数为爆栗出击的25%。",
+    "item_dark_carnival_relic_squirrel_scope": "一箭穿心可在1级时学习，且最高等级+1。 使用一箭穿心击杀敌方队长会刷新其冷却时间，并永久获得1%技能增强，每关最高为5%。",
+    "item_dark_carnival_relic_frosty_locket": "冰霜新星拥有全地图施法距离。冰霜新星范围内的友军会获得本次施法的冰川护体+冰霜新星50%伤害的护盾。",
+    "item_dark_carnival_relic_miniature_igloo": "冰封禁制的持续时间延长1秒，并且能以水晶室女或友军为目标。对友方的冰封禁制不会缠绕，会治疗相当于其伤害50%的生命值，攻击目标的敌人会受到冰封禁制的作用，持续时间为50%。",
+    "item_dark_carnival_relic_pyrebrand": "强攻会提供1%最大生命值恢复，灼烧600距离内的敌人，每秒造成相当于增益下单位100%总生命恢复的魔法伤害。",
+    "item_dark_carnival_relic_bronze_legion_emblem": "当敌人处于压倒性优势的作用范围内，每3秒都会有25%大小的压倒性优势打击范围内一个随机敌人。提供25%的攻击速度和魔晶护盾。",
     "item_dark_carnival_relic_stonehall_gauntlet": "你的攻击有25%的几率触发勇气之霎，不会重置其计数。友方英雄的攻击有一半的几率触发属于他们自己的勇气之霎反击。",
-    "item_dark_carnival_relic_chilling_cane": "学会奥术光环后，获得一个开关技能。开启后，水晶室女的技能消耗的魔法增加25%，但造成的伤害提升 30%。",
-    "item_dark_carnival_relic_commanders_warhorn": "格斗士，团结起来！可在1级学习，且最高等级+1。 格斗士，团结起来！会召唤3名无敌的石堂城步兵，在持续时间内与竞技场内的敌人战斗。每个步兵的基础攻击力为20 + 3 * 军团指挥官每次施放格斗士，团结起来的最高永久攻击力 + 军团指挥官从格斗士，团结起来！获得的全部永久额外攻击力。步兵达成的击杀会使竞技场内所有友军获得格斗士，团结起来！的奖励。",
+    "item_dark_carnival_relic_chilling_cane": "学会奥术光环后，获得一个开关技能。开启后，水晶室女的技能消耗的魔法增加20%，但造成的伤害提升 20%。",
+    "item_dark_carnival_relic_commanders_warhorn": "格斗士集结！可在1级时学习，且最高等级+1。 格斗士集结会召唤3名无敌的石堂城步兵，在持续时间内与竞技场内的敌人战斗。每个步兵的基础攻击力为20 + 3 * 军团指挥官每次施放格斗士集结的最高永久攻击力 + 军团指挥官从格斗士集结获得的全部永久额外攻击力。步兵达成的击杀会使竞技场内所有友军获得格斗士集结的奖励。",
     "item_dark_carnival_relic_arctic_coat": "极寒领域可在1级时学习，并获得+1最高等级。 极寒领域变为点目标技能，施法距离为800。极寒领域持续期间，水晶室女会留在原地，右键点击可使领域以400的速度向该点移动。",
     "item_dark_carnival_relic_counter_helix": "每发动或受到5次攻击，会旋转并对275范围内的敌人造成50%攻击伤害的纯粹伤害。",
-    "item_dark_carnival_relic_sun_beam": "施放单位目标技能会在面朝的方向施放一束1000距离的光束，造成60 + 100%力量值的每秒魔法伤害，并且每秒治疗30点生命。 光束持续3秒，拥有7秒冷却时间。",
+    "item_dark_carnival_relic_sun_beam": "施放单位目标技能会在面朝的方向施放一束1000距离的光束，造成60 + 100%力量值的每秒魔法伤害，并且每秒治疗友军30 + 50%自身力量值的生命。 光束持续3秒，拥有7秒冷却时间。",
     "item_dark_carnival_relic_caustic_finale": "对敌人施加减益效果时，会向其注入毒液，持续6秒。中毒的敌人死亡时会爆炸，对400范围内的敌人造成50 + 20%自身属性总和的魔法伤害。",
-    "item_dark_carnival_relic_runic_infusion": "每关开始以及此后每 50 秒，获得一个随机强化神符，效果为原强度的 100%。",
+    "item_dark_carnival_relic_runic_infusion": "每关开始时还有每50秒都会获得一个100%威力随机强化神符。",
     "item_dark_carnival_relic_curiosity": "每当你或800范围内一个友方单位施放技能，都会获得1层奇心，持续10秒。使用技能击杀队长会获得1层永久奇心。 每层奇心提供1点基础攻击力，0.5%增益和减益持续时间和2作用范围加成。",
     "item_dark_carnival_relic_kraken_shell": "每次受到攻击都会格挡20点物理伤害。每次受到600点伤害都会对自身施加强驱散。击杀队长，或者有队长在你的减益下阵亡都会掉落一条鱼。吃掉鱼会永久获得5攻击距离和2伤害格挡。",
     "item_dark_carnival_relic_bristleback": "受到来自侧面的伤害降低10%，来自背后的伤害降低25%。 每过3秒，以及每受到200点来自背后的伤害，释放一次刺针扫射，对650范围内的敌人造成40点物理伤害。每次击中会使该敌人在之后受到的刺针扫射伤害增加15点，持续14秒，最多增加至400。",
     "item_dark_carnival_relic_proximity_mine": "你每行走1000距离就会布置一枚感应地雷。地雷在1秒后进入待命状态，并在敌人进入175范围内后爆炸，对300范围内的敌人造成200点魔法伤害。 被击中的敌人会获得可叠加的减益效果，使其魔法抗性降低10%，持续5秒。",
-    "item_dark_carnival_relic_deploy_turrets": "每施放3个技能就会有2座炮塔在自身周围降落。降落会对250范围内的敌人造成50点魔法伤害并将其击退。 每座炮塔在8秒内每隔1秒发射一枚导弹。导弹会造成40 + 50%自身智力值的魔法伤害，并对200范围内的敌人造成50%的溅射伤害。",
+    "item_dark_carnival_relic_deploy_turrets": "每施放3个技能就会有2座炮塔在自身周围降落。降落会对250范围内的敌人造成50点魔法伤害并将其击退。 每座炮塔在9秒内每隔1秒发射一枚导弹。导弹会造成40 + 50%自身智力值的魔法伤害，并对200范围内的敌人造成50%的溅射伤害。",
     "item_dark_carnival_relic_damathryx_belt": "奔腾作用下的单位每移动10距离都会治疗1点生命。",
     "item_dark_carnival_relic_quantum_knuckles": "真空每牵引一个敌人都会获得3点智力，持续12秒。生效期间，你的攻击会造成分裂，分裂伤害为其伤害的30%，范围为真空范围的100%。",
     "item_dark_carnival_relic_ishkafels_kaleidoscope": "离子外壳能以地面为目标，在该地点制造一个离子外壳，持续时间为50%，但不再能以敌人为目标。在任意离子外壳内的敌人被减速20%。",
-    "item_dark_carnival_relic_pocket_mirror": "复制之墙可在1级时学习，且最高等级+1。 每当你施放技能，会创造一个持续12秒的复制之墙幻象。",
-    "item_dark_carnival_relic_rocket_rig": "火箭弹幕持续时间增加 1 秒。 火箭弹幕改为可选友军或地面为目标，施法距离为 650。对友军施放时由其发射弹幕；对地面施放时部署一座敌人无法伤害的炮塔发射弹幕。",
-    "item_dark_carnival_relic_aviators_radio": "当追踪导弹击中目标，会在目标位置召唤一次召唤飞弹打击，其伤害和减速持续时间为就正常的30%。",
-    "item_dark_carnival_relic_napalm_array": "高射火炮前1次攻击的每发炮弹都会沿其路径留下火焰路径，持续4秒，每0.5秒对路径中的敌人造成等同于矮人直升机50%攻击力的伤害。",
-    "item_dark_carnival_relic_wingmans_badge": "召唤飞弹可在1级时学习召，且最高等级+1。 每次召唤飞弹的攻击都会召唤1架僚机飞越战场，用火箭弹幕打击范围内的每个敌人。",
-    "item_dark_carnival_relic_dancing_dragon": "龙破斩施法距离增加 100。 开启龙破斩的多样施法时，莉娜乘龙破斩前往目标地点，期间无敌且离开战场，抵达后恢复。",
+    "item_dark_carnival_relic_pocket_mirror": "复制之墙可在1级时学习，且最高等级+1。 每当施放技能，会创造一个持续12秒的复制之墙幻象。这些幻象承受的伤害为复制之墙幻象的2倍。",
+    "item_dark_carnival_relic_rocket_rig": "火箭弹幕的持续时间延长1秒。 火箭弹幕变为可对友军或地面目标施放，施法距离为650。以友军为目标时，该友军会发射弹幕。以地面为目标时，会部署一座发射弹幕的炮塔，且该炮塔对敌人无敌。",
+    "item_dark_carnival_relic_aviators_radio": "召唤飞弹可在1级时学习。 当追踪导弹击中目标，会在目标位置召唤一次召唤飞弹打击，其伤害和减速持续时间为就正常的60%。",
+    "item_dark_carnival_relic_napalm_array": "高射火炮前1次攻击的每发炮弹都会沿其路径留下火焰路径，持续4秒，每0.5秒对路径中的敌人造成等同于矮人直升机40%攻击力的伤害。",
+    "item_dark_carnival_relic_wingmans_badge": "召唤飞弹可在1级时学习，且最高等级+1。 每次召唤飞弹的攻击都会召唤2架僚机飞越战场，用火箭弹幕打击范围内的每个敌人。",
+    "item_dark_carnival_relic_dancing_dragon": "龙破斩获得100施法距离。龙破斩每行进250距离，就会召唤一个50%范围和伤害的光击阵。 龙破斩设为多样施法（右键点击技能栏图标）时，莉娜会乘着龙破斩前往目标位置，期间处于无敌状态并脱离世界，直到抵达为止。",
     "item_dark_carnival_relic_brightest_core": "光击阵落下时，会向莉娜攻击距离内最近的敌人们发射5个火球。每个火球以她的攻击弹道速度飞行，并攻击途经的每一个敌人。",
     "item_dark_carnival_relic_smoldering_soul": "莉娜的攻击会根据其伤害施加慢热，每层炽魂提供3%的威力。",
-    "item_dark_carnival_relic_splintered_bolt": "神灭斩可在1级时学习，且最高等级+1。 神灭斩额外造成200伤害。施法时，还会向莉娜前方锥形范围内血量最高的敌人发射2道额外光束，每0.4秒发射一道。如果周围没有其他目标,额外光束可以命中同个目标。",
+    "item_dark_carnival_relic_splintered_bolt": "神灭斩可在1级时学习，且最高等级+1。 神灭斩额外造成200伤害。施法时，还会向莉娜前方锥形范围内血量最高的敌人发射2道额外光束，每0.4秒发射一道。如果周围没有其他目标，额外光束可以命中同个目标。",
     "item_dark_carnival_relic_adepts_talon": "翔影之钗可以招架任何类型的伤害。触发招架标记的攻击拥有50%的吸血。",
-    "item_dark_carnival_relic_lifeline_chain": "伐木锯链能以友方英雄为目标。伐木机的锁链会连接到友军并将自己拉向他们，沿途对敌人造成伤害，然后该友军获得满层数的活性护甲增益，同时伐木机和友军都获得等同于100%伐木锯链伤害的护盾，持续10秒。",
-    "item_dark_carnival_relic_kraws_old_faithful": "制敌爪钩的攻击具有100%的吸血。 施放制敌爪钩时，会在起始位置、每移动动250距离和落地点留下一个镜像。1秒后，每个镜像会释放一次猛禽之舞的打击，其范围和伤害为正常的25%。",
+    "item_dark_carnival_relic_lifeline_chain": "施放伐木锯链会使伐木机获得等同于100%伐木机伤害的护盾，持续10秒。另外伐木锯链能以友方英雄为目标，使他们也获得护盾。",
+    "item_dark_carnival_relic_kraws_old_faithful": "猛禽之舞可在1级时学习。 制敌爪钩的攻击具有100%的吸血。 施放制敌爪钩时，会在起始位置、每移动动250距离和落地点留下一个镜像。1秒后，每个镜像会释放一次猛禽之舞的打击，其范围为正常的25%，伤害为100%。",
     "item_dark_carnival_relic_resonant_uchigatana": "回音重斩的宽度增加10。每次回音重斩攻击后，在一半的间隔后会有一道回音从凯的起始位置向后斩出。",
-    "item_dark_carnival_relic_shadowhawks_charm": "渡鸦之纱可在1级时学习，且最高等级+1。 渡鸦之纱在扩散时还会给予友军其加成。触发标记会使凯冷却时间最长的技能及其相对技能的冷却时间减少2秒，并提供2秒渡鸦之纱隐身。",
+    "item_dark_carnival_relic_shadowhawks_charm": "渡鸦之纱可在1级时学习，且最高等级+1。 渡鸦之纱在扩散时还会给予友军其加成。触发标记会使凯冷却时间最长的技能及其相对技能的冷却时间减少3秒，并提供3秒渡鸦之纱隐身。",
     "item_dark_carnival_relic_warped_saw": "锯齿飞轮可在1级时学习，且最高等级+1。 学习锯齿飞轮后还会获得锯齿轮旋，该技能会发射第二个独立的锯齿飞轮，沿弧形路径飞行并返回伐木机，对途经的敌人造成伤害并使其减速。",
-    "item_dark_carnival_relic_barbed_plate": "每有10层活性护甲，就会有一个迷你锯齿飞轮环绕伐木机，对其穿过的敌人造成等同于锯齿飞轮穿越伤害50%的纯粹伤害。每个锯齿飞轮每0.5秒可击中同个敌人一次。",
+    "item_dark_carnival_relic_barbed_plate": "锯齿飞轮可在1级时学习。 每有10层活性护甲，就会有一个迷你锯齿飞轮环绕伐木机，对其穿过的敌人造成等同于锯齿飞轮穿越伤害50%的纯粹伤害。每个锯齿飞轮每0.5秒可击中同个敌人一次。",
     "item_dark_carnival_relic_whirlwind_rig": "伐木锯链在钩中目标时会以40%的威力触发死亡旋风，伐木机到达目标位置时会再次触发。",
     "item_dark_carnival_relic_revenant_charm": "唤魂不再形成圆环。而是亡魂会化为无敌的幽魂，追击附近的敌人，移动速度等同于唤魂的作用范围。每个亡魂的攻击都会造成唤魂的伤害，并施加其沉默和减速效果。亡魂持续时间与唤魂相同，每2.25秒攻击一次。",
-    "item_dark_carnival_relic_deadeye_flintlocks": "当神枪在手触发时，主射击和副射击都会像弹无虚发的弹跳一样，从各自的目标处继续跳弹，对路径上的敌人造成25%的弹无虚发伤害。弹跳会在命中第一个英雄或队长时停止。会使神枪在手进入冷却时间，并且神枪在手处于冷却时无法触发。需要已学习弹无虚发。",
+    "item_dark_carnival_relic_deadeye_flintlocks": "神枪在手触发时，被击中的目标会发射一次弹无虚发，伤害为正常伤害的50%。",
     "item_dark_carnival_relic_restless_round": "弹无虚发击中敌人时，会出现一个亡魂，在击中的位置盘旋，最多持续4秒。经过完整一圈或打击1次后亡魂会消失，造成唤魂的伤害，并沉默碰到的敌人。每个敌人只会被每个亡魂打击一次。击中队长会出现2个亡魂。需要已学习唤魂。",
-    "item_dark_carnival_relic_veilwalkers_shroud": "越界可在1级时学习，且最高等级+1。 在越界生效期间，琼英碧灵获得20%移动速度和飞行移动状态。每次击杀都会使越界的持续时间延长0.1秒，击杀队长或首领为2秒。",
-    "item_dark_carnival_relic_medic_spring": "施放爆破起飞！时，右键点击300范围内的友方英雄可以将其装入，或者友军右键点击工程师可以登上去。装入的友军会随他一同移动。他落地时，工程师、携带的友军和爆炸范围内的友军受到50%爆破起飞！伤害的治疗。",
-    "item_dark_carnival_relic_spare_coil": "活性电击还能以地面为目标，放置一个特斯拉线圈，每1秒震击400范围内最近的敌人，造成活性电击的伤害，将其缴械并施加弱驱散。线圈的持续时间为活性电击持续时间的两倍。活性电击作用下的英雄也能同样震击附近敌人。",
+    "item_dark_carnival_relic_veilwalkers_shroud": "越界可在1级时学习，且最高等级+1。 在越界生效期间，琼英碧灵获得20%移动速度和飞行移动状态。每次击杀都会使越界的持续时间延长0.1秒，击杀队长或首领为2秒。额外持续时间最高为200%基础持续时间。",
+    "item_dark_carnival_relic_medic_spring": "爆破起飞！获得400施法距离。 施放爆破起飞！时，右键点击300范围内的友方英雄可以将其装入，或者友军右键点击工程师可以登上去。使用发射可以提前结束蓄力。装入的友军会随他一同移动。他落地时，工程师、携带的友军和爆炸范围内的友军受到50%爆破起飞！伤害的治疗。",
+    "item_dark_carnival_relic_spare_coil": "活性电击的爆炸范围增加200，并且每1秒会周期性地电击活性电击爆炸范围内附近的敌人。 活性电击还可以以地面为目标，放置一个特斯拉线圈来电击敌人，其持续时间为活性电击持续时间的两倍，结束时会爆炸。",
     "item_dark_carnival_relic_cluster_charge": "粘性炸弹爆炸时会额外释放2个粘性炸弹，每个造成的伤害减少50%。",
     "item_dark_carnival_relic_bombastic_ordnance": "感应地雷可在1级学习，并获得+1最高等级。 当工程师走到距离他的任意一枚感应地雷50范围内，地雷会立即引爆，将他向前击飞450。爆炸范围为正常的100%，被波及的敌人会被击退350距离。",
-    "item_dark_carnival_relic_drum_magazine": "开启瞄准后，狙击手发动的每次攻击都会在剩余持续时间内获得一个可叠加的+5050攻击速度。",
-    "item_dark_carnival_relic_sawed_off_barrel": "可以施放爆头，对前方600距离的锥形区域内的每个敌人发动狙击手的攻击。每个击中的敌人都必定受到爆头效果，减速为10倍，击退距离为该倍数的50%。 冷却时间：10秒。魔法消耗：50。",
-    "item_dark_carnival_relic_training_scope": "暗杀可在 1 级学习，最高等级 +1。 暗杀穿透目标，并对目标后方锥形范围内的敌人造成原伤害的 60%。每用暗杀击杀一名队长，永久获得 3 敏捷、50 暗杀伤害和 5% 暗杀施法时间缩减，缩减上限为 50%。",
+    "item_dark_carnival_relic_drum_magazine": "开启瞄准后，狙击手发动的每次攻击都会在剩余持续时间内获得一个可叠加的+50攻击速度。",
+    "item_dark_carnival_relic_sawed_off_barrel": "可以施放爆头，对前方600距离的锥形区域内的每个敌人发动狙击手的攻击。每个击中的敌人都必定受到爆头效果，伤害为2倍，减速为10倍，击退距离为该倍数的50%。 冷却时间：8秒。魔法消耗：40。",
+    "item_dark_carnival_relic_training_scope": "暗杀可在1级时学习，且最高等级+1。 暗杀会穿透目标身后的锥形区域，对区域内的所有单位造成60%的伤害。暗杀每击杀一个队长，狙击手就会永久+3敏捷、+30点暗杀伤害，并减少5%暗杀施法前摇，最高为50%。每个关卡最多计入5次队长击杀。",
     "item_dark_carnival_relic_flak_bombs": "在榴霰弹效果下阵亡的敌人会爆炸，对325范围内敌人造成1秒眩晕和所受榴霰弹伤害的50%。",
     "item_dark_carnival_relic_spread_shooter": "霹雳铁手的攻击还会额外攻击2个敌人。",
     "item_dark_carnival_relic_sugarsnaps": "龙炎饼干会治疗其目标，治疗量等同于饼干的撞击伤害。落地后，目标获得40%移动速度，持续2秒。",
     "item_dark_carnival_relic_autocannon": "蜥蜴绝吻可在1级时学习，且最高等级+1。 蜥蜴绝吻激活时，电炎绝手每1秒会用电光石火轰击450内范围最近的敌人。",
-    "item_dark_carnival_relic_dragon_shells": "电光石火获得2点能量。被电光石火击中的敌人会被击退300距离，并在蜥蜴绝吻的岩洼持续期间被灼烧。",
-    "item_dark_carnival_relic_dimensional_blade": "太虚之径可在1级时学习，且最高等级+1。 施放太虚之径后，虚无之灵的下次攻击会在他前方700距离内分裂。分裂范围的每个敌人会被太虚之径打击并标记。",
-    "item_dark_carnival_relic_rift_aid_kit": "异化的相位持续时间提升至1.5秒。 虚无指令可以把350范围内的友方单位带入异化。另外，每个不在附近的友方英雄身旁也会开启一扇门扉。带入的友军会随他一起前往灵扉出口，退出时所有单位都会受到一次治疗，治疗量为50%异化伤害。",
+    "item_dark_carnival_relic_dragon_shells": "蜥蜴绝吻可在1级时学习。 电光石火获得2点能量。被电光石火击中的敌人会被击退300距离，并在蜥蜴绝吻的岩洼持续期间被灼烧。",
+    "item_dark_carnival_relic_dimensional_blade": "太虚之径可在1级时学习，且最高等级+1。 施放太虚之径后，虚无之灵接下来的3次攻击会在他前方700距离内分裂。分裂范围的每个敌人会被太虚之径打击并标记。",
+    "item_dark_carnival_relic_rift_aid_kit": "异化的相位持续时间提升至1.5秒。 虚无之灵可以把350范围内的友方单位带入异化。另外，每个不在附近的友方英雄身旁也会开启一扇门扉。带入的友军会随他一起前往灵扉出口，退出时所有单位都会受到一次治疗，治疗量为50%异化伤害。",
     "item_dark_carnival_relic_reverberating_gloves": "共鸣脉冲的护盾存在期间，虚无之灵获得等同于50%护盾全额数值的攻击速度，即使护盾受到了若干伤害。",
-    "item_dark_carnival_relic_aether_echoes": "每当虚无之灵传送（包括使用太虚之径和异化），他会在传送的起点和终点各留下一个残阴，两个残阴彼此相对。这些残阴持续4秒，拥有70%的残阴伤害和牵引持续时间。需要已学习残阴。",
+    "item_dark_carnival_relic_aether_echoes": "太虚之径可在1级时学习。 每当虚无之灵传送（包括使用太虚之径和异化），他会在传送的起点和终点各留下一个残阴，两个残阴彼此相对。这些残阴持续4秒，拥有70%的残阴伤害和牵引持续时间。需要已学习残阴。",
     "item_dark_carnival_relic_bottomless_gullet": "动人之舐击杀主目标后，朗戈永久获得0.5点力量（队长为3倍），并且获得抵挡全类型伤害的护盾，等同于5倍自身力量值，持续10秒。",
     "item_dark_carnival_relic_frogling_flippers": "朗戈每拥有2点力量，蛙力千钧造成的伤害增加1%。",
     "item_dark_carnival_relic_swan_song_score": "因灵呱一闪伤害阵亡的敌人，若仍有剩余伤害，则会发生爆炸，对350范围内的敌人造成50%剩余伤害。",
-    "item_dark_carnival_relic_stomping_metronome": "两栖狂想曲可在1级学习，且最高等级+1。 每当朗戈在两栖狂想曲期间踩着节拍命中一首歌曲，就会向400范围内的一个随机敌人发射一个单次的蛙力千钧，造成50%蛙力千钧伤害。",
+    "item_dark_carnival_relic_stomping_metronome": "两栖狂想曲可在1级学习，且最高等级+1。 每当朗戈在两栖狂想曲期间踩着节拍命中一首歌曲，就会向400范围内的一个随机敌人发射一个单次的蛙力千钧，造成30%蛙力千钧伤害。",
     "item_dark_carnival_relic_starcallers_sight": "群星风暴变为持续施法技能，可对最远800距离内的目标区域施放。米拉娜在最多为4秒的持续施法期间，每0.25秒会有一颗流星击中区域内的一名随机敌人。每有一个群星风暴的次级目标，每次打击就会再增加一颗流星。",
-    "item_dark_carnival_relic_moonlit_fletching": "使用月神之箭击杀队长或首领会使月神之箭的伤害永久提升2%。",
+    "item_dark_carnival_relic_moonlit_fletching": "使用月神之箭击杀队长或首领会使月神之箭的伤害永久提升3%。",
     "item_dark_carnival_relic_moonstrider_saddle": "米拉娜在跳跃期间免疫减益效果和伤害。她落地时，附近300范围内的友军也会获得跳跃的加成效果，并且米拉娜和那些友军都会在跳跃的加成持续时间内获得月之暗面和20%魔法抗性。月之暗面的隐身效果拥有1秒渐隐延迟。",
-    "item_dark_carnival_relic_sunburst_quiver": "太阳金辉可在1级学习，且最高等级+1。 施放太阳金辉后，在持续时间内，米拉娜及其友军的攻击将带有50%的天界箭袋额外魔法伤害和物品威力加成。",
+    "item_dark_carnival_relic_sunburst_quiver": "太阳金辉可在1级时学习，且最高等级+1。 施放太阳金辉后，在持续时间内，米拉娜及其友军的攻击将带有50%的天界箭袋额外魔法伤害和物品威力加成。",
     "item_dark_carnival_relic_miasma_fang": "每隔5秒，瘴气作用下的敌人阵亡时，会在其死亡位置向外扩散一圈500范围的剧毒新星。碰到的敌人会受到等同于瘴气每次伤害的每秒魔法伤害，并失去15%魔法抗性，持续7秒。",
     "item_dark_carnival_relic_serpent_locket": "蛇吻效果下的友军发动的攻击会立刻造成40%目标剩余毒刺伤害，将其消耗。如果目标身上没有毒刺效果，则攻击会施加毒刺。 蛇吻还会牺牲自己，对接下来敌人施加给目标的1个负面效果施加强驱散。",
     "item_dark_carnival_relic_nesting_urn": "施放瘟疫守卫会吸收200范围内其他瘟疫守卫，变为更大的瘟疫守卫，持续时间刷新，生命值为最大生命值总计的85%，攻击力为攻击力总计的85%。",
@@ -14378,71 +14919,71 @@
     "item_dark_carnival_relic_trick_hatchets": "切换为远程形态后，巨魔战将的第一次攻击还会向700范围内最多1个不同的随机敌人投掷一把旋风飞斧（远程）。切换为近战形态后，他的第一次攻击还会释放一把旋风飞斧（近战）环绕自己。 冷却时间：3秒",
     "item_dark_carnival_relic_berserkers_kit": "旋风飞斧总是会施加狂战士之怒的效果。旋风飞斧（远程）总是触发残废，旋风飞斧（近战）总是触发诱捕，伤害和持续时间为正常的50%。",
     "item_dark_carnival_relic_rage_band": "巨魔战将切换目标时，热血战魂会保留50%叠加层数。热血战魂的目标阵亡时，每有一层热血战魂，他就会对攻击距离内一个不同的随机敌人发动一次远程攻击，造成50%伤害。",
-    "item_dark_carnival_relic_hypnotic_salts": "战斗专注可在1级学习，且最高等级+1。 当巨魔战将在战斗专注期间击杀敌人时，其持续时间延长0.1秒，击杀队长和首领为2秒。",
-    "item_dark_carnival_relic_raging_rotor": "反击螺旋可以主动激活，消耗50点魔法，没有冷却时间。2秒内激活技能5次会使斧王进入癫狂状态，他会起飞，并且每0.25秒自动释放一次反击螺旋，持续3秒。",
-    "item_dark_carnival_relic_red_mist_war_drum": "狂战士之吼会在斧王周围持续生效7秒，嘲讽靠近他的敌人。每嘲讽一名新的敌人，持续时间延长0.1秒，并且斧王获得0.5点额外护甲。被嘲讽敌人的攻击计为反击螺旋的2次攻击。",
+    "item_dark_carnival_relic_hypnotic_salts": "战斗专注可在1级时学习，且最高等级+1。 当巨魔战将在战斗专注期间击杀敌人时，其持续时间延长0.1秒，击杀队长和首领为2秒。额外持续时间最高为200%基础持续时间。",
+    "item_dark_carnival_relic_raging_rotor": "反击螺旋可以主动激活，消耗60点魔法。2秒内激活技能5次会使斧王进入癫狂状态，他会起飞，并且每0.25秒自动释放一次反击螺旋，持续3秒。",
+    "item_dark_carnival_relic_red_mist_war_drum": "狂战士之吼会在斧王周围持续生效7秒，嘲讽靠近他的敌人。每嘲讽一名新的敌人，持续时间延长0.1秒，并且斧王获得0.5点额外护甲。被嘲讽敌人的攻击计为反击螺旋的2次攻击。额外持续时间最高为200%基础持续时间。",
     "item_dark_carnival_relic_executioners_whetstone": "斧王每次使用淘汰之刃击杀小兵就能使下次在队长或首领附近落下的淘汰之刃增加20点纯粹伤害。该次淘汰之刃会对击中的每个敌人都造成额外伤害。",
     "item_dark_carnival_relic_bloody_stew": "战斗饥渴的治疗和吸血还会使作用下单位600范围内的友军以50%的威力回复生命值。",
     "item_dark_carnival_relic_fatal_bonds": "对敌人施加减益效果时，会使其产生持续8秒的致命连接。对任意致命连接下的敌人造成伤害时，其他所有被你致命连接的敌人会受到该伤害的15%。",
     "item_dark_carnival_relic_wisp_spirits": "每2秒召唤一个幽魂，最多为3个。幽魂击中队长时爆炸，造成125 + 20%属性总和的伤害，并且穿过普通单位时造成50%爆炸伤害。",
-    "item_dark_carnival_relic_juxtapose": "你的攻击有40%的几率制造一个幻象，该幻象会攻击你的目标，持续7秒。幻象造成60%的伤害，并承受300%的伤害。幻象有9%的几率制造持续时间减半的幻象。同一时间最多可存在6个幻象。",
+    "item_dark_carnival_relic_juxtapose": "你的攻击有40%的几率制造一个幻象，该幻象会攻击你的目标，持续7秒。幻象造成40%的伤害，并承受300%的伤害。幻象有9%的几率制造持续时间减半的幻象。同一时间最多可存在6个幻象。",
     "item_dark_carnival_relic_unicycle": "按下中立物品按键，骑上独轮车。骑行时会朝点击方向急转弯，仍然可以攻击和施法，还能穿过敌人，对撞到的每个敌人造成200点魔法伤害。按下中立物品按键，S或H键可以下车。",
     "item_dark_carnival_relic_shukuchi": "按下中立物品按键，获得最大移动速度并且变为隐身，持续4秒。穿过单位时对每个碰到的敌人造成150点魔法伤害。冷却时间：9秒",
-    "item_dark_carnival_relic_whirling_death": "施放技能时，周围会旋转出极其锋利的刃片，对325范围内的敌人造成100点纯粹伤害并砍伐树木，每砍掉一棵树额外造成16点伤害。每击中一个敌人，你的每种属性获得1点，持续6秒。",
+    "item_dark_carnival_relic_whirling_death": "施放技能会在周围旋转出极为锋利的刃片，对325范围内敌人造成100 + 10*自身护甲值的纯粹伤害，并砍倒树木，每棵砍倒的树木为16点额外伤害。 被攻击会获得10秒的活性护甲叠加效果，最高为10层。每层叠加提供1点护甲和0.5点/秒生命恢复。",
     "item_dark_carnival_relic_healing_ward": "站立不动且不攻击和施法达到0.5秒后自身会变成治疗守卫。变成守卫时自身和400范围内友军每秒治疗4%最大生命值。",
     "item_dark_carnival_relic_shadow_wave": "你或700范围内的一个友军单次受到超过200点伤害时，会向其释放一道暗影波，最多弹跳5次。被击中的友军会治疗125点生命，被击中的敌人会受到125点物理伤害。被击中的友军会获得4点护甲，被击中的敌人会失去4点护甲，持续5秒。",
-    "item_dark_carnival_relic_death_ward": "施放终极技能时，在自身位置召唤持续 7 秒的死亡守卫。攻击造成 75 纯粹伤害，并在 575 范围内的敌人之间最多弹射 6 次。 冷却时间为 20 秒。",
-    "item_dark_carnival_relic_froglings": "施放技能或对友军施加增益会召唤一只小青蛙，持续10秒，每隔2秒演奏一首乐曲。每只新的小青蛙会依次演奏下一首乐曲。 巨腹闪电战：对附近敌人造成30点魔法伤害并使友方英雄获得25%攻击力的额外魔法伤害，和8%技能增强。 疾步生风：使友军获得12%移动速度和75%减速抗性。 大屿灵药：治疗友方英雄40点生命。",
-    "item_dark_carnival_relic_fire_remnant": "传送或被友方法术或物品移动后会留下自身的残焰，持续60秒。右键点击残焰可以向其冲去，对经过的敌人和到达时残焰附近450范围内的敌人造成180点魔法伤害。",
+    "item_dark_carnival_relic_death_ward": "施放终极技能会在所在位置召唤一个死亡守卫，持续7秒。守卫攻击附近敌人，造成75点纯粹伤害，而且攻击会在575范围内的敌人之间弹跳6次。 冷却时间：20",
+    "item_dark_carnival_relic_froglings": "对友军施放技能或施加增益会召唤一只小青蛙，持续10秒，每隔2秒演奏一首乐曲。每只新的小青蛙会依次演奏下一首乐曲。 巨腹闪电战：对附近敌人造成30点魔法伤害并使友方英雄获得25%攻击力的额外魔法伤害，和8%技能增强。 疾步生风：使友军获得12%移动速度和75%减速抗性。 大屿灵药：治疗友方英雄40点生命。",
+    "item_dark_carnival_relic_fire_remnant": "自身300范围内的敌人每秒受到50%主属性的魔法伤害。 传送或者被友方技能或物品移动后，会留下一个自身的残焰，持续60秒。右键点击残焰会向其冲去，在450范围内发生爆炸。经过和爆炸波及的所有单位都会受到500%自身主属性的魔法伤害。",
     "item_dark_carnival_relic_porters_gauntlets": "过肩摔会抓住目标附近250范围内的所有单位，并将它们举过头顶，最多持续4秒。举起期间，过肩摔会被投掷取代，可将所有被举起的单位投向最远为过肩摔投掷距离 + 600的地点，对落点区域内的敌人造成过肩摔的伤害，每个被投掷的敌人额外造成20点伤害，并附带过肩摔的减速效果。",
-    "item_dark_carnival_relic_springstep_boots": "如果玛西已学习怒拳破，回身踢落地后她会获得一次50%威力的完整狂怒连技。如果怒拳破已在生效，则改为持续时间延长3秒。",
-    "item_dark_carnival_relic_royal_escort_sash": "护卫术变为无目标光环。持续期间，玛西附近500范围内的友军英雄将获得护卫术搭档分享的被动吸血和攻击力加成，且玛西与这些友军共享护盾。范围内友军的攻击对英雄造成伤害时，会回复共享的护盾。共享护盾及其回复量均乘以2。",
+    "item_dark_carnival_relic_springstep_boots": "怒拳破可在1级时学习。 如果玛西已学习怒拳破，回身踢落地后她会获得一次50%威力的完整狂怒连技。如果怒拳破已在生效，则改为持续时间延长3秒。",
+    "item_dark_carnival_relic_royal_escort_sash": "护卫术不再需要目标进行施法，而是变为光环，施加给玛西400范围内的所有附近友军。护盾完全共享，数值为其基础值的175%。友军对队长造成伤害时可以补充护盾。",
     "item_dark_carnival_relic_tempest_wraps": "怒拳破可在1级学习，并获得+1最高等级。 每当玛西完成一次狂怒连技，她会获得500移动速度，持续2.5秒。该速度无视移动速度上限。 每个命中敌人的怒拳破脉冲会使玛西非终极技能的剩余冷却时间减少2秒。",
-    "item_dark_carnival_relic_flux_repulsor": "乱流对击中区域附近的所有敌人造成1.5倍伤害。",
-    "item_dark_carnival_relic_double_bubble": "磁场拥有2点能量点数。磁场的攻击速度加成可以与自身叠加。",
-    "item_dark_carnival_relic_blastfire_wraith": "闪光幽魂变为被动技能。每攻击3次就会向另一个不同的敌人发射一个闪光幽魂。",
-    "item_dark_carnival_relic_attunement_core": "风暴双雄不再具有任何惩罚，持续时间延长6秒。",
+    "item_dark_carnival_relic_flux_repulsor": "乱流对击退区域附近的所有敌人造成2倍伤害。乱流的击退范围提升75。",
+    "item_dark_carnival_relic_double_bubble": "磁场拥有2点能量点数。磁场的攻击速度加成与自身叠加，而每个磁场还会提供可叠加的+50 攻击力和+50 攻击距离。 近战单位获得25%攻击距离加成。",
+    "item_dark_carnival_relic_blastfire_wraith": "闪光幽魂变为被动技能。每攻击3次就会向距离你的目标最近的敌人发射一个造成100%伤害的闪光幽魂。",
+    "item_dark_carnival_relic_attunement_core": "风暴双雄可在1级时学习，且最高等级+1。 风暴双雄不再有任何惩罚，持续时间延长6秒。",
     "item_dark_carnival_relic_dezun_charm": "暗影波治疗友军时，还会使他们获得物理护盾，数值等同于编织层数的10倍，持续6秒。",
     "item_dark_carnival_relic_gravediggers_cloak": "处于薄葬下的单位击杀敌方单位就会治疗1%自身最大生命值。",
-    "item_dark_carnival_relic_hexbloom_orchid": "攻击剧毒之触作用下的单位有25%几率造成额外100点物理伤害，对目标重新施加剧毒之触和编织，并把剧毒之触扩散给450范围内的所有敌人。",
+    "item_dark_carnival_relic_hexbloom_orchid": "攻击剧毒之触作用下的单位有25%几率造成额外100点物理伤害，对目标重新施加编织，并把剧毒之触扩散给450范围内的所有敌人。",
     "item_dark_carnival_relic_nothl_sigil": "虚无投影可在1级时学习，且最高等级+1。 戴泽的灵魂获得+50攻击速度，他它的攻击会治疗戴泽的身体，数值为20%造成伤害。",
-    "item_dark_carnival_relic_frenzied_whistle": "到达目标后，只要裂魂人有足够的魔法，暗影冲刺会自动对最远的有效敌人再次施放。每次重新施放都会消耗暗影冲刺的魔法，最多可额外冲刺2次。每次额外冲刺会使裂魂人的移动速度提升25，直到连锁结束。",
+    "item_dark_carnival_relic_frenzied_whistle": "到达目标后，只要裂魂人有足够的魔法，暗影冲刺会自动对至少2000距离外的一个随机有效敌人再次施放（如果该距离之外没有敌人，则对最远的有效敌人施放）。每次重新施放都会消耗暗影冲刺的魔法，最多可额外冲刺2次。每次额外冲刺会使裂魂人的移动速度提升25，直到连锁结束。",
     "item_dark_carnival_relic_imperators_regalia": "威吓作用下每行进600距离，裂魂人都会留下一个灵魂克隆体。敌人首次进入克隆体150距离内，克隆体会对400范围内所有敌人施加50%威力的巨力重击，然后消失。克隆体最多持续30秒。",
-    "item_dark_carnival_relic_heavy_dice": "巨力重击结束时，有等同于60%巨力重击触发几率的几率再次重击同个单位。这个效果可以无限连锁。",
-    "item_dark_carnival_relic_planeshifting_gauntlets": "幽冥一击可在1级时学习，且最高等级+1。 施放幽冥一击后，裂魂人会进入虚无状态，持续6秒并获得40攻击速度。虚无状态下他仍可以攻击。",
-    "item_dark_carnival_relic_rampage_paws": "激怒可在1级时学习，且最高等级+1。 激怒生效期间，熊战士每1秒会在自己的位置释放一次震撼大地。该效果使用震撼大地的当前伤害、减速和作用范围，且不消耗魔法。",
+    "item_dark_carnival_relic_heavy_dice": "巨力重击造成伤害时，回复相当于伤害值50%的生命。巨力重击结束时，有等同于60%巨力重击触发几率的几率再次重击同个单位。这个效果可以无限连锁。",
+    "item_dark_carnival_relic_planeshifting_gauntlets": "幽冥一击可在1级时学习，且最高等级+1。 施放幽冥一击后，裂魂人会进入虚无状态，持续6秒并获得75攻击速度、75移动速度，随机效果的触发几率增幅为25%。虚无状态下他仍可以攻击。",
+    "item_dark_carnival_relic_rampage_paws": "激怒可在1级时学习，且最高等级+1。 施放激怒时，熊战士会在自己的位置释放一次震撼大地，之后技能生效期间每1秒再释放一次。该效果使用震撼大地的当前伤害、减速和作用范围，且不消耗魔法。",
     "item_dark_carnival_relic_bear_scouts_sash": "可以消耗50点魔法施放怒意狂击，冷却时间为20秒，召唤3个无敌的熊崽，持续10秒。熊崽会攻击附近敌人并施加怒意狂击，造成35%熊战士怒意狂击的额外伤害。",
     "item_dark_carnival_relic_dirty_claws": "震撼大地对其造成伤害的每个敌人施加1层怒意狂击，然后造成等同于该敌人怒意狂击额外伤害的魔法伤害。震撼大地拥有30%技能吸血。",
     "item_dark_carnival_relic_sharp_shredders": "超强力量生效时，击杀敌人会刷新超强力量的持续时间，并使其获得1次超强力量额外攻击。",
-    "item_dark_carnival_relic_frostbound_compass": "急速冷却冻结其主要目标时，4根冰锥会从目标向外飞行800距离，对其穿过的敌人造成等同于80%冻结伤害的魔法伤害。如果敌人在急速冷却作用期间阵亡，急速冷却会在其剩余持续时间内弹跳到500范围内最近的敌人身上。",
-    "item_dark_carnival_relic_resounding_gong": "超震声波会向所有方向发出。",
-    "item_dark_carnival_relic_emberfall_gauntlets": "灵动迅捷的持续时间延长3秒，并额外强化友军的攻击，使其发射火球。火球击中既定目标后，会继续飞行700距离，对途经的每个敌人造成75%原攻击伤害，并施加混沌陨石的灼烧效果。",
+    "item_dark_carnival_relic_frostbound_compass": "急速冷却会使冰锥从目标身上飞出，对穿过的敌人造成100%冻结伤害并施加寒冰之墙的50%伤害和减速效果。如果目标死亡，急速冷却会弹跳至500范围内最近的敌人。",
+    "item_dark_carnival_relic_resounding_gong": "超震声波会向所有方向发射。敌人不会被缴械,而是陷入混乱，混乱的持续时间为150%缴械持续时间。混乱的敌人会变为远程，获得100攻击速度和25%额外伤害，并攻击离自己最近的友军，若没有友军则攻击自己。",
+    "item_dark_carnival_relic_emberfall_gauntlets": "灵动迅捷的持续时间延长3秒，并使攻击变为火球。火球击中目标后会继续飞行700距离，对每个敌人造成100%原攻击伤害，并且烧灼他们，每秒伤害为20%阳炎冲击伤害，持续3秒。",
     "item_dark_carnival_relic_meteoric_lodestone": "混沌陨石会在第一颗陨石之外额外召唤2颗陨石。",
-    "item_dark_carnival_relic_solar_mirror": "施放阳炎冲击时，会在祈求者的位置同时触发一次阳炎冲击。落地时，每个阳炎冲击范围内的所有单位都会被传送到另一个阳炎冲击的位置。两个阳炎冲击范围内的敌人还会被冰冻3秒，受到寒冰之墙50%的减速效果和50%的伤害。",
-    "item_dark_carnival_relic_wheel_of_fortune": "气运之末拥有30%几率致命一击，对所有击中的敌人造成350%伤害。",
-    "item_dark_carnival_relic_fatespinners_threads": "命运敕令减免的伤害也会以200%减免数值作为魔法伤害反弹给该友军600范围内所有敌人。涤罪之焰的伤害会以平常伤害减免量进行反弹，而不是全额伤害。",
-    "item_dark_carnival_relic_pyromancers_flint": "每当神谕者施放其他技能，还会施放100%威力的涤罪之焰。",
-    "item_dark_carnival_relic_false_prophets_manuscripts": "虚妄之诺在一名英雄身上结束，或一名友方英雄死亡后复活时，该英雄在本关剩余时间内获得 15% 移速和 20% 伤害加成，可叠加。神谕者获得 1.5 倍加成。",
-    "item_dark_carnival_relic_celestial_saddle": "被冲击波击中的敌人会受到炎阳之缚的作用，持续4秒。",
-    "item_dark_carnival_relic_sanctified_shroud": "致盲之光使其作用范围内的友军获得闪避，闪避几率等同于致盲之光丢失几率的100%。该状态的持续时间为致盲之光减益效果持续时间的200%。",
+    "item_dark_carnival_relic_solar_mirror": "阳炎冲击获得2点能量点数，200作用范围，并且在0.5秒后落下。施放阳炎冲击还会在祈求者所在位置触发一次。落下后，阳炎冲击内所有单位都会传送到另一个阳炎冲击所在位置。所有被击中的敌人都会受到75%混沌陨石伤害和烧灼效果，持续3秒。",
+    "item_dark_carnival_relic_wheel_of_fortune": "气运之末拥有35%几率致命一击，对所有击中的敌人造成400%伤害。",
+    "item_dark_carnival_relic_fatespinners_threads": "命运敕令减免的伤害也会以300%减免数值作为魔法伤害反弹给该友军900范围内所有敌人。涤罪之焰的伤害会以平常伤害减免量进行反弹，而不是全额伤害。",
+    "item_dark_carnival_relic_pyromancers_flint": "每当神谕者施放其他技能，还会施放90%威力的涤罪之焰。",
+    "item_dark_carnival_relic_false_prophets_manuscripts": "虚妄之诺可在1级时学习。 虚妄之诺在一名英雄身上结束后，或者每当友方英雄阵亡再复活，他们都会获得15%移动速度和20%伤害增强，持续到关卡结束，可以叠加。神谕者获得1.5倍加成效果。",
+    "item_dark_carnival_relic_celestial_saddle": "冲击波击中的敌人会受到炎阳之缚的效果，持续4秒。被冲击波击中的敌人获得20%移动速度，持续4秒。",
+    "item_dark_carnival_relic_sanctified_shroud": "致盲之光使其作用范围内的友军获得护盾，抵挡等同于75%致盲之光丢失几率的所有伤害。护盾的持续时间为致盲之光减益效果持续时间的150%。",
     "item_dark_carnival_relic_prayer_beads": "查克拉魔法额外影响1个英雄。",
-    "item_dark_carnival_relic_wizards_staff": "灵魂形态可在1级时学习，且最高等级+1。 光之守卫处于灵魂形态时，1200范围内的友军获得15%生命恢复提升。",
-    "item_dark_carnival_relic_sunbreeze_twine": "束缚击每击中一个目标（包括主目标），风行者都会获得12%伤害增强，持续7秒。非英雄单位和树木提供25%加成效果。",
-    "item_dark_carnival_relic_behemoths_sinew": "强力击击杀的每个非英雄单位都会使强力击的伤害永久提升1点。 如果是菁英、队长或首领在强力击击中后4秒内阵亡，伤害永久提升5点。",
-    "item_dark_carnival_relic_bladed_fletchettes": "风行现在是光环，影响400范围内所有友方英雄。 只要风行者或拥有风行效果的友军闪避了攻击，她就会向攻击者回敬一支箭，造成60%攻击伤害并施加攻击特效。",
-    "item_dark_carnival_relic_scattering_prism": "集中火力不再需要施法目标，而是对风行者攻击距离 + 125范围内的随机敌人发动攻击。每秒发动固定次数的攻击，并且每4箭才会击中一次同个敌人。以英雄优先。 集中火力的持续时间减半。",
-    "item_dark_carnival_relic_boomstick": "战神迅矛到达行进的终点时会爆炸，造成150%的战神迅矛伤害，并击退600范围内的敌人。敌人会被击退200距离。刺中的敌人会被随机抛向任意方向。",
-    "item_dark_carnival_relic_total_rebuke": "玛尔斯闪烁到神之谴戒的目标位置，并在自己的前方和后方同时释放神之谴戒。敌人被额外击退0距离。",
-    "item_dark_carnival_relic_legion_standard": "护身甲盾生效期间，4名无敌的士兵会与玛尔斯组成阵型一同移动。每次激活护身甲盾时，阵型会在一字排开、将其围住以及位于其身后的V字形之间循环。每名士兵会对其面前的一名敌人发动攻击，造成玛尔斯的攻击力 + 75点伤害，将其击退325距离，并使其减速30%，持续1秒。同一个敌人同一时间只会被一名士兵攻击。",
+    "item_dark_carnival_relic_wizards_staff": "灵魂形态可在1级时学习，且最高等级+1。 处于灵魂形态时，光之守卫拥有相位移动，每秒对250范围内的敌人造成10 + 15%智力的魔法伤害。 施放技能会使伤害和作用范围提高50%，持续6秒。可独立叠加。",
+    "item_dark_carnival_relic_sunbreeze_twine": "束缚击每击中一个目标（包括主目标），风行者都会获得20%伤害增强，持续8秒。非英雄单位和树木提供10%加成效果。",
+    "item_dark_carnival_relic_behemoths_sinew": "菁英、队长或首领被强力击击中3秒内阵亡会使强力击的伤害永久提升8点。",
+    "item_dark_carnival_relic_bladed_fletchettes": "风行现在是全地图光环，影响所有友方英雄。 只要风行者或拥有风行效果的友军闪避了攻击，她就会向攻击者回敬一支箭，造成70%攻击伤害并施加攻击特效。",
+    "item_dark_carnival_relic_scattering_prism": "集中火力可以对自身施法来施放旋风，对她攻击距离 + 150范围内的随机敌人发动攻击，而非单个目标。旋风每秒发动固定次数的攻击，并且每4箭才会命中一次同个敌人，以英雄优先。 旋风的持续时间为集中火力的75%。",
+    "item_dark_carnival_relic_boomstick": "战神迅矛到达行进的终点时会爆炸，造成150%战神迅矛伤害，并击退600范围内的敌人。敌人会被击退200距离。刺中的敌人会被随机抛向任意方向。战神迅矛刺中最大数量的队长后，之后击中的队长会各自单独爆炸。每个敌人每次战神迅矛只会被一次爆炸击中。",
+    "item_dark_carnival_relic_total_rebuke": "玛尔斯闪烁到神之谴戒的目标位置，并在自己的前方和后方同时释放神之谴戒。",
+    "item_dark_carnival_relic_legion_standard": "护身甲盾生效期间，4名无敌的士兵会与玛尔斯组成阵型一同移动。每次激活护身甲盾时，阵型会在两侧一字排开、将其围住的方形以及位于其身后的V字形之间循环。护身甲盾生效期间玛尔斯施放战神迅矛或神之谴戒时，阵型同样会循环切换。每名士兵每秒会对其面前的所有敌人发动一次攻击，造成玛尔斯的攻击力 + 75点伤害，将其击退325距离，并使其减速30%，持续1秒。每次攻击中，每个敌人只会被一名士兵命中。士兵的攻击无法暴击、分裂、吸血或触发击中效果。",
     "item_dark_carnival_relic_colosseum": "热血竞技场会升起2道同心圆墙。每道墙都有各自的长矛，而单位所处的每一道墙内获得的加成都会叠加。",
+    "item_dark_carnival_relic_gleaming_hammer": "天光现世可在1级时学习。 上界重锤会在地面上停留10秒，或直到破晓辰星使用会合将其召回。停留期间，它会散发天光现世光环，范围为50%天光现世范围，脉冲效果为40%天光现世的伤害和治疗量。重锤停留在地面时可以施放星破天惊。",
+    "item_dark_carnival_relic_sunward_armor": "被攻击，或受到超过100点技能伤害，破晓辰星都会有17%几率以星破天惊的挥击进行反击。熠熠生辉的强力攻击变成星破天惊的撞击。",
+    "item_dark_carnival_relic_pulsar_explosion": "天光现世可在1级时学习，且最高等级+1。 破晓辰星使用天光现世降落时，会向所有方向发射8把上界重锤。每把重锤会在地面停留1秒，然后返回至破晓辰星，并留下炽烈之径。降落时还会将辰星破晓的叠加层数上限变为双倍，并保持8秒。",
+    "item_dark_carnival_relic_solar_battery": "熠熠生辉可以施放，消耗25点魔法，冷却时间为15秒。5秒内，破晓辰星获得100攻击速度，并且每次攻击都是熠熠生辉的强力攻击。",
     "item_dark_carnival_relic_bloated_bilesac": "寰宇魔物阵亡时会爆炸，对冲击范围内所有敌人造成100%寰宇魔物冲击伤害和疯狂值。被击中的敌人减速100%，持续0.2秒。低阶魔物爆炸造成50%伤害、疯狂值和减速时间。",
-    "item_dark_carnival_relic_fertile_wraps": "敌人在邪异之握作用期间死亡时，有 50% 概率生成寰宇魔物。需要先学习寰宇魔物。",
+    "item_dark_carnival_relic_fertile_wraps": "在邪异之握效果下阵亡的敌人有50%几率产生寰宇魔物。需要学习寰宇魔物。",
     "item_dark_carnival_relic_curse_whistle": "被尖啸击中的友军会受到等同于尖啸伤害的治疗，并获得40%物理和魔法吸血，持续3秒。小贝在尖啸期间拥有吸血的增益效果。",
-    "item_dark_carnival_relic_engorgers_orb": "神嚎之沌可在1级时学习，且最大等级+1。  神嚎之沌生效时，小贝在600距离内击杀的每个敌人会为剩余时间内的神嚎之沌提供+1作用范围加成，并且持续时间延长1/0.1秒（击杀队长/其他单位）。额外持续时间最高为200%基础持续时间。",
-    "item_dark_carnival_relic_gleaming_hammer": "天光现世可在 1 级学习。上界重锤落地后最多停留 10 秒，可用会合提前召回。锤处产生天光现世光环，半径为原来的 50%，伤害与治疗量为原来的 40%。",
-    "item_dark_carnival_relic_pulsar_explosion": "天光现世可在 1 级学习，最高等级 +1。落地时向四周发出 8 把锤，停留 1 秒后飞回并留下火径。辰星破晓立即满层并保持 8 秒。",
-    "item_dark_carnival_relic_solar_battery": "熠熠生辉成为主动技能，消耗 75 魔法，冷却 15 秒。启动后持续 5 秒，攻击速度 +100，每次普攻均触发强化版熠熠生辉。",
-    "item_dark_carnival_relic_sunward_armor": "受到普通攻击，或单次受到超过 100 点法术伤害时，有 17% 概率用星破天惊挥击反击。熠熠生辉蓄满后的普攻会变为星破天惊重击。"
+    "item_dark_carnival_relic_engorgers_orb": "神嚎之沌可在1级时学习，且最大等级+1。 神嚎之沌生效时，小贝在600距离内击杀的每个敌人会为剩余时间内的神嚎之沌提供+1作用范围加成，并且持续时间延长1/0.1秒（击杀队长/其他单位）。额外持续时间最高为200%基础持续时间。"
   },
   "stages": {
     "1-1": 1000,
