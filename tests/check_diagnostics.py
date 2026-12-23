@@ -31,8 +31,8 @@ def replay(picture=None,**kw):
 
 
 class DiagnosisChecks(unittest.TestCase):
-    def test_7034_snapshot(self):
-        self.assertEqual((DATA['client'],DATA['affixClient'],DATA['build']),(7034,7034,27397758))
+    def test_7049_snapshot(self):
+        self.assertEqual((DATA['client'],DATA['affixClient'],DATA['build']),(7049,7049,27616023))
         self.assertEqual(len({x['id'] for x in DATA['affixes']}),852)
         descriptions={x['id']:x['description'] for x in DATA['affixes']}
         self.assertIn('不朽 +175%',descriptions['item_dark_carnival_affix_item_stat_bonus'])
@@ -123,6 +123,7 @@ class DiagnosisChecks(unittest.TestCase):
 
     def test_report_leaves_out_private_text(self):
         r=replay()
+        self.assertEqual([DATA['items'][i]['name'] for i in r.relics],['龙翼','维生素软糖'])
         sensitive='DO-NOT-SHARE'
         r.trace['title']=[sensitive]
         context=dict(hero='lina',dpi=125,hotkeys=4,gsi='未连接',obs='已关闭',auto=True,

@@ -17,11 +17,12 @@ from diagnosis_ui import DiagnosisWindow, capture
 from diagnostics import clean_regions, scan_shop, ocr_failure, OCR_ERRORS
 
 from gsi import GsiReceiver, FRESH_FOR, PORT, find_steam_game, install
+from souvenirs import RelicMatcher, Souvenirs
 from model import ShopModel
 from obs_source import BrowserOutput
 from overlay_ui import OverlayView, RANKED, TABS, BG, PANEL, EDGE, TEXT, GOLD
 from onboarding import Guide, STEAM_OPTION, first_launch, window_icon
-from roundocr import RoundOcr, RoundReading, STAGES
+from roundocr import RoundOcr, RoundReading, STAGES, hud_phase
 from screen import Matcher, OverlayHotkeys, Recognition, valid_profile, dpi_aware, foreground_dota_rect, grab_player_view
 
 ROOT = Path(__file__).resolve().parent
@@ -84,7 +85,9 @@ class Overlay:
         self.model = ShopModel(data)
         self.game = Path(settings['game']) if settings.get('game') else find_steam_game()
         self.heroes = {hero['name']:key for key,hero in data['heroes'].items()}
-        self.relics = set(item for hero in data['heroes'].values() for item in hero['relic']+hero['flex'])
+        self.souvenirs = Souvenirs(data)
+        self.relics = frozenset(self.souvenirs.by_item)
+        self.relic_matcher = None
         self.live = None
         self.packet_count = 0
         self.live_inventory = False
@@ -214,7 +217,25 @@ class Overlay:
             self.ranking=rows
         return self.ranking
 
-    def rows_for(self,tab,query='',only_watch=False):
+    def reset_player_view(self):
+        self.souvenirs.reset()
+        self.view.panel_phase=None
+        self.view.only_owned=False
+        # A pending scan from an old session can have the same hero and matchid 0.
+        if self.future:
+            self.future[3].cancel()
+            self.future=None
+        self.schedule()
+
+    def change_souvenir(self,item=None):
+        if item is None:
+            self.souvenirs.manual=None
+        else:
+            self.souvenirs.toggle(item)
+        self.view.offset=0
+        self.schedule()
+
+    def rows_for(self,tab,query='',only_watch=False,only_owned=False):
         key=self.current_hero()
         if not key:
             return []
@@ -232,18 +253,32 @@ class Overlay:
             for offer,kind in offers:
                 rows.append((offer.item,items[offer.item]['name'],kind,offer.detail,offer))
         elif tab=='纪念品':
-            for ids,kind in ((hero['relic'],'主池'),(hero['flex'],'补充池')):
-                for item in ids:
-                    rows.append((item,items[item]['name'],kind,self.data['relicDetails'].get(item,''),None))
+            held=self.souvenirs.held
+            for item in dict.fromkeys((*held,*hero['relic'],*hero['flex'])):
+                if only_owned and item not in held:
+                    continue
+                pool='主池' if item in hero['relic'] else '补充池' if item in hero['flex'] else '池外'
+                kind=('已持有 · ' if item in held else '')+pool
+                rows.append((item,items[item]['name'],kind,self.data['relicDetails'].get(item,''),None))
         elif tab=='镶嵌强化':
+            held=self.souvenirs.held
             known={*hero['relic'],*hero['flex']}
             categories={'hero':'英雄技能','item':'通用物品','eldritch':'邪异','souvenir':'纪念品','event':'奇遇','tarot':'塔罗'}
-            for row in self.data['affixes']:
+            affixes=[row for item in held for row in self.souvenirs.by_item[item]]
+            if not only_owned:
+                for row in self.data['affixes']:
+                    if row['category']=='hero' and row['hero']!=key:
+                        continue
+                    if row['category']=='souvenir':
+                        owner=self.souvenirs.owner.get(row['id'])
+                        if owner in held or owner not in known:
+                            continue
+                    affixes.append(row)
+            for row in affixes:
                 cat=row['category']
-                if cat=='hero' and row['hero']!=key or cat=='souvenir' and not known.intersection(row['keys']):
-                    continue
+                kind='持有专属' if self.souvenirs.owner.get(row['id']) in held else categories[cat]
                 text=' · '.join(x for x in (row['target'],row['description']) if x)
-                rows.append((row['id'],row['name'],categories[cat],text,None))
+                rows.append((row['id'],row['name'],kind,text,None))
         else:
             all_seen=list(self.current)+sorted((self.history|self.pinned)-set(self.current),key=lambda item:items[item]['name'])
             for item in all_seen:
@@ -260,6 +295,7 @@ class Overlay:
         key=self.current_hero()
         if self.session_hero!=key:
             self.session_hero=key
+            self.reset_player_view()
             self.reset_shop()
             if self.live is None:
                 self.inventory=None
@@ -463,6 +499,8 @@ class Overlay:
         self.gold.set('4600')
         self.luck.set('36')
         self.session_hero=self.current_hero()
+        self.reset_player_view()
+        self.souvenirs.demo=tuple(self.data['heroes']['axe']['relic'][2:4])
         self.reset_shop()
         self.inventory=('item_reaver','item_boots')
         self.live_inventory=False
@@ -590,13 +628,20 @@ class Overlay:
             blocked=(rx,ry,rx+self.root.winfo_width(),ry+self.root.winfo_height())
         hero=self.data['heroes'][key]
         candidates=hero['normal']+hero['antique']+self.model.intermediate(hero)
+        pool=frozenset(hero['relic']+hero['flex'])
+        phase_icons=self.view.auto_backstage.get() and self.auto_scan.get()
         wanted=frozenset(self.view.route_targets()) if self.view.highlight_shop.get() else ()
         def work():
             if foreground_dota_rect()!=rect:
-                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown')
+                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown'), None, 'unknown'
             picture=grab_player_view(rect)
             if foreground_dota_rect()!=rect:
-                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown')
+                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown'), None, 'unknown'
+            # Reuse the single foreground capture. This panel does not depend
+            # on the shop being open or Windows OCR being installed.
+            if self.relic_matcher is None:
+                self.relic_matcher=RelicMatcher(ROOT/'assets',self.relics)
+            relics=self.relic_matcher.scan(picture,pool,blocked)
             reading=RoundReading(None,'unknown')
             if enabled:
                 try:
@@ -610,22 +655,27 @@ class Overlay:
                     self.ocr_note=ocr_failure(exc)
             if self.matcher is None:
                 self.matcher=Matcher(ROOT/'assets',self.data['items'],self.data)
-            detected=scan_shop(self.matcher,picture,profile,slots,candidates,blocked,wanted,reading,manual)
+            # An icon can select the layout and suppress stale shop highlights,
+            # but only an actual OCR reading should update the completed round.
+            phase=hud_phase(picture) if phase_icons and reading.phase=='unknown' else reading.phase
+            display=reading if phase==reading.phase else RoundReading(None,phase)
+            detected=scan_shop(self.matcher,picture,profile,slots,candidates,blocked,wanted,display,manual)
             if foreground_dota_rect()!=rect:
-                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown')
-            return detected, reading
+                return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown'), None, 'unknown'
+            return detected, reading, relics, phase
         self.future=(key,self.match,manual,self.work.submit(work))
 
-    def apply_screen(self,result,reading,manual):
+    def apply_screen(self,result,reading,manual,phase=None):
         previous=(self.active_stage,self.shop_visible,self.parts_shelf(),self.shop_capture)
         self.apply_round(reading)
         self.shop_capture=None
-        if reading.phase=='combat':
-            self.active_stage=reading.active
+        phase=phase or reading.phase
+        if phase=='combat':
+            self.active_stage=reading.active or self.active_stage
             self.shop_visible=False
-        elif reading.phase=='backstage':
+        elif phase=='backstage':
             self.active_stage=None
-        if reading.phase!='combat' and result.items and (manual or result.items==self.previous_scan):
+        if phase!='combat' and result.items and (manual or result.items==self.previous_scan):
             self.set_offers(result.items,result.partial)
             self.shop_capture=result if result.icons else None
             self.last_shop_time=time.monotonic()
@@ -633,7 +683,10 @@ class Overlay:
             self.active_stage=None
         elif not result.items and time.monotonic()-self.last_shop_time>2.2:
             self.shop_visible=False
-        self.previous_scan=result.items or ()
+        self.previous_scan=() if phase=='combat' else (result.items or ())
+        if phase=='unknown' and self.shop_visible and result.items:
+            phase='backstage'
+        self.view.follow_phase(phase)
         self.screen_status=result.message + (" · OCR 异常，请打开识别诊断" if self.ocr_unavailable else "")
         if previous!=(self.active_stage,self.shop_visible,self.parts_shelf(),self.shop_capture):
             self.schedule()
@@ -641,7 +694,7 @@ class Overlay:
     def apply_round(self,reading):
         stage=reading.stage
         previous_combat=self.last_combat_round
-        if reading.phase=='combat':
+        if reading.phase=='combat' and reading.active:
             self.last_combat_round=reading.active
         elif reading.phase=='backstage':
             self.last_combat_round=None
@@ -668,45 +721,52 @@ class Overlay:
     def poll(self):
         snapshot,count=self.receiver.get() if self.receiver else (None,0)
         fresh=snapshot and time.monotonic()-snapshot.timestamp < FRESH_FOR
-        if (fresh and snapshot.in_play and snapshot.hero and
+        key=snapshot.hero.removeprefix('npc_dota_hero_') if fresh and snapshot.hero else None
+        if (key in self.data['heroes'] and snapshot.in_play and
                 (snapshot.is_midway or self.assume_event.get())):
-            key=snapshot.hero.removeprefix('npc_dota_hero_')
-            if key in self.data['heroes']:
-                # Releasing the previous match clears runtime state, even if the
-                # next match uses the same hero.
-                if (snapshot.match and self.match != snapshot.match) or self.round_source=='演示':
-                    self.match=snapshot.match
-                    self.reset_shop()
-                    self.view.recipe_choices.clear()
-                    self.stage.set('未确认')
-                    self.round_source=''
-                    self.last_combat_round=None
-                    self.pending_round=None
-                    self.active_stage=None
-                    self.manual_inventory.set(False)
-                    self.inventory=None
-                    self.gold.set('')
-                changed = self.live is None or self.packet_count!=count
-                self.live=snapshot
-                self.packet_count=count
-                self.session_hero=key
-                name=self.data['heroes'][key]['name']
-                observed=self.hero.get()!=name
-                if observed:
-                    self.reset_shop()
-                    self.inventory=None
-                    self.hero.set(name)
-                if self.view.page=='heroes' or (observed and self.view.page=='pool'):
-                    self.view.go('pool',TABS[0])
-                if changed:
-                    if snapshot.gold is not None and self.gold.get()!=str(snapshot.gold):
-                        self.gold.set(str(snapshot.gold))
-                    if not self.manual_inventory.get() and snapshot.items is not None and (snapshot.items!=self.inventory or not self.live_inventory):
-                        self.set_inventory(snapshot.items,True)
-                    self.source='收到 GSI · ' + ('金币 GSI' if snapshot.gold is not None else '金币需手动')
-                    self.update_status()
+            # Releasing the previous match clears runtime state, even if the
+            # next match uses the same hero.
+            new_game=(snapshot.match and self.match != snapshot.match) or self.round_source=='演示'
+            if new_game or self.live is None or key!=self.session_hero:
+                self.reset_player_view()
+            if new_game:
+                self.match=snapshot.match
+                self.reset_shop()
+                self.view.recipe_choices.clear()
+                self.stage.set('未确认')
+                self.round_source=''
+                self.last_combat_round=None
+                self.pending_round=None
+                self.active_stage=None
+                self.manual_inventory.set(False)
+                self.inventory=None
+                self.gold.set('')
+            changed = self.live is None or self.packet_count!=count
+            self.live=snapshot
+            self.packet_count=count
+            self.session_hero=key
+            name=self.data['heroes'][key]['name']
+            observed=self.hero.get()!=name
+            if observed:
+                self.reset_shop()
+                self.inventory=None
+                self.hero.set(name)
+            if self.view.page=='heroes' or (observed and self.view.page=='pool'):
+                self.view.go('pool',TABS[0])
+            if changed:
+                before=self.souvenirs.status
+                self.souvenirs.receive(snapshot.relics)
+                if before!=self.souvenirs.status:
+                    self.schedule()
+                if snapshot.gold is not None and self.gold.get()!=str(snapshot.gold):
+                    self.gold.set(str(snapshot.gold))
+                if not self.manual_inventory.get() and snapshot.items is not None and (snapshot.items!=self.inventory or not self.live_inventory):
+                    self.set_inventory(snapshot.items,True)
+                self.source='收到 GSI · ' + ('金币 GSI' if snapshot.gold is not None else '金币需手动')
+                self.update_status()
         elif self.live is not None:
             self.live=None
+            self.reset_player_view()
             self.active_stage=None
             self.shop_visible=False
             self.shop_capture=None
@@ -723,14 +783,19 @@ class Overlay:
             key, match, manual, future=self.future
             self.future=None
             try:
-                result,reading=future.result()
+                result,reading,relics,phase=future.result()
             except (OSError,ValueError) as exc:
                 self.screen_status='读取画面失败：'+str(exc)
                 self.shop_capture=None
                 self.schedule()
             else:
                 if key==self.current_hero() and match==self.match:
-                    self.apply_screen(result,reading,manual)
+                    before=self.souvenirs.status
+                    if self.live or not self.packet_count or self.assume_event.get() or manual:
+                        self.souvenirs.observe(relics,manual)
+                    if before!=self.souvenirs.status:
+                        self.schedule()
+                    self.apply_screen(result,reading,manual,phase)
             self.update_status()
 
         now=time.monotonic()
@@ -740,7 +805,8 @@ class Overlay:
         if self.shop_capture and now-self.last_shop_time>2.5:
             self.shop_capture=None
             self.schedule()
-        if not self.key_editor and not self.diagnosis and not self.guide_open and (self.live or self.assume_event.get() or self.shop_capture or self.view.game_active) and now>=self.next_focus_check:
+        follow_phase=self.view.auto_backstage.get() and self.auto_scan.get() and self.current_hero() and self.round_source!='演示'
+        if not self.key_editor and not self.diagnosis and not self.guide_open and (self.live or self.assume_event.get() or self.shop_capture or self.view.game_active or follow_phase) and now>=self.next_focus_check:
             self.next_focus_check=now+(.14 if self.shop_capture else .38)
             self.view.follow_game(foreground_dota_rect())
         if not self.key_editor and not self.diagnosis and self.auto_scan.get() and self.current_hero() and self.round_source!='演示' and now>=self.scan_due:

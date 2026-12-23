@@ -4,7 +4,9 @@
 
 **作者　b站：普普通通的异邦人**　 · 　Windows x64　 · 　玩家制作
 
-[**下载 Windows x64 免安装版 v1.2.0**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.2.0/MidwayOverlay-v1.2.0-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
+**v1.3.1** 新增纪念品持有识别、专属强化筛选和后台自动展开。可在识别诊断中分别检查商品图标、关卡文字和高亮框。
+
+[**公开版 Windows x64 v1.3.1**](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.3.1/MidwayOverlay-v1.3.1-Windows-x64.zip)　·　[所有版本](https://github.com/1119580168/dota2-midway-overlay/releases)　·　[使用说明](使用说明.md)
 
 完整解压后进入 `MidwayOverlay` 文件夹，双击 `MidwayOverlay.exe`。首次启动可先试用离线演示。
 
@@ -14,7 +16,7 @@
 
 ## 下载与首次启动
 
-1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.2.0-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.2.0/MidwayOverlay-v1.2.0-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
+1. 在 [Releases](https://github.com/1119580168/dota2-midway-overlay/releases/latest) 里下载 [`MidwayOverlay-v1.3.1-Windows-x64.zip`](https://github.com/1119580168/dota2-midway-overlay/releases/download/v1.3.1/MidwayOverlay-v1.3.1-Windows-x64.zip)，完整解压后运行 `MidwayOverlay.exe`。免安装版已包含 Python 和依赖。
 2. 首次打开会显示作者页和三步引导。可以跳过，也可以在最后一步试用离线演示。以后只在主动点击齿轮 →「查看引导」时显示。
 3. 需要同步游戏时，在引导或设置中点击「安装 GSI 配置」。在 Steam → Dota 2 → 属性 → 通用 → 启动选项中追加 `-gamestateintegration`，保留已有参数，再重启游戏。
 4. 选择无边框或窗口化模式。进入活动后，面板随英雄切换，也可以在未连接时选头像预览。
@@ -38,9 +40,19 @@
 
 <img src="docs/shortcuts.png" alt="全局快捷键、窗口内快捷键与注册状态" width="530">
 
+## 后台自动展开
+
+在「界面与接入」勾选「后台自动展开完整面板，战斗时切回小窗」（默认开启）。启用自动识别并让游戏处于前台后，进入后台即可查看完整面板。进入下一关会收回小窗。只看商店和副屏固定设置仍然生效。
+
+## 查看持有的纪念品
+
+在「纪念品」中查看已持有的物品，点「查看专属」即可筛选对应的镶嵌强化。「镶嵌强化」默认将持有专属置顶，勾选「只看持有」可在实战小窗查看传说数值。打开商店后恢复购物提示。
+
+7046 本地实测中 GSI 只报告通用激活器，实际纪念品由图标识别。如果本机 GSI 的个人物品栏含有纪念品，插件会直接读取其物品名。游戏没有上报完整信息时，会尝试匹配前台游戏右下方的图标。两种来源在面板及「识别诊断」中分别标明。点击「＋ 持有」或「✓ 已持有」可手动校正，点「恢复自动」重新跟随游戏。
+
 ## 本版数据
 
-商店、纪念品和镶嵌强化同步至客户端 **7034**（Steam 构建 27397758）。覆盖 31 位英雄、368 个物品条目、184 条纪念品说明和 852 条镶嵌强化。本次有 10 位英雄的装备、古董或纪念品池发生变化。朱红长袍现在可由包括贝格至友在内的 11 位英雄刷到。
+商店、纪念品和镶嵌强化同步至客户端 **7049**（Steam 构建 27616023）。覆盖 31 位英雄、368 个物品条目、184 条纪念品说明和 852 条镶嵌强化。其中 238 条为纪念品专属强化，按物品 ID 关联。
 
 选择英雄后打开「古董」，点星标可追踪成品和缺件。极可用臂甲搭配掠夺者之斧、神秘法杖或鹰歌弓，臂甲也可继续展开。
 
@@ -74,7 +86,7 @@
 - GSI 只在本机 `127.0.0.1:27616` 接收英雄、金币、背包等数据。商店使用可见图标匹配，关卡使用 Windows OCR。切出游戏、遮挡和分辨率差异可能影响识别。可以通过设置校准或手动补录。
 - 程序在本机结合金币、背包、关卡和本关商店记录，估算下一批商品中目标至少出现一次的概率。服务端完整候选与权重不可见，结果仅供参考。运气不会直接乘到单件装备的概率上。
 - 透明浏览器源用独立的本机只读端口 `27617`。程序不保存实时截图或原始 GSI 报文。星标、偏好和随机令牌保存在 `%LOCALAPPDATA%\MidwayOverlay\settings.json`。请勿上传个人配置。
-- 资料为 7034 静态快照。部分技能的基础配置只列到传说，已核实的高阶效果另行标注。游戏更新后可能存在差异。资料与图标已随仓库提供，运行和打包不需要提取游戏文件。
+- 资料为 7049 静态快照。部分技能的基础配置只列到传说，已核实的高阶效果另行标注。游戏更新后可能存在差异。资料与图标已随仓库提供，运行和打包不需要提取游戏文件。
 
 更多说明见 [使用说明](使用说明.md) 和 [版本说明](RELEASE_NOTES.md)。
 
@@ -90,7 +102,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build_release.py
 ```
 
-只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.2.0/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
+只运行源码时，安装 `requirements.txt` 即可。打包结果在 `release/v1.3.1/`，包含 Windows 版、源码包和 SHA-256 校验值。已有输出时可用 `--output` 指定新的空目录。图标的矢量源文件在 `branding/midway.svg`，ICO 和 PNG 已生成。需要更新图标时，在可用 Node.js 和 sharp 的环境里运行 `node branding/build-icon.cjs`。
 
 ## 说明
 

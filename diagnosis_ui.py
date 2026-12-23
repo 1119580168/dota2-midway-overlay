@@ -215,6 +215,8 @@ class DiagnosisWindow:
             say(self.display['mode'][1],'warn')
         if rec:
             seen=len(rec.result.items or ())
+            names='、'.join(self.app.data['items'][i]['name'] for i in rec.relics)
+            say('纪念品栏　'+(names or '未认出完整图标，请检查右下角是否被遮挡。'),'ok' if names else 'hint')
             say(f'商品匹配　{seen} / {self.test_settings["slots"]} 栏　·　{rec.candidates} 个候选','ok' if seen else 'warn')
             if rec.matches:
                 for i,star in rec.matches:
@@ -248,6 +250,7 @@ class DiagnosisWindow:
             say('文字只用于判断关卡。商品通过图标匹配，只有星标的成品和仍缺的配件会高亮。','hint')
         say('实战状态　·　打开诊断时','title')
         say('GSI　'+c['gsi'])
+        say(c['souvenirs'])
         say(f'星标 {c["watched"]}　待购目标 {c["needed"]}　·　'+c['state'])
         if c['manual']:say('背包已手动覆盖，请核对已购配件。','warn')
         if c['demo']:say('当前为演示模式，真实数据接管前不自动读取。','warn')

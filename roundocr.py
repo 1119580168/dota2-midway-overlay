@@ -1,6 +1,7 @@
 """Resolve the last completed round from the game's visible header."""
 import base64
 from dataclasses import dataclass
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 from queue import Queue
@@ -72,6 +73,43 @@ def previous(stage):
         index=STAGES.index(stage)
         return STAGES[index-1] if index else None
     return None
+
+
+@lru_cache(maxsize=1)
+def _phase_marks():
+    """Tiny 720p title and star samples. These convey no round numbers."""
+    marks=[]
+    for name,x,y,phase in (('backstage',57,12,'backstage'),('countdown',61,1,'backstage'),
+                           ('star',96,42,'combat')):
+        file=Path(__file__).resolve().parent/'tests'/'fixtures'/('phase-'+name+'.png')
+        if not file.exists():
+            continue
+        with Image.open(file) as im:
+            sample=np.asarray(im.convert('L'),dtype=np.float32)
+        sample=sample-sample.mean()
+        marks.append((x,y,sample/max(1.,float(np.linalg.norm(sample))),phase))
+    return marks
+
+
+def hud_phase(image):
+    """Fallback for unreadable timers. A miss leaves the current mode alone."""
+    w,h=image.size
+    if h<480 or w<h:
+        return 'unknown'
+    s=h/720
+    crop=image.crop((round(w/2-80*s),0,round(w/2+80*s),round(88*s)))
+    panel=np.asarray(crop.convert('L').resize((160,88),Image.Resampling.BILINEAR),dtype=np.float32)
+    for x,y,mark,phase in _phase_marks():
+        rows,cols=mark.shape
+        # Different aspect ratios and HUD scales round the alignment by a pixel.
+        region=panel[max(0,y-2):y+rows+2,x-2:x+cols+2]
+        samples=np.lib.stride_tricks.sliding_window_view(region,mark.shape)
+        centered=samples-samples.mean(axis=(-2,-1),keepdims=True)
+        norm=np.linalg.norm(centered,axis=(-2,-1))
+        scores=np.einsum('ijmn,mn->ij',centered,mark)/np.maximum(1.,norm)
+        if scores.max()>=.72:
+            return phase
+    return 'unknown'
 
 
 def valid_region(box):
@@ -172,8 +210,13 @@ class RoundOcr:
             if trace is not None:
                 trace[key].append(result)
             return result
+        # At 720p Windows can merge the timer into the stage number, e.g.
+        # "关 卡 1 1 ： 09". Keep looking for a complete title before falling
+        # back to the phase alone. Never infer a completed round from a timer.
+        combat_title=False
         for title in titles:
             text=read(title,'title')
+            combat_title |= bool(re.match(r'^(关卡|stage)[123]',compact(text)))
             result=parse_round(text,'')
             if result.phase=='backstage':
                 for subtitle in subtitles:
@@ -183,6 +226,8 @@ class RoundOcr:
                 return result
             if result.phase=='combat':
                 return result
+        if combat_title:
+            return RoundReading(None,'combat')
         if trace is not None:
             for subtitle in subtitles:
                 read(subtitle,'next')

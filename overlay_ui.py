@@ -26,6 +26,8 @@ TEXT, MUTED, FAINT = '#f1f2fa', '#a8afc4', '#838ba5'
 GOLD, MINT, CORAL = '#ffd389', '#73e2c5', '#ff9d96'
 FONT, NUM, ICON = 'Microsoft YaHei UI', 'Segoe UI', 'Segoe MDL2 Assets'
 TABS = ('常规装备','古董','纪念品','镶嵌强化','限时特惠')
+SOUVENIR_TABS = ('纪念品','镶嵌强化')
+TIERS = (('普通','#abd5ad'),('罕见','#8dccfa'),('稀有','#d0acff'),('传说',GOLD))
 RANKED = ('常规装备','古董','限时特惠')
 LOG = '商店记录'
 
@@ -177,6 +179,7 @@ class OverlayView:
         self.tab=TABS[0]
         self.detail=None
         self.only_watch=False
+        self.only_owned=False
         self.split_parts=False
         self.recipe_choices={}
         self.branch_states={}
@@ -192,6 +195,8 @@ class OverlayView:
         self.dock_choice=tk.StringVar(value='自定义' if anchor_screen(self.screens,self.hud_anchor) else self.side.get())
         self.opacity=tk.IntVar(value=app.settings.get('hud_opacity',93))
         self.auto_hud=tk.BooleanVar(value=app.settings.get('auto_hud',True))
+        self.auto_backstage=tk.BooleanVar(value=app.settings.get('auto_backstage',True))
+        self.panel_phase=None
         self.shop_only=tk.BooleanVar(value=app.settings.get('shop_only',False))
         self.highlight_shop=tk.BooleanVar(value=app.settings.get('highlight_shop',True))
         self.obs_enabled=tk.BooleanVar(value=app.settings.get('obs_enabled',True))
@@ -304,8 +309,38 @@ class OverlayView:
         self.app.save_preferences()
 
     def wants_hud(self, rect):
+        if self.auto_backstage.get() and self.panel_phase=='backstage':
+            return False
         return (self.app.can_restore() and self.auto_hud.get() and not (self.keep_separate and
                 self.panel_screen!=for_rect(self.screens,rect)))
+
+    def change_auto_backstage(self):
+        self.panel_phase=None
+        try:
+            self.app.save_preferences()
+        except OSError:
+            self.info.set('切换已生效，保存设置失败')
+
+    def follow_phase(self, phase):
+        """Apply only new, confirmed phases. A manual toggle lasts for this phase."""
+        a=self.app
+        if (not self.auto_backstage.get() or not a.auto_scan.get() or
+                phase not in ('backstage','combat') or phase==self.panel_phase or
+                not self.game_active or not self.last_rect or not a.current_hero() or
+                a.round_source=='演示' or a.guide_open or a.key_editor or a.diagnosis or
+                self.drag or self.placing_hud or self.mode=='hidden' or
+                (self.mode=='panel' and self.page in ('settings','adjust','display'))):
+            return
+        self.panel_phase=phase
+        if phase=='backstage':
+            if self.mode!='panel':
+                if self.page!='pool':
+                    self.go('pool')
+                self.show('panel')
+        elif self.mode=='panel' and a.can_restore():
+            if self.keep_separate and self.panel_screen!=for_rect(self.screens,self.last_rect):
+                return
+            self.show('hud')
 
     def set_scale(self, target, percent):
         if target=='panel':
@@ -395,7 +430,8 @@ class OverlayView:
                     hud_anchor=self.hud_anchor,keep_separate=self.keep_separate,
                     panel_scale=self.panel_scale,hud_scale=self.hud_scale,
                     hud_side=self.side.get(),hud_opacity=self.opacity.get(),
-                    auto_hud=self.auto_hud.get(),shop_only=self.shop_only.get(),
+                    auto_hud=self.auto_hud.get(),auto_backstage=self.auto_backstage.get(),
+                    shop_only=self.shop_only.get(),
                     highlight_shop=self.highlight_shop.get(),obs_enabled=self.obs_enabled.get())
 
     def start_drag(self,event):
@@ -479,7 +515,8 @@ class OverlayView:
             self.app.schedule()
         if r.state()=='withdrawn':
             r.update_idletasks()
-            set_click_through(r.winfo_id(),passive)
+            # Map a previously suppressed window without activating it over Dota.
+            set_click_through(r.winfo_id(),passive or (self.game_active and self.panel_phase=='backstage'))
             r.deiconify()
         r.update_idletasks()
         set_click_through(r.winfo_id(),passive)
@@ -524,6 +561,8 @@ class OverlayView:
         self.page=page
         self.reveal_path=None
         if tab:
+            if tab not in SOUVENIR_TABS:
+                self.only_owned=False
             self.tab=tab
         self.offset=0
         if page=='heroes' or tab in TABS[2:]:
@@ -732,7 +771,7 @@ class OverlayView:
         c=self.hud
         c.clear()
         shop=bool(a.current_hero() and a.shop_visible)
-        width,height,x,y,zoom=self.hud_layout(shop)
+        width,height,x,y,zoom=self.hud_layout(shop or self.show_held_hud())
         c.zoom=zoom
         border=max(1,c.px(1))
         c.place(x=border,y=border,relwidth=1,relheight=1,width=-2*border,height=-2*border)
@@ -760,7 +799,7 @@ class OverlayView:
                 and self.highlights.current[0]==rect and a.shop_capture and a.parts_shelf()):
             for box,direct in self.highlights.current[1]:
                 draw_outline(c,box,direct)
-        width,height,x,y,zoom=self.hud_layout(a.shop_visible,obs=True)
+        width,height,x,y,zoom=self.hud_layout(a.shop_visible or self.show_held_hud(),obs=True)
         c.begin_hud(x-rect[0],y-rect[1],width,height,max(65,min(99,self.opacity.get()))/100,BG,EDGE,zoom)
         c.zoom=zoom
         self.paint_hud(c,width,height,a.shop_visible)
@@ -773,6 +812,34 @@ class OverlayView:
             self._paint_hud(c,width,height,shop)
         finally:
             self._hud_text_zoom=None
+
+    def show_held_hud(self):
+        return bool(self.page=='pool' and self.tab=='镶嵌强化' and self.only_owned
+                    and self.app.current_hero() and self.app.souvenirs.held)
+
+    def draw_held_hud(self,c,w,height):
+        book=self.app.souvenirs
+        c.rule(43,10,w-9)
+        c.label(11,57,'专属强化',12,MINT,bold=True)
+        c.label(w-9,57,'传说',11,GOLD,anchor='e')
+        lines=[(item,row['id'],stat) for item in book.held
+               for row in book.by_item[item] for stat in row['stats']]
+        count=max(1,(height-70)//21)
+        for i,(item,affix,stat) in enumerate(lines[:count]):
+            y=81+i*21
+            if i==count-1 and len(lines)>count:
+                c.label(11,y,self.fit(f'另有 {len(lines)-i} 项 · 面板查看',w-20,11),11,MUTED)
+                break
+            show_icon=w>=147
+            first=i==0 or lines[i-1][1]!=affix
+            if show_icon and first:
+                self.image(c,item,10,y-9,18,18)
+            left=34 if show_icon else 10
+            if not show_icon and first:
+                c.rule(y-10,10,w-9)
+            amount=f'{stat["values"][3]:g}'+stat.get('unit','')
+            c.label(left,y,self.fit(stat['label'],w-left-50,11),11,TEXT if first else MUTED)
+            c.label(w-9,y,amount,12,GOLD,anchor='e',family=NUM)
 
     def _paint_hud(self,c,width,height,shop):
         a=self.app
@@ -796,6 +863,8 @@ class OverlayView:
         if w>=175 and hero:
             c.label(w-9,22,self.fit(a.shortcut('recover'),74,11),11,FAINT,anchor='e',family=NUM)
         if not shop:
+            if self.show_held_hud():
+                self.draw_held_hud(c,w,height)
             return
         c.rule(43,10,w-9)
         start=73
@@ -1026,10 +1095,10 @@ class OverlayView:
         else:
             self.draw_pool()
 
-    def draw_search(self,y,allow_watch=False):
+    def draw_search(self,y,allow_watch=False,allow_owned=False):
         c=self.body
         self.search_y=y
-        end=307 if allow_watch else WIDTH-18
+        end=307 if allow_watch or allow_owned else WIDTH-18
         c.create_rectangle(15,y,end,y+32,outline=EDGE,fill=PANEL)
         c.glyph(31,y+16,'\ue721',FAINT,13)
         self.place(self.search,x=45,y=y+5,width=end-79,height=22)
@@ -1041,6 +1110,45 @@ class OverlayView:
             c.zone(316,y,407,y+33,self.toggle_watch_filter,RAISED)
             c.glyph(333,y+17,'\ue735' if self.only_watch else '\ue734',GOLD)
             c.label(347,y+16,'只看关注',12,GOLD if self.only_watch else TEXT)
+        elif allow_owned:
+            c.zone(316,y,407,y+33,self.toggle_owned_filter,'#20443f' if self.only_owned else RAISED)
+            c.glyph(332,y+16,'\ue73e' if self.only_owned else '\ue71c',MINT,13)
+            c.label(346,y+16,'只看持有',12,MINT if self.only_owned else TEXT)
+
+    def toggle_owned_filter(self):
+        self.only_owned=not self.only_owned
+        self.offset=0
+        self.app.schedule()
+
+    def open_souvenirs(self,tab,owned=False,item=None):
+        self.go('pool',tab)
+        self.only_owned=owned
+        if item:
+            self.query.set(self.app.data['items'][item]['name'])
+
+    def souvenir_header(self):
+        c=self.body
+        a=self.app
+        state=a.souvenirs
+        if state.held or state.manual is not None:
+            label=f'持有 {len(state.held)} 件  ·  专属 {state.total()} 条'
+            source={'GSI':'GSI 直读','图标':'图标识别','手动':'手动校正'}.get(state.source,state.source)
+        else:
+            label='等待识别纪念品' if a.auto_scan.get() else '自动读屏已暂停'
+            source='GSI 未报明细' if state.gsi==() else '可手动标记'
+        c.label(16,220,label,12,MINT if state.held else MUTED,bold=bool(state.held))
+        c.label(174,220,source,12,MUTED)
+        if state.manual is not None:
+            caption,action='恢复自动',a.change_souvenir
+        elif self.tab=='纪念品' and state.held:
+            caption,action='查看专属  ›',lambda:self.open_souvenirs('镶嵌强化',True)
+        elif self.tab=='镶嵌强化':
+            caption,action='校正持有  ›',lambda:self.open_souvenirs('纪念品')
+        else:
+            caption,action='全部 '+str(len(self.rows))+' 件',None
+        if action:
+            c.zone(308,206,407,234,action,PANEL)
+        c.label(357,220,caption,12,ACCENT if action else MUTED,anchor='center')
 
     def toggle_watch_filter(self):
         self.only_watch=not self.only_watch
@@ -1157,9 +1265,9 @@ class OverlayView:
                 c.label(x+40,139,tab,14,ACCENT if active else MUTED,bold=active,anchor='center')
                 if active:
                     c.create_rectangle(x+11,156,x+69,159,outline='',fill=ACCENT)
-        self.draw_search(169,self.tab in TABS[:2])
+        self.draw_search(169,self.tab in TABS[:2],self.tab in SOUVENIR_TABS)
         show_parts=self.only_watch and self.tab in TABS[:2]
-        self.rows=a.rows_for(self.tab,self.query.get(),self.only_watch)
+        self.rows=a.rows_for(self.tab,self.query.get(),self.only_watch,self.only_owned)
         self.watch_rows={}
         label='商品'
         if self.tab in RANKED:
@@ -1185,11 +1293,11 @@ class OverlayView:
             c.label(375,220,chance,12,MUTED,anchor='e')
         elif self.tab==LOG:
             c.label(405,220,'手动标记',12,MUTED,anchor='e')
+        if self.tab in SOUVENIR_TABS:
+            self.souvenir_header()
         else:
-            label='名称与效果'
-            c.label(405,220,'来源',12,MUTED,anchor='e')
-        c.label(16,220,label,12,MUTED)
-        c.label(24+len(label)*12,220,str(len(self.rows)),12,FAINT,family=NUM)
+            c.label(16,220,label,12,MUTED)
+            c.label(24+len(label)*12,220,str(len(self.rows)),12,FAINT,family=NUM)
         c.rule(236,15,407)
         self.place_list(238,52 if self.tab in RANKED or self.tab==LOG else 58,1)
 
@@ -1200,7 +1308,7 @@ class OverlayView:
         self.list_height=height
         self.visible=max(1,height//row_h)
         self.max_offset=max(0,(len(self.rows)+columns-1)//columns-self.visible)
-        self.cards=self.page=='pool' and self.tab in RANKED
+        self.cards=self.page=='pool' and (self.tab in RANKED or self.tab=='镶嵌强化')
         if self.cards:
             # Scroll by pixels, since a single fully expanded recipe can exceed the viewport.
             self.card_heights=[]
@@ -1209,6 +1317,8 @@ class OverlayView:
                 parts=self.watch_rows.get(row[0])
                 lines=parts.lines if parts else ()
                 size=54+28*len(lines) if parts else row_h
+                if row[2]=='持有专属':
+                    size=39+21*len(self.app.souvenirs.stats[row[0]])
                 self.card_heights.append(size)
                 if self.reveal_path and self.reveal_path[0]==row[0]:
                     start,end=top,top+size
@@ -1247,6 +1357,10 @@ class OverlayView:
             text='没有匹配的结果' if self.query.get() else '点装备右侧的星标，优先在实战小窗查看'
             if self.tab==LOG and not self.query.get():
                 text='暂无记录，可以打开商店或手动录入商品'
+            if self.tab in SOUVENIR_TABS and self.only_owned and not self.app.souvenirs.held:
+                text='尚未识别到纪念品，请露出游戏右下角的纪念品栏'
+                c.zone(130,76,292,109,lambda:self.open_souvenirs('纪念品'),RAISED)
+                c.label(211,92,'手动标记持有',13,ACCENT,anchor='center')
             c.label(211,48,text,13,MUTED,anchor='center')
             return
         cards=self.cards
@@ -1276,12 +1390,52 @@ class OverlayView:
             c.zone(411,0,421,extent,lambda:None)
             c.create_rectangle(414,y,417,y+handle,fill='#515b78',outline='')
 
+    def draw_souvenir_affix(self,c,item,y,height):
+        a=self.app
+        book=a.souvenirs
+        owner=book.owner[item]
+        stats=book.stats[item]
+        tiers=[i for i in range(4) if any(stat['values'][i] for stat in stats)]
+        c.create_rectangle(8,y+5,11,y+height-6,fill=MINT,outline='')
+        self.image(c,owner,19,y+10,35,35)
+        seq=next(i for i,row in enumerate(book.by_item[owner],1) if row['id']==item)
+        title=a.data['items'][owner]['name']
+        if len(book.by_item[owner])>1:
+            title+='  '+str(seq)+'/'+str(len(book.by_item[owner]))
+        left=404-53*len(tiers)
+        c.label(64,y+17,self.fit(title,left-65,14,True),14,MINT,bold=True)
+        for index,tier in enumerate(tiers):
+            name,colour=TIERS[tier]
+            x=400-53*(len(tiers)-1-index)
+            c.label(x,y+17,name,12,colour,anchor='e')
+            for j,stat in enumerate(stats):
+                value=stat['values'][tier]
+                text=f'{value:g}'+stat.get('unit','') if value else '—'
+                c.label(x,y+39+21*j,text,13,colour,anchor='e',bold=True,family=NUM)
+        for j,stat in enumerate(stats):
+            c.label(64,y+39+21*j,self.fit(stat['label'],left-64,12),12,TEXT)
+
     def draw_row(self,row,y,height):
         a=self.app
         c=self.listing
         item,name,kind,description,offer=row
         c.zone(8,y,411,y+(min(height-1,49) if offer else height-1),lambda:self.open_detail(row))
         c.rule(y+height-1,15,406,'#222737')
+        if self.tab=='纪念品':
+            held=item in a.souvenirs.held
+            if held:
+                c.create_rectangle(8,y+5,11,y+height-6,fill=MINT,outline='')
+            self.image(c,item,18,y+9,39,39)
+            c.label(66,y+17,self.fit(name,165,14,True),14,MINT if held else TEXT,bold=True)
+            pool=kind.split(' · ')[-1]
+            c.label(308,y+17,pool+' · '+str(len(a.souvenirs.by_item[item]))+'条',11,MUTED,anchor='e')
+            c.label(66,y+39,self.fit(description,243,12),12,MUTED)
+            c.zone(317,y+11,405,y+46,lambda:a.change_souvenir(item),'#20443f' if held else RAISED)
+            c.label(361,y+28,'✓ 已持有' if held else '＋ 持有',12,MINT if held else TEXT,anchor='center')
+            return
+        if self.tab=='镶嵌强化' and kind=='持有专属':
+            self.draw_souvenir_affix(c,item,y,height)
+            return
         left=16
         if offer and a.data['items'][item].get('recipes'):
             opened=self.branch_open((item,))
@@ -1470,6 +1624,14 @@ class OverlayView:
         self.back_button('返回列表',self.escape)
         caption=self.tab if kind in self.tab else self.tab+'  /  '+kind
         c.label(16,26,self.fit(caption,280),13,ACCENT)
+        if self.tab=='镶嵌强化' and item in a.souvenirs.owner:
+            owner=a.souvenirs.owner[item]
+            h=39+21*len(a.souvenirs.stats[item])
+            self.draw_souvenir_affix(c,item,55,h)
+            c.rule(65+h,16,406)
+            c.label(16,91+h,'纪念品效果',13,MUTED)
+            c.label(16,114+h,a.data['relicDetails'][owner],13,anchor='nw',width=380)
+            return
         if self.tab!='镶嵌强化':
             self.image(c,item,16,60,80,58)
         c.label(16 if self.tab=='镶嵌强化' else 110,87,name,18,TEXT,bold=True,width=285)
@@ -1494,7 +1656,15 @@ class OverlayView:
                 text='取消关注' if item in a.watched_here() else '加入实战关注'
                 c.label(210,top+16,text,14,GOLD,anchor='center')
         else:
-            c.label(16,157,description or kind,14,anchor='nw',width=380)
+            if self.tab=='纪念品':
+                held=item in a.souvenirs.held
+                c.zone(16,147,180,182,lambda:a.change_souvenir(item),RAISED)
+                c.label(98,164,'取消持有' if held else '标记为持有',13,MINT if held else TEXT,anchor='center')
+                c.zone(190,147,405,182,lambda:self.open_souvenirs('镶嵌强化',False,item),RAISED)
+                c.label(298,164,f'查看 {len(a.souvenirs.by_item[item])} 条专属强化  ›',13,ACCENT,anchor='center')
+                c.label(16,201,description,14,anchor='nw',width=380)
+            else:
+                c.label(16,157,description or kind,14,anchor='nw',width=380)
 
     def draw_display(self):
         c=self.body
@@ -1602,19 +1772,22 @@ class OverlayView:
         check(options,'自动识别商店',a.auto_scan,82)
         button(options,'识别诊断',a.diagnose,155,80,109)
         button(options,'载入演示',a.demo,277,80,112)
-        check(options,'手动确认活动模式',a.assume_event,128)
-        check(options,'仅在商店显示小窗',self.shop_only,128,197)
-        check(options,'高亮商店中的关注成品和配件',self.highlight_shop,160)
-        button(options,'快捷键',a.edit_shortcuts,258,157,131)
-        check(options,'OBS 透明叠加',self.obs_enabled,195)
-        self.place(ttk.Label(options,textvariable=self.obs_status,style='Muted.TLabel'),x=145,y=199)
-        button(options,'复制 OBS 地址',self.copy_obs_url,258,192,131)
-        self.place(ttk.Label(options,textvariable=self.connection,style='Muted.TLabel',wraplength=p(382)),x=2,y=232)
-        button(options,'安装 GSI 配置',a.install_config,0,296,187)
-        button(options,'复制启动参数',a.copy_flag,200,296,189)
+        self.phase_check=ttk.Checkbutton(options,text='后台自动展开完整面板，战斗时切回小窗',
+                                         variable=self.auto_backstage,command=self.change_auto_backstage)
+        self.place(self.phase_check,x=0,y=116,height=26)
+        check(options,'手动确认活动模式',a.assume_event,148)
+        check(options,'仅在商店显示小窗',self.shop_only,148,197)
+        check(options,'高亮商店中的关注成品和配件',self.highlight_shop,180)
+        button(options,'快捷键',a.edit_shortcuts,258,177,131)
+        check(options,'OBS 透明叠加',self.obs_enabled,215)
+        self.place(ttk.Label(options,textvariable=self.obs_status,style='Muted.TLabel'),x=145,y=219)
+        button(options,'复制 OBS 地址',self.copy_obs_url,258,212,131)
+        self.place(ttk.Label(options,textvariable=self.connection,style='Muted.TLabel',wraplength=p(382)),x=2,y=252)
+        button(options,'安装 GSI 配置',a.install_config,0,316,187)
+        button(options,'复制启动参数',a.copy_flag,200,316,189)
         self.place(ttk.Label(options,text='启动参数加入 -gamestateintegration 后重启。\n点「识别诊断」检查全屏模式、读屏和高亮。',
-                  wraplength=p(382),style='Muted.TLabel'),x=2,y=335)
-        self.place(ttk.Label(options,textvariable=self.info,style='Muted.TLabel',wraplength=p(383)),x=2,y=382)
+                  wraplength=p(382),style='Muted.TLabel'),x=2,y=355)
+        self.place(ttk.Label(options,textvariable=self.info,style='Muted.TLabel',wraplength=p(383)),x=2,y=402)
 
     def copy_obs_url(self):
         self.root.clipboard_clear()

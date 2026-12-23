@@ -14,6 +14,7 @@ PORT = 27616
 ROUTE = '/midway/v1'
 MAX_PAYLOAD = 256 * 1024
 FRESH_FOR = 12
+RELIC_PREFIX = 'item_dark_carnival_relic_'
 
 @dataclass(frozen=True)
 class LiveState:
@@ -25,6 +26,10 @@ class LiveState:
     hero: str | None
     gold: int | None
     items: tuple[str, ...] | None
+    # None = no personal items block. An empty block does not prove that
+    # the event-specific panel is empty.
+    relics: tuple[str, ...] | None = None
+    souvenir_activator: bool = False
 
     @property
     def is_midway(self):
@@ -49,15 +54,33 @@ def decode(data):
     if not isinstance(gold,int) or isinstance(gold,bool) or gold < 0:
         parts = (player.get('gold_reliable'), player.get('gold_unreliable'))
         gold = sum(parts) if all(type(v) is int and v >= 0 for v in parts) else None
-    items = None
+    items = relics = None
+    activator = False
     raw_items = data.get('items')
     if isinstance(raw_items,dict) and name:
-        slots = [(key,row) for key,row in raw_items.items() if re.fullmatch(r'(slot|stash|backpack)\d+',key)]
-        if slots or not raw_items:
-            items = tuple(row['name'] for _, row in slots if isinstance(row,dict)
-                          and isinstance(row.get('name'),str) and row['name'].startswith('item_'))
+        # Only direct entries of this player's current inventory. Equipment
+        # counts still include duplicate components. Do not recurse through
+        # spectator teams, offers, "previously" or unrelated item metadata.
+        equipment, souvenirs = [], []
+        has_slots = not raw_items
+        for key, row in raw_items.items():
+            standard = re.fullmatch(r'(slot|stash|backpack)\d+',key)
+            if standard:
+                has_slots = True
+            item = as_dict(row).get('name')
+            if not isinstance(item,str) or not item.startswith('item_'):
+                continue
+            if item == 'item_dark_carnival_souvenir_activator':
+                activator = True
+            elif item.startswith(RELIC_PREFIX):
+                souvenirs.append(item)
+            elif standard:
+                equipment.append(item)
+        if has_slots:
+            items = tuple(equipment)
+        relics = tuple(dict.fromkeys(souvenirs))
     return LiveState(time.monotonic(),str(map_data.get('name','')),str(map_data.get('customgamename','')),
-                     str(map_data.get('matchid','')),str(map_data.get('game_state','')),name,gold,items)
+                     str(map_data.get('matchid','')),str(map_data.get('game_state','')),name,gold,items,relics,activator)
 
 
 class GsiReceiver:

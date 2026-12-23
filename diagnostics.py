@@ -11,6 +11,7 @@ from model import ShopModel
 from roundocr import RoundOcr, RoundReading, valid_region
 from shortcuts import GLOBAL
 from screen import Matcher, Recognition, valid_profile
+from souvenirs import RelicMatcher
 
 ROOT = Path(__file__).resolve().parent
 SAMPLE = ROOT/'tests/fixtures/shop.png'
@@ -111,6 +112,7 @@ class Replay:
     warnings: list = field(default_factory=list)
     candidates: int = 0
     dark: bool = False
+    relics: tuple[str,...] = ()
 
 
 def inspect_frame(data, picture, *, hero, slots, profile, regions, language,
@@ -126,6 +128,8 @@ def inspect_frame(data, picture, *, hero, slots, profile, regions, language,
         rec.result=Recognition(None,'先在诊断窗口中选择截图对应的英雄')
     else:
         pool=data['heroes'][hero]
+        rec.relics=RelicMatcher(ROOT/'assets',data['relicDetails']).scan(
+            picture,pool['relic']+pool['flex'],blocked) or ()
         candidates=pool['normal']+pool['antique']+ShopModel(data).intermediate(pool)
         matcher=Matcher(ROOT/'assets',data['items'],data)
         rec.candidates=len(set(candidates)&matcher.templates.keys())
@@ -210,7 +214,12 @@ def live_context(app):
             state='等待相同商品连续确认'
         else:
             state=f'已绘制 {len(v.highlights.current[1])} 个框' if v.highlights.current else '没有可绘制的商品命中'
-    return dict(hero=hero or '',gsi=connection(app),watched=len(watched),needed=len(available),
+    book=app.souvenirs
+    feed='未收到个人物品栏' if book.gsi is None else f'上报 {len(book.gsi)} 件纪念品'
+    if not book.gsi and getattr(app.live,'souvenir_activator',False):
+        feed='仅有纪念品激活器，未报明细'
+    detail=f'GSI {feed} · {book.source} · 持有 {len(book.held)} 件'
+    return dict(hero=hero or '',gsi=connection(app),souvenirs=detail,watched=len(watched),needed=len(available),
                 auto=app.auto_scan.get(),highlight=v.highlight_shop.get(),state=state,
                 manual=app.manual_inventory.get(),mode=v.mode,obs=v.obs_status.get(),
                 hud_only=v.shop_only.get(),ocr_failed=app.ocr_unavailable,ocr_note=app.ocr_note or '上次 OCR 异常',
@@ -223,9 +232,10 @@ def public_report(data, context, source, size, hero, settings, rec):
     """Deliberately whitelist fields. No OCR transcript, file path or account identifiers."""
     yn=lambda b:'开' if b else '关'
     hero_label=lambda h:data['heroes'].get(h,{}).get('name','未选择')
-    lines=[f'迷乱奇境商店悬浮窗 v1.2.0 · 数据 {data["client"]} / {data["build"]}',
+    lines=[f'迷乱奇境商店悬浮窗 v1.3.1 · 数据 {data["client"]} / {data["build"]}',
            f'来源 {source} · {size[0]}×{size[1]} · 面板 {context["dpi"]}% · 注册热键 {context["hotkeys"]}/{context.get("key_total",4)}',
            f'实战英雄 {hero_label(context["hero"])} · GSI {context["gsi"]} · OBS {context["obs"]}',
+           f'纪念品 {context.get("souvenirs","未连接")} · 测试画面 {len(rec.relics)} 件',
            f'自动识别 {yn(context["auto"])} · 高亮 {yn(context["highlight"])} · 手动背包 {yn(context["manual"])} · 仅商店 {yn(context["hud_only"])}',
            f'实战星标 {context["watched"]} · 目标 {context["needed"]} · {context["state"]}',
            f'测试英雄 {hero_label(hero)} · {settings["slots"]} 栏 · 图标校准 {yn(settings["profile"] is not None)} · 文字校准 {len(settings["regions"])} 处',
