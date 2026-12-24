@@ -31,8 +31,8 @@ def replay(picture=None,**kw):
 
 
 class DiagnosisChecks(unittest.TestCase):
-    def test_7049_snapshot(self):
-        self.assertEqual((DATA['client'],DATA['affixClient'],DATA['build']),(7049,7049,27616023))
+    def test_7052_snapshot(self):
+        self.assertEqual((DATA['client'],DATA['affixClient'],DATA['build']),(7052,7052,27633763))
         self.assertEqual(len({x['id'] for x in DATA['affixes']}),852)
         descriptions={x['id']:x['description'] for x in DATA['affixes']}
         self.assertIn('不朽 +175%',descriptions['item_dark_carnival_affix_item_stat_bonus'])
@@ -83,7 +83,7 @@ class DiagnosisChecks(unittest.TestCase):
         image.paste(image.crop((230,88,277,124)),(683,88))
         profile=[position((x,106,x,106),960,540,icon=True) for x in (253,404,555,706)]
         self.assertTrue(valid_profile(profile,4))
-        self.assertTrue(profile_issue(None,4))
+        self.assertFalse(profile_issue(None,4))
         self.assertTrue(profile_issue(profile,3))
         self.assertTrue(profile_issue(profile[::-1],4))
         self.assertEqual(replay(image,slots=4,profile=profile).result.items,EXPECTED+EXPECTED[:1])

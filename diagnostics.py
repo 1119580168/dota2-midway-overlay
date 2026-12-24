@@ -10,7 +10,8 @@ from gsi import config_path, FRESH_FOR, PORT
 from model import ShopModel
 from roundocr import RoundOcr, RoundReading, valid_region
 from shortcuts import GLOBAL
-from screen import Matcher, Recognition, valid_profile
+from screen import Matcher, Recognition, default_profile, valid_profile
+from shopocr import MODES, NameReadError, effective_mode, shop_mode as clean_mode, valid_name_region
 from souvenirs import RelicMatcher
 
 ROOT = Path(__file__).resolve().parent
@@ -18,7 +19,9 @@ SAMPLE = ROOT/'tests/fixtures/shop.png'
 SAMPLE_TARGETS = {'item_sange': ('item_sange',),
                   'item_ogre_axe': ('item_black_king_bar',)}
 LANGUAGES = {'系统默认': 'auto', '中文': 'zh', '英文': 'en'}
-SOURCES = ('示例', '截图', '游戏')
+SOURCES = ('示例', '品名示例', '截图', '游戏')
+NAME_SAMPLE_BOX = (532,132,1660,376)
+NAME_SAMPLE_ITEMS = ('item_dc_keen_optic','item_kaya','item_lesser_crit')
 OCR_ERRORS = (OSError, Empty, ValueError, IndexError)
 
 
@@ -39,13 +42,20 @@ def sample_picture():
     return picture
 
 
+def name_sample_picture():
+    """A real shop with the pointer over the first icon, masked outside the shop."""
+    picture=Image.new('RGB',(2560,1440),'#090b12')
+    picture.paste(load_picture(ROOT/'tests/fixtures/offer-hover.png'),NAME_SAMPLE_BOX)
+    return picture
+
+
 def clean_regions(value):
     if not isinstance(value,dict):
         return {}
-    return {k:list(v) for k,v in value.items() if k in ('title','next') and valid_region(v)}
+    return {k:list(v) for k,v in value.items() if k in ('title','next','item') and valid_region(v)}
 
 
-def position(box, width, height, *, icon=False):
+def position(box, width, height, *, icon=False, item=False):
     """Convert a drag in client pixels to a normalized crop; a click uses HUD height."""
     x,y,r,b=box
     if width<1 or height<1 or min(x,r,y,b)<0 or max(x,r)>width or max(y,b)>height:
@@ -58,12 +68,12 @@ def position(box, width, height, *, icon=False):
         return [cx/width,cy/height,w/width]
     region=[min(x,r)/width,min(y,b)/height,max(x,r)/width,max(y,b)/height]
     if not valid_region(region):
-        raise ValueError('请拖框选中一行完整的关卡文字')
+        raise ValueError('请拖框选中第一栏的完整商品名' if item else '请拖框选中一行完整的关卡文字')
     return region
 
 
 def profile_issue(profile, slots):
-    if profile is None and slots==3:
+    if profile is None and slots in (3,4):
         return ''
     if not valid_profile(profile,slots):
         return f'请按从左到右的顺序校准 {slots} 个常规商品'
@@ -76,15 +86,23 @@ def highlights(result,targets):
 
 
 def scan_shop(matcher, image, profile, slots, candidates, blocked, wanted,
-              reading, manual=False, checks=None):
+              reading, manual=False, checks=None, *, engine=None, shop_mode='auto', regions=None):
     if reading.phase=='combat' and checks is None:
         return Recognition(None,'战斗中 · 商店识别待机')
     problem=profile_issue(profile,slots)
     if problem:
         return Recognition(None,problem)
+    if profile is None:
+        if abs(image.width/image.height-16/9)>.065:
+            return Recognition(None,'游戏窗口比例不同，请校准商店')
+        profile=default_profile(slots)
+    name_region=(regions or {}).get('item')
+    if name_region and not valid_name_region(name_region,profile):
+        name_region=None
     return matcher.scan(image,profile,candidates,
                         partial=manual or reading.phase=='backstage',
-                        blocked=blocked,wanted=wanted,checks=checks)
+                        blocked=blocked,wanted=wanted,checks=checks,engine=engine,
+                        mode=shop_mode,name_region=name_region)
 
 
 def ocr_failure(exc):
@@ -111,12 +129,14 @@ class Replay:
     error: str = ''
     warnings: list = field(default_factory=list)
     candidates: int = 0
+    outside: tuple[str,...] = ()
     dark: bool = False
     relics: tuple[str,...] = ()
+    shop_mode: str = 'icon'
 
 
 def inspect_frame(data, picture, *, hero, slots, profile, regions, language,
-                  targets, blocked=None, enabled=True, ocr_factory=RoundOcr):
+                  targets, blocked=None, enabled=True, ocr_factory=RoundOcr, shop_mode=None):
     """Always test pixels independently, including a combat false positive."""
     rec=Replay()
     brightness=picture.convert('L').resize((64,36))
@@ -124,49 +144,71 @@ def inspect_frame(data, picture, *, hero, slots, profile, regions, language,
     rec.dark=high<15 or high-low<6
     if rec.dark:
         rec.warnings.append('画面近黑或纯色。切到无边框模式，确认游戏未被遮挡后重拍。')
-    if hero not in data['heroes']:
-        rec.result=Recognition(None,'先在诊断窗口中选择截图对应的英雄')
-    else:
-        pool=data['heroes'][hero]
-        rec.relics=RelicMatcher(ROOT/'assets',data['relicDetails']).scan(
-            picture,pool['relic']+pool['flex'],blocked) or ()
-        candidates=pool['normal']+pool['antique']+ShopModel(data).intermediate(pool)
-        matcher=Matcher(ROOT/'assets',data['items'],data)
-        rec.candidates=len(set(candidates)&matcher.templates.keys())
-        rec.result=scan_shop(matcher,picture,profile,slots,candidates,blocked,targets,
-                             rec.reading,True,rec.checks)
-        rec.matches=highlights(rec.result,targets)
-        if not rec.checks:
-            rec.warnings.append(rec.result.message)
-        if any(c.status=='被遮挡' for c in rec.checks):
-            rec.warnings.append('悬浮窗盖住了商品。移到另一侧或副屏，重新抓取。')
-        if any(c.status not in ('通过','被遮挡') for c in rec.checks):
-            rec.warnings.append('核对英雄和栏数。移开提示框，框住成品图标，避开价格与边框。')
-    if enabled and not rec.dark:
-        engine=None
+    rec.shop_mode=clean_mode(shop_mode) if shop_mode is not None else ('auto' if enabled else 'icon')
+    engine=None
+    if (enabled or rec.shop_mode!='icon') and not rec.dark:
         try:
             engine=ocr_factory(ROOT/'round-ocr.ps1',language)
             rec.recognizer=engine.recognizer
             rec.languages=engine.languages
-            rec.reading=engine.read_round(picture,regions,rec.trace)
+            if enabled:
+                rec.reading=engine.read_round(picture,regions,rec.trace)
         except OCR_ERRORS as exc:
             rec.error=ocr_failure(exc)
-        finally:
             if engine:
                 engine.close()
+            engine=None
+    try:
+        _inspect_shop(data,picture,hero,profile,slots,regions,blocked,targets,engine,rec)
+    finally:
+        if engine:
+            engine.close()
     if rec.error:
-        rec.warnings.append(rec.error+'。可关掉关卡 OCR，手动选择关卡，商品仍可单独识别。')
+        rec.warnings.append(rec.error+'。商品已回退到图标，关卡可手填。')
     elif enabled and not rec.dark:
         if rec.reading.phase=='unknown':
             rec.warnings.append('未读出标题。检查识别语言，或框选顶部「后台」字样。')
         elif rec.reading.phase=='combat':
-            rec.warnings.append('读到战斗标题，实战会暂停商店识别。若判错，请重新框选标题或关闭关卡 OCR。')
+            rec.warnings.append('读到战斗标题，实战会暂停商店读屏。若判错，请重新框选标题或关闭关卡 OCR。')
         elif not rec.reading.stage:
             rec.warnings.append('读到后台，未确定上一关。可框选「接下来」一行，或在局内数据里手填。')
     if rec.result.items and not rec.matches:
         rec.warnings.append('没有待买的星标目标。先给当前英雄的成品加星，再核对背包。'
                             if not targets else '本次未命中。核对所选配方分支、已购数量和商品下方的可购小件。')
     return rec
+
+
+def _inspect_shop(data,picture,hero,profile,slots,regions,blocked,targets,engine,rec):
+    pool=data['heroes'].get(hero)
+    forecast=[]
+    if pool:
+        rec.relics=RelicMatcher(ROOT/'assets',data['relicDetails']).scan(
+            picture,pool['relic']+pool['flex'],blocked) or ()
+        forecast=pool['normal']+pool['antique']+ShopModel(data).intermediate(pool)
+    else:
+        rec.warnings.append('已按全量装备表识别。选英雄后可核对纪念品和星标路线。')
+    matcher=Matcher(ROOT/'assets',data['items'],data)
+    rec.candidates=len(matcher.shop_ids)
+    args=(matcher,picture,profile,slots,forecast,blocked,targets,rec.reading,True,rec.checks)
+    try:
+        rec.result=scan_shop(*args,engine=engine,shop_mode=rec.shop_mode,regions=regions)
+    except NameReadError as exc:
+        rec.error=ocr_failure(exc)
+        rec.checks.clear()
+        rec.result=scan_shop(*args)
+    rec.matches=highlights(rec.result,targets)
+    if pool:
+        rec.outside=tuple(dict.fromkeys(item for item in rec.result.items or () if item not in forecast))
+    if not rec.checks:
+        rec.warnings.append(rec.result.message)
+    if any(c.status=='被遮挡' for c in rec.checks):
+        rec.warnings.append('悬浮窗盖住了商品。移到另一侧或副屏，重新抓取。')
+    if any(c.status=='图文冲突' for c in rec.checks):
+        rec.warnings.append('图标与名称不一致，已跳过该栏。核对取字框和成品位置，或改用名称优先。')
+    if any(c.status=='同名待定' for c in rec.checks):
+        rec.warnings.append('同名道具有多个版本。请露出图标以确认具体版本。')
+    if any(c.status not in ('通过','被遮挡','图文冲突','同名待定') for c in rec.checks):
+        rec.warnings.append('核对栏数和图标位置。文字偏移时可框选第一栏的品名。')
 
 
 def connection(app):
@@ -232,7 +274,7 @@ def public_report(data, context, source, size, hero, settings, rec):
     """Deliberately whitelist fields. No OCR transcript, file path or account identifiers."""
     yn=lambda b:'开' if b else '关'
     hero_label=lambda h:data['heroes'].get(h,{}).get('name','未选择')
-    lines=[f'迷乱奇境商店悬浮窗 v1.3.1 · 数据 {data["client"]} / {data["build"]}',
+    lines=[f'迷乱奇境商店悬浮窗 v1.4.1 · 数据 {data["client"]} / {data["build"]}',
            f'来源 {source} · {size[0]}×{size[1]} · 面板 {context["dpi"]}% · 注册热键 {context["hotkeys"]}/{context.get("key_total",4)}',
            f'实战英雄 {hero_label(context["hero"])} · GSI {context["gsi"]} · OBS {context["obs"]}',
            f'纪念品 {context.get("souvenirs","未连接")} · 测试画面 {len(rec.relics)} 件',
@@ -241,9 +283,15 @@ def public_report(data, context, source, size, hero, settings, rec):
            f'测试英雄 {hero_label(hero)} · {settings["slots"]} 栏 · 图标校准 {yn(settings["profile"] is not None)} · 文字校准 {len(settings["regions"])} 处',
            f'关卡 OCR {yn(settings["enabled"])} · 语言 {settings["language"]} · 引擎 {rec.recognizer or "—"} · 可用 {rec.languages or "—"}',
            f'判定 {rec.reading.phase} · 已完成 {rec.reading.stage or "未确定"} · 商品 {len(rec.result.items or ())} · 预计高亮 {len(rec.matches)}']
+    mode_label=next(s for s,k in MODES.items() if k==rec.shop_mode)
+    if rec.shop_mode=='auto':
+        mode_label+=' · '+('名称优先' if effective_mode('auto',size[1])=='name' else '图文互校')
+    if rec.outside:
+        lines.append('预测池外已确认　'+'、'.join(data['items'][k]['name'] for k in rec.outside))
+    lines.append('商品识别 '+mode_label+' · 品名校准 '+yn('item' in settings['regions']))
     for ck in rec.checks:
-        label=data['items'].get(ck.best,{}).get('name','—')
-        lines.append(f'栏 {ck.slot+1}　{label}　{ck.status}　误差 {ck.error:.3f}　差距 {ck.gap:.3f}')
+        label=data['items'].get(ck.chosen,{}).get('name','—')
+        lines.append(f'栏 {ck.slot+1}　{label}　{ck.status} {ck.method}　图标误差 {ck.error:.3f}　差距 {ck.gap:.3f}')
     if context.get('ocr_failed'):
         lines.append('实战 OCR 异常，请重新保存设置后再试')
     return '\n'.join(lines+rec.warnings)

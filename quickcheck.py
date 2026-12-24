@@ -120,8 +120,8 @@ def quick_checks(app,context,display,settings,rec=None):
     w,h=display['size']
     if rec and rec.dark:
         add(('warn','画面近黑或纯色。切换到无边框，关闭遮挡，再次截取。'))
-    if settings['profile'] is None and (settings['slots']==4 or (h and abs(w/h-16/9)>.065)):
-        add(('warn','四栏或非 16:9 画面需要校准所有常规商品。'))
+    if settings['profile'] is None and h and abs(w/h-16/9)>.065:
+        add(('warn','非 16:9 画面需要校准所有常规商品。'))
     elif settings['profile'] and len(settings['profile'])!=settings['slots']:
         add(('warn','商品位置数量与栏数不符，请重新校准。'))
     else:
@@ -129,16 +129,23 @@ def quick_checks(app,context,display,settings,rec=None):
     add(('ok' if app.live else 'hint','GSI　'+context['gsi']))
     if not context['hero']:
         add(('warn','还没有实战英雄。进入活动或在主面板选英雄。'))
+    names=settings.get('shop_mode','icon')!='icon'
     if not settings['enabled']:
         add(('hint','关卡 OCR 已关闭，可手选关卡。'))
-    elif not which('powershell.exe'):
-        add(('warn','未找到 Windows PowerShell，无法启动关卡 OCR。'))
-    elif rec and rec.error:
-        add(('warn',rec.error))
-    elif rec and rec.recognizer:
-        add(('ok','OCR 引擎 '+rec.recognizer+' · 可用 '+rec.languages))
-    else:
-        add(('hint','用「示例自检」检查中文 OCR，商品识别不依赖它。'))
+    if not names:
+        add(('hint','商品仅匹配图标。想读品名，请切换为自动或名称优先。'))
+    if names or settings['enabled']:
+        if not which('powershell.exe'):
+            add(('warn','未找到 Windows PowerShell，商品将仅匹配图标。'))
+        elif rec and rec.error:
+            add(('warn',rec.error))
+        elif rec and rec.recognizer:
+            add(('ok','OCR 引擎 '+rec.recognizer+' · 可用 '+rec.languages))
+            if names and rec.checks:
+                read=sum(ck.method not in ('','图标') for ck in rec.checks)
+                add(('hint',f'名称参与 {read}/{len(rec.checks)} 栏。品名读不清时可单独校准。'))
+        else:
+            add(('hint','用「示例自检」检查关卡和商品。文字不清时仍会匹配图标。'))
     if not context['auto']:
         add(('warn','自动读屏已关闭。打开自动识别，或使用实战读屏快捷键。'))
     if not context['highlight']:

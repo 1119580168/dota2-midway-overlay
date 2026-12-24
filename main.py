@@ -23,6 +23,7 @@ from obs_source import BrowserOutput
 from overlay_ui import OverlayView, RANKED, TABS, BG, PANEL, EDGE, TEXT, GOLD
 from onboarding import Guide, STEAM_OPTION, first_launch, window_icon
 from roundocr import RoundOcr, RoundReading, STAGES, hud_phase
+from shopocr import NameReadError, shop_mode
 from screen import Matcher, OverlayHotkeys, Recognition, valid_profile, dpi_aware, foreground_dota_rect, grab_player_view
 
 ROOT = Path(__file__).resolve().parent
@@ -107,6 +108,7 @@ class Overlay:
         self.profile=profile if valid_profile(profile,3) or valid_profile(profile,4) else None
         self.ocr_regions=clean_regions(settings.get('ocr_regions'))
         self.ocr_enabled=bool(settings.get('ocr_enabled',True))
+        self.shop_ocr_mode=shop_mode(settings.get('shop_ocr_mode'))
         language=settings.get('ocr_language','auto')
         self.ocr_language=language if language in ('auto','zh','en') else 'auto'
         self.ocr_note=''
@@ -581,6 +583,7 @@ class Overlay:
     def configure_scanner(self,st,auto,highlight):
         new=dict(self.settings,profile=st['profile'],slots=st['slots'],ocr_regions=st['regions'],
                  ocr_enabled=st['enabled'],ocr_language=st['language'],
+                 shop_ocr_mode=shop_mode(st.get('shop_mode')),
                  auto_scan=auto,highlight_shop=highlight)
         write_settings(new)
         self.settings.update(new)
@@ -588,6 +591,7 @@ class Overlay:
         self.slots.set(st['slots'])
         self.ocr_regions=st['regions']
         self.ocr_enabled=st['enabled']
+        self.shop_ocr_mode=new['shop_ocr_mode']
         self.ocr_language=st['language']
         self.auto_scan.set(auto)
         self.view.highlight_shop.set(highlight)
@@ -621,13 +625,15 @@ class Overlay:
         profile=self.profile
         slots=self.slots.get()
         enabled,language,regions=self.ocr_enabled,self.ocr_language,self.ocr_regions
+        mode=self.shop_ocr_mode
         blocked=None
         if self.root.state()=='normal':
             rx=self.root.winfo_rootx()-rect[0]
             ry=self.root.winfo_rooty()-rect[1]
             blocked=(rx,ry,rx+self.root.winfo_width(),ry+self.root.winfo_height())
         hero=self.data['heroes'][key]
-        candidates=hero['normal']+hero['antique']+self.model.intermediate(hero)
+        # Only a tie-breaker for visually identical IDs, never a visibility filter.
+        forecast=hero['normal']+hero['antique']+self.model.intermediate(hero)
         pool=frozenset(hero['relic']+hero['flex'])
         phase_icons=self.view.auto_backstage.get() and self.auto_scan.get()
         wanted=frozenset(self.view.route_targets()) if self.view.highlight_shop.get() else ()
@@ -643,11 +649,11 @@ class Overlay:
                 self.relic_matcher=RelicMatcher(ROOT/'assets',self.relics)
             relics=self.relic_matcher.scan(picture,pool,blocked)
             reading=RoundReading(None,'unknown')
-            if enabled:
+            if enabled or mode!='icon':
                 try:
                     if self.ocr is None and not self.ocr_unavailable:
                         self.ocr=RoundOcr(ROOT/'round-ocr.ps1',language)
-                    if self.ocr:
+                    if enabled and self.ocr:
                         reading=self.ocr.read_round(picture,regions)
                 except OCR_ERRORS as exc:
                     self.reset_ocr()
@@ -659,7 +665,14 @@ class Overlay:
             # but only an actual OCR reading should update the completed round.
             phase=hud_phase(picture) if phase_icons and reading.phase=='unknown' else reading.phase
             display=reading if phase==reading.phase else RoundReading(None,phase)
-            detected=scan_shop(self.matcher,picture,profile,slots,candidates,blocked,wanted,display,manual)
+            args=(self.matcher,picture,profile,slots,forecast,blocked,wanted,display,manual)
+            try:
+                detected=scan_shop(*args,engine=self.ocr,shop_mode=mode,regions=regions)
+            except NameReadError as exc:
+                self.reset_ocr()
+                self.ocr_unavailable=True
+                self.ocr_note=ocr_failure(exc)
+                detected=scan_shop(*args)
             if foreground_dota_rect()!=rect:
                 return Recognition(None,'Dota 窗口已切换'), RoundReading(None,'unknown'), None, 'unknown'
             return detected, reading, relics, phase

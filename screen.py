@@ -5,12 +5,18 @@ import ctypes
 from ctypes import wintypes
 import os
 from shortcuts import OverlayHotkeys
+from shopocr import ShopNames, effective_mode, name_boxes, normalize, resolve
 
 import numpy as np
 from PIL import Image, ImageGrab
 
 # Icon centers measured across 960x540 and 1600x900 client captures.
 DEFAULT_PROFILE = [[x/960, 106/540, 38/960] for x in (253, 404, 555)]
+FOUR_PROFILE = [[x/960, 106/540, 38/960] for x in (176, 327, 479, 630)]
+
+
+def default_profile(slots):
+    return FOUR_PROFILE if slots==4 else DEFAULT_PROFILE
 
 
 @dataclass(frozen=True)
@@ -19,6 +25,7 @@ class ShopIcon:
     slot: int
     box: tuple[int,int,int,int]  # Client pixels, never compressed after a partial scan.
     kind: str = 'offer'
+    method: str = '图标'
 
 
 @dataclass(frozen=True)
@@ -39,6 +46,9 @@ class SlotCheck:
     runner: str = ''
     error: float = 0.
     gap: float = 0.
+    chosen: str = ''
+    method: str = ''
+    raw_name: str = ''
 
 
 def valid_profile(profile, count):
@@ -64,6 +74,11 @@ def thumbnail(im):
 class Matcher:
     def __init__(self, icon_dir, item_ids, catalogue=None):
         self.catalogue=catalogue
+        # The shop forecast is not an authoritative list of visible offers.
+        # Include route parts and limited items, but never use souvenir labels.
+        self.shop_ids=(frozenset(catalogue['items']).difference(catalogue.get('relicDetails',()))
+                       if catalogue else frozenset())
+        self.names=ShopNames({key:catalogue['items'][key] for key in self.shop_ids}) if catalogue else None
         self.templates = {}
         for item in item_ids:
             path = Path(icon_dir)/(item+'.png')
@@ -75,6 +90,24 @@ class Matcher:
                 bg.alpha_composite(asset)
                 self.templates[item] = thumbnail(bg)
         self._candidate_cache = {}
+        # Only identical names AND identical artwork can be collapsed by
+        # context (e.g. shop and event versions of Tranquil Boots). Dagon
+        # upgrades have different icons and must still compete with each other.
+        aliases={}
+        for key in self.shop_ids.intersection(self.templates):
+            name=normalize(catalogue['items'][key]['name'])
+            aliases.setdefault((name,self.templates[key].tobytes()),set()).add(key)
+        self.aliases=[group for group in aliases.values() if len(group)>1]
+
+    def offer_ids(self, forecast):
+        if not self.catalogue:
+            return set(forecast)
+        allowed=set(self.shop_ids)
+        for group in self.aliases:
+            preferred=group.intersection(forecast)
+            if len(preferred)==1:
+                allowed.difference_update(group-preferred)
+        return allowed
 
     def _inputs(self, candidates):
         keys = tuple(sorted(set(candidates) & self.templates.keys()))
@@ -124,6 +157,8 @@ class Matcher:
                 if error>.113**2:
                     continue
                 scores=np.sqrt(np.mean((atlas-patch)**2,axis=(1,2,3)))
+                if len(scores)<2:
+                    continue
                 first,second=np.argsort(scores)[:2]
                 if keys[first]!=key or scores[second]-scores[first]<.025:
                     continue
@@ -135,10 +170,14 @@ class Matcher:
         return sorted(found,key=lambda hit:hit.box[1])
 
     def scan(self, image, profile, candidates, max_error=.120, min_gap=.023, *, partial=False,
-             blocked=None, wanted=(), checks=None):
+             blocked=None, wanted=(), checks=None, engine=None, mode='auto', name_region=None):
+        mode=effective_mode(mode,image.height)
+        engine=engine if self.names and mode!='icon' else None
+        candidates=self.offer_ids(candidates)
         keys, db = self._inputs(candidates)
-        if db is None or len(db) < 2:
-            return Recognition(None,'此英雄缺少可用图标')
+        use_icons=len(keys)>=2
+        if not use_icons and not engine:
+            return Recognition(None,'缺少可用的装备图标')
         width, height = image.size
         if profile is None:
             if abs(width/height-16/9) > .065:
@@ -146,6 +185,7 @@ class Matcher:
             profile = DEFAULT_PROFILE
         if not valid_profile(profile,len(profile)):
             return Recognition(None,'商品位置无效，请重新校准')
+        titles=name_boxes(image.size,profile,name_region) if engine else None
         results = []
         icons=[]
         occluded = 0
@@ -164,49 +204,67 @@ class Matcher:
                     occluded += 1
                     continue
             # Allow small center and size changes introduced by UI scaling.
-            patches = []
-            for size in (.94,1,1.06):
-                half = w*size/2
-                vertical = w*size*.34
-                for dx,dy in ((0,0),(-.065,0),(.065,0),(-.13,0),(.13,0),(0,-.09),(0,.09)):
-                    px,py = x+dx*w,y+dy*w
-                    crop = image.crop((round(px-half),round(py-vertical),round(px+half),round(py+vertical)))
-                    patches.append(thumbnail(crop))
-            scores = np.full(len(keys), np.inf, dtype=np.float32)
-            for patch in patches:
-                error = np.sqrt(np.mean((db-patch) ** 2,axis=(1,2,3)))
-                scores = np.minimum(scores,error)
-            first, second = np.argsort(scores)[:2]
-            best, runner = float(scores[first]), float(scores[second])
+            first=second=''
+            best=gap=0.
+            reason='缺少图标'
+            if use_icons:
+                scores=np.full(len(keys),np.inf,dtype=np.float32)
+                for size in (.94,1,1.06):
+                    half=w*size/2
+                    vertical=w*size*.34
+                    for dx,dy in ((0,0),(-.065,0),(.065,0),(-.13,0),(.13,0),(0,-.09),(0,.09)):
+                        px,py=x+dx*w,y+dy*w
+                        crop=image.crop((round(px-half),round(py-vertical),round(px+half),round(py+vertical)))
+                        error=np.sqrt(np.mean((db-thumbnail(crop))**2,axis=(1,2,3)))
+                        scores=np.minimum(scores,error)
+                a,b=np.argsort(scores)[:2]
+                best,gap=float(scores[a]),float(scores[b]-scores[a])
+                first,second=keys[a],keys[b]
+                reason='误差大' if best>max_error else '相近' if gap<min_gap else ''
+            text,hits='',set()
+            if engine:
+                text,hits=self.names.read(engine,image,titles[slot],candidates,blocked)
+                # A single glyph on a non-shop frame is too easy to misread.
+                if len(normalize(text))<2 and (reason or first not in hits):
+                    hits=set()
+            choice,method,refusal=resolve(first if not reason else '',hits,mode)
             if checks is not None:
-                reason = '误差大' if best > max_error else '相近' if runner-best < min_gap else '通过'
-                checks.append(SlotCheck(slot,box,reason,keys[first],keys[second],best,runner-best))
-            if best > max_error or runner-best < min_gap:
-                if partial:
-                    continue
-                return Recognition(None, '商店未打开或图标不清晰，请用截图校准')
-            results.append(keys[first])
-            icons.append(ShopIcon(keys[first],slot,box))
+                checks.append(SlotCheck(slot,box,refusal or ('通过' if choice else reason),
+                                        first,second,best,gap,choice,method,text))
+            if choice:
+                results.append(choice)
+                icons.append(ShopIcon(choice,slot,box,method=method))
         total = len(profile)
         if results and (len(results)==total or partial) and wanted and self.catalogue:
             wanted=set(wanted)
+            def add_rows(slot,kind,cx,cy,unit,pool):
+                expected=pool & wanted
+                if not expected:
+                    return
+                rows=self._small_icons(image,slot,kind,cx,cy,unit,expected,blocked)
+                icons.extend(rows)
+                if not engine or (kind!='limited' and expected.issubset({i.item for i in rows})):
+                    return
+                known=[(i.box[1]+i.box[3])/2 for i in rows]
+                for item,box in self.names.component_rows(engine,image,cx,cy,unit,kind,pool,blocked,known):
+                    if item in expected:
+                        icons.append(ShopIcon(item,slot,box,kind,'名称补认'))
             for offer in tuple(icons):
                 rx,ry,rw=profile[offer.slot]
                 unit=rw*width/38
                 recipes=self.catalogue['items'][offer.item].get('recipes',())
                 parts={key for recipe in recipes for key in recipe['parts']}
-                icons.extend(self._small_icons(image,offer.slot,'part',rx*width-47.5*unit,
-                                               ry*height,unit,parts & wanted,blocked))
+                add_rows(offer.slot,'part',rx*width-47.5*unit,ry*height,unit,parts)
             rx,ry,rw=profile[-1]
             unit=rw*width/38
-            specials=wanted.intersection(self.catalogue['limited'])
-            icons.extend(self._small_icons(image,total,'limited',rx*width+108*unit,
-                                           ry*height,unit,specials,blocked))
+            add_rows(total,'limited',rx*width+108*unit,ry*height,unit,set(self.catalogue['limited']))
+        rescued=sum(i.method.startswith('名称') for i in icons)
+        note=f' · 名称补认 {rescued} 件' if rescued else ''
         if len(results)==total:
-            return Recognition(tuple(results),f'画面确认 {total} 个装备栏',False,tuple(icons),image.size)
-        reason = f' · {occluded} 栏被悬浮窗遮挡' if occluded else ' · 有图标未确认'
+            return Recognition(tuple(results),f'画面确认 {total} 个装备栏'+note,False,tuple(icons),image.size)
+        reason = f' · {occluded} 栏被悬浮窗遮挡' if occluded else ' · 有商品未确认'
         if results and partial:
-            return Recognition(tuple(results),f'画面确认 {len(results)}/{total} 栏'+reason,True,tuple(icons),image.size)
+            return Recognition(tuple(results),f'画面确认 {len(results)}/{total} 栏'+reason+note,True,tuple(icons),image.size)
         return Recognition(None,'当前商店未完整识别'+reason)
 
 

@@ -162,7 +162,7 @@ def header_crops(image, regions=None):
 
 
 class RoundOcr:
-    """Persistent Windows OCR helper. Inputs contain only two cropped HUD rows."""
+    """Persistent local Windows OCR helper for cropped HUD titles and shop names."""
     def __init__(self, helper: Path, language='auto'):
         self.language=language if language in ('auto','zh','en') else 'auto'
         self.process = subprocess.Popen(

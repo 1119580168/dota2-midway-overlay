@@ -6,12 +6,14 @@ from PIL import Image, ImageTk
 
 from diagnostics import (LANGUAGES, sample_picture, SAMPLE_TARGETS, Replay, clean_regions, inspect_frame,
                          live_context, load_picture, position, profile_issue, public_report)
+from diagnostics import NAME_SAMPLE_BOX, NAME_SAMPLE_ITEMS, name_sample_picture
+from shopocr import MODES, effective_mode, name_boxes, valid_name_region, shop_mode
 from display_layout import at_point
 from overlay_ui import (BG, PANEL, RAISED, EDGE, ACCENT, TEXT, MUTED, GOLD, MINT, CORAL, FONT)
 from quickcheck import inspect_display, quick_checks
 from shortcuts import GLOBAL, local_action
 from roundocr import DEFAULT_REGIONS
-from screen import DEFAULT_PROFILE, foreground_dota_rect, grab_player_view
+from screen import default_profile, foreground_dota_rect, grab_player_view
 from shop_highlight import ShopHighlights
 
 
@@ -52,6 +54,8 @@ class DiagnosisWindow:
         self.hero=tk.StringVar(value=app.hero.get())
         self.slots=tk.IntVar(value=app.slots.get())
         self.enabled=tk.BooleanVar(value=app.ocr_enabled)
+        mode=shop_mode(getattr(app,'shop_ocr_mode',None))
+        self.name_mode=tk.StringVar(value=next(k for k,v in MODES.items() if v==mode))
         self.auto=tk.BooleanVar(value=app.auto_scan.get())
         self.highlight=tk.BooleanVar(value=app.view.highlight_shop.get())
         self.lang=tk.StringVar(value=next(k for k,v in LANGUAGES.items() if v==app.ocr_language))
@@ -113,11 +117,12 @@ class DiagnosisWindow:
         self.button('自定义按键',self.app.edit_shortcuts,970,15,124)
         self.button('截取游戏 · 3 秒',self.countdown,24,63,153,True)
         self.button('导入截图',self.open_file,187,63,107)
-        self.button('示例自检',self.sample,304,63,108)
-        self.button('重新识别',self.run,422,63,107)
-        self.button('测试高亮框',self.test_overlay,539,63,133)
+        self.button('示例自检',self.sample,304,63,99)
+        self.button('品名自检',self.name_sample,413,63,99)
+        self.button('重新识别',self.run,522,63,99)
+        self.button('测试高亮框',self.test_overlay,631,63,115)
         self.button('复制排查报告',self.copy,938,63,156)
-        self.source_label=self.label('未选择画面',686,66,243,27,MUTED,13)
+        self.source_label=self.label('未选择画面',755,66,179,27,MUTED,13)
         self.canvas=self.place(tk.Canvas(self.win,bg='#090b12',borderwidth=0,highlightthickness=0),24,115,662,372)
         self.canvas.bind('<ButtonPress-1>',self.press)
         self.canvas.bind('<B1-Motion>',self.drag)
@@ -144,9 +149,15 @@ class DiagnosisWindow:
             c=tk.Checkbutton(self.win,text=text,variable=var,command=self.changed,anchor='w',font=(FONT,-p(14)),
                        bg=BG,fg=TEXT,activeforeground=TEXT,activebackground=BG,selectcolor=RAISED,highlightthickness=0)
             self.place(c,x,186,width,32)
+        self.label('商品识别',707,224,80)
+        self.mode_box=ttk.Combobox(self.win,textvariable=self.name_mode,values=list(MODES),
+                                   state='readonly',font=(FONT,-p(14)))
+        self.place(self.mode_box,789,223,170,32)
+        self.mode_box.bind('<<ComboboxSelected>>',self.changed)
+        self.button('框选品名',lambda:self.begin('item'),970,222,124)
         self.detail=self.place(tk.Text(self.win,bg=PANEL,fg=TEXT,wrap='char',bd=0,highlightthickness=0,
-                 padx=p(14),pady=p(10),cursor='arrow',font=(FONT,-p(14)),spacing2=p(2),spacing3=p(3)),707,228,371,450)
-        scroll=self.place(ttk.Scrollbar(self.win,command=self.detail.yview),1078,228,16,450)
+                 padx=p(14),pady=p(10),cursor='arrow',font=(FONT,-p(14)),spacing2=p(2),spacing3=p(3)),707,266,371,412)
+        scroll=self.place(ttk.Scrollbar(self.win,command=self.detail.yview),1078,266,16,412)
         self.detail.configure(yscrollcommand=scroll.set)
         for name,fg in [('ok',MINT),('warn',GOLD),('hint',MUTED),('title',ACCENT)]:
             self.detail.tag_configure(name,foreground=fg)
@@ -192,7 +203,7 @@ class DiagnosisWindow:
 
     def settings(self):
         return dict(slots=self.slots.get(),profile=self.profile,language=LANGUAGES[self.lang.get()],
-                    enabled=self.enabled.get(),regions=dict(self.regions))
+                    enabled=self.enabled.get(),regions=dict(self.regions),shop_mode=MODES[self.name_mode.get()])
 
     def detail_view(self):
         t=self.detail
@@ -216,13 +227,26 @@ class DiagnosisWindow:
         if rec:
             seen=len(rec.result.items or ())
             names='、'.join(self.app.data['items'][i]['name'] for i in rec.relics)
-            say('纪念品栏　'+(names or '未认出完整图标，请检查右下角是否被遮挡。'),'ok' if names else 'hint')
-            say(f'商品匹配　{seen} / {self.test_settings["slots"]} 栏　·　{rec.candidates} 个候选','ok' if seen else 'warn')
+            if self.source!='品名示例' and self.test_hero:
+                say('纪念品栏　'+(names or '未认出完整图标，请检查右下角是否被遮挡。'),'ok' if names else 'hint')
+            say(f'商品匹配　{seen} / {self.test_settings["slots"]} 栏　·　装备表 {rec.candidates} 件','ok' if seen else 'warn')
+            if rec.outside:
+                labels='、'.join(self.app.data['items'][k]['name'] for k in rec.outside)
+                say('预测池外已确认　'+labels+'。识别结果不改变英雄的预测池。','ok')
+            mode=effective_mode(rec.shop_mode,self.image.height)
+            if rec.shop_mode=='auto':
+                say(f'自动　{self.image.height}p · '+('名称优先' if mode=='name' else '图文互校'),'hint')
+            elif mode=='hybrid':
+                say('图文互校　名称可补认。图文冲突时跳过该栏。','hint')
+            elif mode=='name':
+                say('名称优先　优先采信完整且唯一的品名。','hint')
+            else:
+                say('仅图标　已关闭商品名 OCR。','hint')
             if rec.matches:
                 for i,star in rec.matches:
                     label=self.app.data['items'][i.item]['name']
                     where={'offer':'商品','part':'配件','limited':'特惠'}[i.kind]
-                    say(f'{"金框" if star else "绿框"}　{where} · {label}','ok' if not star else 'warn')
+                    say(f'{"金框" if star else "绿框"}　{where} · {label}　{i.method}','ok' if not star else 'warn')
             elif seen:
                 say('商品已识别，未命中待购的星标路线。','warn')
             if not self.highlight.get():
@@ -231,23 +255,35 @@ class DiagnosisWindow:
                 say('自动识别已关闭。可在游戏中使用读屏快捷键。','warn')
             if self.source=='示例':
                 say('示例固定为莉娜，模拟关注散华与黑皇杖。','hint')
+            elif self.source=='品名示例':
+                say('鼠标挡住第一栏的图标。切换「仅图标」对比结果，再切回「自动」。','hint')
             elif self.test_hero!=c['hero']:
                 say('仅预览所选英雄。请回主面板确认英雄、星标和配方。','warn')
             stage=rec.reading.stage or '未确认'
             phase={'backstage':'后台','combat':'战斗','unknown':'未识别'}[rec.reading.phase]
-            say('关卡 OCR　'+(phase if self.test_settings['enabled'] else '已关闭')+'　'+rec.recognizer,'title')
-            if rec.recognizer:
+            if self.source=='品名示例':
+                say('仅测试商品名　'+rec.recognizer,'title')
+            else:
+                say('关卡 OCR　'+(phase if self.test_settings['enabled'] else '已关闭')+'　'+rec.recognizer,'title')
+            if rec.recognizer and self.test_settings['enabled']:
                 say('标题　'+self.raw('title')+'　·　已完成 '+stage)
                 say('下一关　'+self.raw('next'))
             for note in rec.warnings:
                 say(note,'warn')
+            if self.source=='品名示例':
+                say('检查方法　·　图标误差上限 0.120','title')
+                say('下表先看「品名 OCR」，再看「最终商品」。图标候选超过误差上限时，名字相同也可能无法单靠图标确认。')
+                say('中文样例读不出时，把「OCR 语言」改为中文。自己的游戏画面有偏移时，先校准商品，再框选第一栏的完整品名。','hint')
+                t.configure(state='disabled')
+                t.yview_moveto(0)
+                return
         else:
             say('先选一张商店画面','title')
-            say('示例自检可独立验证 OCR、商品和配件。')
+            say('点「品名自检」测试鼠标遮挡。点「示例自检」检查关卡、商品和配件。')
             say('打开后台商店，移开提示框，使用游戏抓取快捷键或导入完整截图。')
             say('点「快速检查」核对显示模式、游戏版本和 GSI。','title')
             if self.display['mode'][0]!='warn':say(self.display['mode'][1],self.display['mode'][0])
-            say('文字只用于判断关卡。商品通过图标匹配，只有星标的成品和仍缺的配件会高亮。','hint')
+            say('白框是图标，绿虚线是品名。品名框偏移时，框选第一栏上方的完整商品名，其余栏同步调整。','hint')
         say('实战状态　·　打开诊断时','title')
         say('GSI　'+c['gsi'])
         say(c['souvenirs'])
@@ -267,9 +303,12 @@ class DiagnosisWindow:
         self.image=image
         self.source=source
         self.quick=False
+        preview=source in ('示例','品名示例')
         for cb,var,sample in self.sample_fields:
-            cb.configure(textvariable=sample if source=='示例' else var,
-                         state='disabled' if source=='示例' else 'readonly')
+            if var is self.hero:
+                sample.set('狙击手' if source=='品名示例' else '莉娜')
+            cb.configure(textvariable=sample if preview else var,
+                         state='disabled' if preview else 'readonly')
         self.blocked=blocked
         self.source_label.configure(text=f'{source}　{image.width} × {image.height}')
         self.changed()
@@ -279,6 +318,12 @@ class DiagnosisWindow:
             self.load(sample_picture(),'示例')
         except (OSError,ValueError):
             self.status('缺少示例，请重新下载完整安装包。',CORAL)
+
+    def name_sample(self):
+        try:
+            self.load(name_sample_picture(),'品名示例')
+        except (OSError,ValueError):
+            self.status('缺少品名示例，请重新下载完整安装包。',CORAL)
 
     def open_file(self):
         name=filedialog.askopenfilename(parent=self.win,title='选择完整的游戏画面',
@@ -356,6 +401,10 @@ class DiagnosisWindow:
             hero='lina'
             settings.update(slots=3,profile=None,regions={})
             targets=SAMPLE_TARGETS
+        elif self.source=='品名示例':
+            hero='sniper'
+            settings.update(slots=3,profile=None,regions={},enabled=False)
+            targets={NAME_SAMPLE_ITEMS[0]:(NAME_SAMPLE_ITEMS[0],)}
         elif hero and hero==self.app.current_hero():
             targets=self.app.view.route_targets()
         else:
@@ -395,6 +444,14 @@ class DiagnosisWindow:
                 ocr=('已关闭' if not settings['enabled'] else
                      '通过，已完成 1-1' if rec.reading.phase=='backstage' and rec.reading.stage=='1-1' else '待排查')
                 self.status(f'示例自检　{shop}　·　关卡 OCR {ocr}。示例使用默认三栏和示例星标。',MINT if good and ocr!='待排查' else GOLD)
+            elif self.source=='品名示例':
+                good=rec.result.items==NAME_SAMPLE_ITEMS and rec.checks[0].method=='名称补认'
+                if settings['shop_mode']=='icon':
+                    self.status('仅图标　第一栏被鼠标挡住。切换「自动」测试品名补认。',GOLD)
+                elif good:
+                    self.status('品名自检通过　基恩镜片、慧光、水晶剑。第一栏已通过名称补认。',MINT)
+                else:
+                    self.status('预期为基恩镜片、慧光、水晶剑。检查中文 OCR 语言和下方各栏的结果。',GOLD)
             elif rec.warnings and not count:
                 self.status(rec.warnings[0],GOLD)
             else:
@@ -415,13 +472,25 @@ class DiagnosisWindow:
             self.rows.create_text(p(331),p(61),text='这里会显示每一栏的识别结果和匹配误差。',font=(FONT,-p(15)),fill=MUTED)
             return
         w,h=self.image.size
-        ratio=min(p(662)/w,p(372)/h)
+        preview=self.source=='品名示例'
+        l,t,r,b=NAME_SAMPLE_BOX if preview else (0,0,w,h)
+        ratio=min(p(662)/(r-l),p(372)/(b-t))
         dw,dh=round(w*ratio),round(h*ratio)
-        self.viewbox=((p(662)-dw)//2,(p(372)-dh)//2,dw,dh)
-        x,y,_,_=self.viewbox
-        resized=self.image.resize((dw,dh),Image.Resampling.BILINEAR)
+        vw,vh=round((r-l)*ratio),round((b-t)*ratio)
+        ox,oy=(p(662)-vw)//2,(p(372)-vh)//2
+        x,y=ox-round(l*ratio),oy-round(t*ratio)
+        self.viewbox=(x,y,dw,dh)
+        picture=self.image.crop((l,t,r,b)) if preview else self.image
+        resized=picture.resize((vw,vh),Image.Resampling.BILINEAR)
         self.photo=ImageTk.PhotoImage(resized,master=self.win)
-        c.create_image(x,y,anchor='nw',image=self.photo)
+        c.create_image(ox,oy,anchor='nw',image=self.photo)
+        if preview:
+            c.create_text(p(331),p(60),text='品名自检　·　鼠标遮挡图标',fill=TEXT,font=(FONT,-p(19),'bold'))
+            hint='第一栏需要读出「基恩镜片」　·　绿虚线为取字区域'
+            if self.settings()['shop_mode']=='icon':
+                hint='当前为「仅图标」　·　第一栏会因图标误差过大而跳过'
+            c.create_text(p(331),p(309),text=hint,
+                          fill=MUTED,font=(FONT,-p(14)))
         def draw(box,colour,kind='',dash=None):
             a,b,r,t=box
             x1,y1=x+a*dw,y+b*dh
@@ -429,18 +498,25 @@ class DiagnosisWindow:
             if kind:
                 c.create_text(x1-4,y1,anchor='ne',text=kind,fill=colour,font=(FONT,-p(13),'bold'))
         settings=self.settings() if self.tool or (not self.out and not self.pending) else self.test_settings
-        for key,box in DEFAULT_REGIONS.items():
-            draw(settings['regions'].get(key,box),ACCENT,dash=(3,2))
+        if not preview:
+            for key,box in DEFAULT_REGIONS.items():
+                draw(settings['regions'].get(key,box),ACCENT,dash=(3,2))
         profile=self.points if self.tool=='icons' else settings['profile']
-        if profile is None and settings['slots']==3 and self.tool!='icons':
-            profile=DEFAULT_PROFILE
+        if profile is None and self.tool!='icons':
+            profile=default_profile(settings['slots'])
         if profile:
             for i,(rx,ry,rw) in enumerate(profile):
                 dy=rw*w/h*.34
                 draw((rx-rw/2,ry-dy,rx+rw/2,ry+dy),TEXT,str(i+1))
-        def cell(x,y,t,color=MUTED,size=13):
-            self.rows.create_text(p(x),p(y),text=t,fill=color,font=(FONT,-p(size)),anchor='w')
-        for column,t in [(12,'栏位'),(77,'最像的商品'),(280,'误差 ≤ 0.120'),(420,'差距 ≥ 0.023'),(571,'结果')]:
+            if self.tool!='icons' and settings['shop_mode']!='icon':
+                region=settings['regions'].get('item')
+                if not valid_name_region(region,profile):
+                    region=None
+                for a,b,r,t in name_boxes((w,h),profile,region):
+                    draw((a/w,b/h,r/w,t/h),MINT,dash=(3,2))
+        def cell(x,y,t,color=MUTED):
+            self.rows.create_text(p(x),p(y),text=t,fill=color,font=(FONT,-p(13)),anchor='w')
+        for column,t in [(10,'栏'),(47,'图标候选'),(173,'品名 OCR'),(306,'最终商品'),(436,'误差 / 差距'),(560,'判定依据')]:
             cell(column,16,t)
         if not self.out:
             return
@@ -448,10 +524,14 @@ class DiagnosisWindow:
             yy=42+22*ck.slot
             col=MINT if ck.status=='通过' else CORAL
             label=self.app.data['items'].get(ck.best,{}).get('name','—')
-            cell(17,yy,str(ck.slot+1));cell(78,yy,label[:13],TEXT)
-            cell(283,yy,f'{ck.error:.3f}' if ck.best else '—')
-            cell(423,yy,f'{ck.gap:.3f}' if ck.best else '—')
-            cell(572,yy,ck.status,col)
+            chosen=self.app.data['items'].get(ck.chosen,{}).get('name','—')
+            cell(12,yy,str(ck.slot+1))
+            cell(47,yy,label[:9],TEXT)
+            raw=ck.raw_name.replace(' ','')
+            cell(173,yy,(raw if len(raw)<=9 else raw[:8]+'…') or '—',TEXT)
+            cell(306,yy,chosen[:9],col)
+            cell(436,yy,f'{ck.error:.3f} / {ck.gap:.3f}' if ck.best else '—')
+            cell(560,yy,ck.method or ck.status,col)
             left,top,right,bottom=ck.box
             if ck.status!='通过':
                 draw((left/w,top/h,right/w,bottom/h),CORAL)
@@ -462,9 +542,16 @@ class DiagnosisWindow:
             draw(((l-3)/w,(t-3)/h,(r+3)/w,(b+3)/h),GOLD if direct else MINT)
 
     def begin(self,tool):
-        if self.image is None or self.source=='示例':
+        if self.image is None or self.source in ('示例','品名示例'):
             self.status('请用自己的完整商店截图校准。示例使用固定位置，不会覆盖你的设置。',GOLD)
             return
+        if tool=='item':
+            if self.settings()['shop_mode']=='icon':
+                self.status('请先选择「自动」「图文互校」或「名称优先」。',GOLD)
+                return
+            if profile_issue(self.profile,self.slots.get()):
+                self.status('请先校准所有常规商品图标，再框选品名。',GOLD)
+                return
         self.invalidate()
         self.tool=tool
         self.origin=None
@@ -476,6 +563,8 @@ class DiagnosisWindow:
     def instruct(self):
         if self.tool=='icons':
             self.status(f'从左往右框选第 {len(self.points)+1} / {self.slots.get()} 个商品图标，或点中心使用默认宽度。Esc 取消。',GOLD)
+        elif self.tool=='item':
+            self.status('拖框选中第一栏图标上方的完整品名，左右留出长品名的空间。其他栏同步移动。Esc 取消。',GOLD)
         else:
             self.status('请拖框选中顶部的'+('「后台」标题' if self.tool=='title' else '「接下来」文字行')+'，松开即可试读。Esc 取消。',GOLD)
 
@@ -517,7 +606,7 @@ class DiagnosisWindow:
         w,h=self.image.size
         coords=((a-x)*w/dw,(b-y)*h/dh,(e.x-x)*w/dw,(e.y-y)*h/dh)
         try:
-            point=position(coords,w,h,icon=self.tool=='icons')
+            point=position(coords,w,h,icon=self.tool=='icons',item=self.tool=='item')
             if self.tool=='icons':
                 if self.points and point[0]<=self.points[-1][0]+self.points[-1][2]/2:
                     raise ValueError('请从左往右校准，重复选点可撤销。')
@@ -527,7 +616,10 @@ class DiagnosisWindow:
                     self.paint()
                     return
                 self.profile=list(self.points)
+                self.regions.pop('item',None)
             else:
+                if self.tool=='item' and not valid_name_region(point,self.profile or default_profile(self.slots.get())):
+                    raise ValueError('请只框选第一栏图标正上方的品名，避免包含图标、价格和相邻栏。')
                 self.regions[self.tool]=point
         except ValueError as exc:
             self.status(str(exc),GOLD)

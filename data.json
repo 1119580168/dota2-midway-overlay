@@ -1,7 +1,7 @@
 {
-  "client": 7049,
-  "build": 27616023,
-  "affixClient": 7049,
+  "client": 7052,
+  "build": 27633763,
+  "affixClient": 7052,
   "heroes": {
     "arc_warden": {
       "name": "天穹守望者",
@@ -2251,7 +2251,8 @@
           "scroll": 550,
           "recipe": "item_recipe_mjollnir"
         }
-      ]
+      ],
+      "nameEn": "Mjollnir"
     },
     "item_butterfly": {
       "name": "蝴蝶",
@@ -2267,7 +2268,8 @@
           "scroll": 0,
           "recipe": "item_recipe_butterfly"
         }
-      ]
+      ],
+      "nameEn": "Butterfly"
     },
     "item_hurricane_pike": {
       "name": "飓风长戟",
@@ -2282,7 +2284,8 @@
           "scroll": 350,
           "recipe": "item_recipe_hurricane_pike"
         }
-      ]
+      ],
+      "nameEn": "Hurricane Pike"
     },
     "item_hydras_breath": {
       "name": "怪蛇之息",
@@ -2298,7 +2301,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_hydras_breath"
         }
-      ]
+      ],
+      "nameEn": "Hydra's Breath"
     },
     "item_satanic": {
       "name": "撒旦之邪力",
@@ -2314,7 +2318,8 @@
           "scroll": 0,
           "recipe": "item_recipe_satanic"
         }
-      ]
+      ],
+      "nameEn": "Satanic"
     },
     "item_wind_waker": {
       "name": "风之杖",
@@ -2329,7 +2334,8 @@
           "scroll": 1400,
           "recipe": "item_recipe_wind_waker"
         }
-      ]
+      ],
+      "nameEn": "Wind Waker"
     },
     "item_gungir": {
       "name": "缚灵索",
@@ -2345,7 +2351,8 @@
           "scroll": 300,
           "recipe": "item_recipe_gungir"
         }
-      ]
+      ],
+      "nameEn": "Gleipnir"
     },
     "item_ultimate_scepter": {
       "name": "阿哈利姆神杖",
@@ -2362,7 +2369,8 @@
           "scroll": 0,
           "recipe": "item_recipe_ultimate_scepter"
         }
-      ]
+      ],
+      "nameEn": "Aghanim's Scepter"
     },
     "item_black_king_bar": {
       "name": "黑皇杖",
@@ -2377,12 +2385,14 @@
           "scroll": 1450,
           "recipe": "item_recipe_black_king_bar"
         }
-      ]
+      ],
+      "nameEn": "Black King Bar"
     },
     "item_aghanims_shard": {
       "name": "阿哈利姆魔晶",
       "cost": 1400,
-      "texture": "aghanims_shard"
+      "texture": "aghanims_shard",
+      "nameEn": "Aghanim's Shard"
     },
     "item_caduceus": {
       "name": "双蛇杖",
@@ -2397,7 +2407,8 @@
           "scroll": 600,
           "recipe": "item_recipe_caduceus"
         }
-      ]
+      ],
+      "nameEn": "Caduceus"
     },
     "item_swift_blink": {
       "name": "迅疾闪光",
@@ -2412,7 +2423,8 @@
           "scroll": 1750,
           "recipe": "item_recipe_swift_blink"
         }
-      ]
+      ],
+      "nameEn": "Swift Blink"
     },
     "item_skadi": {
       "name": "斯嘉蒂之眼",
@@ -2428,7 +2440,8 @@
           "scroll": 0,
           "recipe": "item_recipe_skadi"
         }
-      ]
+      ],
+      "nameEn": "Eye of Skadi"
     },
     "item_manta": {
       "name": "幻影斧",
@@ -2443,7 +2456,8 @@
           "scroll": 1550,
           "recipe": "item_recipe_manta"
         }
-      ]
+      ],
+      "nameEn": "Manta Style"
     },
     "item_greater_crit": {
       "name": "代达罗斯之殇",
@@ -2458,7 +2472,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_greater_crit"
         }
-      ]
+      ],
+      "nameEn": "Daedalus"
     },
     "item_starforge": {
       "name": "锻星炉",
@@ -2473,7 +2488,8 @@
           "scroll": 450,
           "recipe": "item_recipe_starforge"
         }
-      ]
+      ],
+      "nameEn": "Starforge"
     },
     "item_treads_of_ermacor": {
       "name": "艾莫克之鞋",
@@ -2490,7 +2506,8 @@
           "scroll": 2000,
           "recipe": "item_recipe_treads_of_ermacor"
         }
-      ]
+      ],
+      "nameEn": "Treads of Ermacor"
     },
     "item_necronomicon_4": {
       "name": "冥灵书",
@@ -2506,7 +2523,8 @@
           "scroll": 1250,
           "recipe": "item_recipe_necronomicon_4"
         }
-      ]
+      ],
+      "nameEn": "Book of the Dead"
     },
     "item_dc_ballista": {
       "name": "弩炮",
@@ -2523,7 +2541,8 @@
           "scroll": 1800,
           "recipe": "item_recipe_dc_ballista"
         }
-      ]
+      ],
+      "nameEn": "Ballista"
     },
     "item_dc_timeless_relic": {
       "name": "永恒遗物",
@@ -2540,7 +2559,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_dc_timeless_relic"
         }
-      ]
+      ],
+      "nameEn": "Timeless Relic"
     },
     "item_dc_force_boots": {
       "name": "原力鞋",
@@ -2558,7 +2578,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_force_boots"
         }
-      ]
+      ],
+      "nameEn": "Force Boots"
     },
     "item_dc_princes_knife": {
       "name": "亲王短刀",
@@ -2575,7 +2596,8 @@
           "scroll": 750,
           "recipe": "item_recipe_dc_princes_knife"
         }
-      ]
+      ],
+      "nameEn": "Prince's Knife"
     },
     "item_dc_spell_prism": {
       "name": "法术棱镜",
@@ -2592,7 +2614,8 @@
           "scroll": 600,
           "recipe": "item_recipe_dc_spell_prism"
         }
-      ]
+      ],
+      "nameEn": "Spell Prism"
     },
     "item_dc_paladin_sword": {
       "name": "骑士剑",
@@ -2609,7 +2632,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_dc_paladin_sword"
         }
-      ]
+      ],
+      "nameEn": "Paladin Sword"
     },
     "item_dc_trident": {
       "name": "三叉戟",
@@ -2651,7 +2675,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_dc_trident"
         }
-      ]
+      ],
+      "nameEn": "Trident"
     },
     "item_dc_khanda": {
       "name": "绝刃",
@@ -2668,7 +2693,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_khanda"
         }
-      ]
+      ],
+      "nameEn": "Khanda"
     },
     "item_watchers_gaze": {
       "name": "守卫之眼",
@@ -2685,7 +2711,8 @@
           "scroll": 1500,
           "recipe": "item_recipe_watchers_gaze"
         }
-      ]
+      ],
+      "nameEn": "Watcher's Gaze"
     },
     "item_dc_apex": {
       "name": "极",
@@ -2718,7 +2745,8 @@
           "scroll": 3000,
           "recipe": "item_recipe_dc_apex"
         }
-      ]
+      ],
+      "nameEn": "Apex"
     },
     "item_dark_carnival_relic_gatling_core": {
       "name": "加特林核心",
@@ -2894,7 +2922,8 @@
           "scroll": 1250,
           "recipe": "item_recipe_shivas_guard"
         }
-      ]
+      ],
+      "nameEn": "Shiva's Guard"
     },
     "item_assault": {
       "name": "强袭胸甲",
@@ -2910,7 +2939,8 @@
           "scroll": 1300,
           "recipe": "item_recipe_assault"
         }
-      ]
+      ],
+      "nameEn": "Assault Cuirass"
     },
     "item_overwhelming_blink": {
       "name": "盛势闪光",
@@ -2925,7 +2955,8 @@
           "scroll": 1750,
           "recipe": "item_recipe_overwhelming_blink"
         }
-      ]
+      ],
+      "nameEn": "Overwhelming Blink"
     },
     "item_sange_and_yasha": {
       "name": "散夜对剑",
@@ -2940,7 +2971,8 @@
           "scroll": 0,
           "recipe": "item_recipe_sange_and_yasha"
         }
-      ]
+      ],
+      "nameEn": "Sange and Yasha"
     },
     "item_harpoon": {
       "name": "鱼叉",
@@ -2955,7 +2987,8 @@
           "scroll": 0,
           "recipe": "item_recipe_harpoon"
         }
-      ]
+      ],
+      "nameEn": "Harpoon"
     },
     "item_berserkers_sabatons": {
       "name": "莫尔迪基安的护足",
@@ -2970,7 +3003,8 @@
           "scroll": 2000,
           "recipe": "item_recipe_berserkers_sabatons"
         }
-      ]
+      ],
+      "nameEn": "Sabatons of Mordiggian"
     },
     "item_ristuls_devotion": {
       "name": "瑞斯图尔的奉献",
@@ -2986,7 +3020,8 @@
           "scroll": 0,
           "recipe": "item_recipe_ristuls_devotion"
         }
-      ]
+      ],
+      "nameEn": "Ristul's Devotion"
     },
     "item_dc_penta_edged_sword": {
       "name": "五锋长剑",
@@ -3004,7 +3039,8 @@
           "scroll": 1500,
           "recipe": "item_recipe_dc_penta_edged_sword"
         }
-      ]
+      ],
+      "nameEn": "Penta-Edged Sword"
     },
     "item_dc_havoc_hammer": {
       "name": "浩劫巨锤",
@@ -3022,7 +3058,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_havoc_hammer"
         }
-      ]
+      ],
+      "nameEn": "Havoc Hammer"
     },
     "item_dc_elven_tunic": {
       "name": "精灵外衣",
@@ -3040,7 +3077,8 @@
           "scroll": 500,
           "recipe": "item_recipe_dc_elven_tunic"
         }
-      ]
+      ],
+      "nameEn": "Elven Tunic"
     },
     "item_dc_giants_ring": {
       "name": "巨人之戒",
@@ -3058,7 +3096,8 @@
           "scroll": 1200,
           "recipe": "item_recipe_dc_giants_ring"
         }
-      ]
+      ],
+      "nameEn": "Giant's Ring"
     },
     "item_dc_minotaur_horn": {
       "name": "恶牛角",
@@ -3076,7 +3115,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_minotaur_horn"
         }
-      ]
+      ],
+      "nameEn": "Minotaur Horn"
     },
     "item_dc_vermillion_robe": {
       "name": "朱红长袍",
@@ -3093,7 +3133,8 @@
           "scroll": 1000,
           "recipe": "item_recipe_dc_vermillion_robe"
         }
-      ]
+      ],
+      "nameEn": "Vermillion Robe"
     },
     "item_dc_arcanists_armor": {
       "name": "秘术师铠甲",
@@ -3111,7 +3152,8 @@
           "scroll": 1500,
           "recipe": "item_recipe_dc_arcanists_armor"
         }
-      ]
+      ],
+      "nameEn": "Arcanist's Armor"
     },
     "item_dark_carnival_relic_oyo_malt_draught": {
       "name": "奥尤社麦芽生啤",
@@ -3236,7 +3278,8 @@
           "scroll": 1075,
           "recipe": "item_recipe_guardian_greaves"
         }
-      ]
+      ],
+      "nameEn": "Guardian Greaves"
     },
     "item_crellas_crozier": {
       "name": "克莱拉牧杖",
@@ -3251,7 +3294,8 @@
           "scroll": 300,
           "recipe": "item_recipe_crellas_crozier"
         }
-      ]
+      ],
+      "nameEn": "Crella's Crozier"
     },
     "item_octarine_core": {
       "name": "玲珑心",
@@ -3266,7 +3310,8 @@
           "scroll": 400,
           "recipe": "item_recipe_octarine_core"
         }
-      ]
+      ],
+      "nameEn": "Octarine Core"
     },
     "item_bloodstone": {
       "name": "血精石",
@@ -3281,7 +3326,8 @@
           "scroll": 0,
           "recipe": "item_recipe_bloodstone"
         }
-      ]
+      ],
+      "nameEn": "Bloodstone"
     },
     "item_arcane_blink": {
       "name": "秘奥闪光",
@@ -3296,7 +3342,8 @@
           "scroll": 1750,
           "recipe": "item_recipe_arcane_blink"
         }
-      ]
+      ],
+      "nameEn": "Arcane Blink"
     },
     "item_dc_boots_of_bearing": {
       "name": "宽容之靴",
@@ -3312,7 +3359,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_boots_of_bearing"
         }
-      ]
+      ],
+      "nameEn": "Boots of Bearing"
     },
     "item_wand_of_the_brine": {
       "name": "苍洋魔杖",
@@ -3329,7 +3377,8 @@
           "scroll": 600,
           "recipe": "item_recipe_wand_of_the_brine"
         }
-      ]
+      ],
+      "nameEn": "Wand of the Brine"
     },
     "item_dc_trickster_cloak": {
       "name": "欺诈师斗篷",
@@ -3346,7 +3395,8 @@
           "scroll": 1200,
           "recipe": "item_recipe_dc_trickster_cloak"
         }
-      ]
+      ],
+      "nameEn": "Trickster Cloak"
     },
     "item_dc_devils_will": {
       "name": "魔鬼意志",
@@ -3362,7 +3412,8 @@
           "scroll": 1100,
           "recipe": "item_recipe_dc_devils_will"
         }
-      ]
+      ],
+      "nameEn": "Devil's Will"
     },
     "item_dark_carnival_relic_bloated_bilesac": {
       "name": "胆囊肿胀",
@@ -3422,7 +3473,8 @@
           "scroll": 0,
           "recipe": "item_recipe_kaya_and_sange"
         }
-      ]
+      ],
+      "nameEn": "Kaya and Sange"
     },
     "item_dc_telescope": {
       "name": "望远镜",
@@ -3440,7 +3492,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_telescope"
         }
-      ]
+      ],
+      "nameEn": "Telescope"
     },
     "item_dark_carnival_relic_frosty_locket": {
       "name": "霜冻吊坠",
@@ -3521,7 +3574,8 @@
           "scroll": 900,
           "recipe": "item_recipe_monkey_king_bar"
         }
-      ]
+      ],
+      "nameEn": "Monkey King Bar"
     },
     "item_dc_vindicators_axe": {
       "name": "正义之斧",
@@ -3539,7 +3593,8 @@
           "scroll": 250,
           "recipe": "item_recipe_dc_vindicators_axe"
         }
-      ]
+      ],
+      "nameEn": "Vindicator's Axe"
     },
     "item_dark_carnival_relic_gleaming_hammer": {
       "name": "闪光重锤",
@@ -3604,7 +3659,8 @@
           "scroll": 0,
           "recipe": "item_recipe_moon_shard"
         }
-      ]
+      ],
+      "nameEn": "Moon Shard"
     },
     "item_slippers_of_the_abyss": {
       "name": "深渊便鞋",
@@ -3622,7 +3678,8 @@
           "scroll": 1150,
           "recipe": "item_recipe_slippers_of_the_abyss"
         }
-      ]
+      ],
+      "nameEn": "Slippers of the Abyss"
     },
     "item_dark_carnival_relic_rocket_rig": {
       "name": "火箭装置",
@@ -3657,7 +3714,8 @@
           "scroll": 0,
           "recipe": "item_recipe_yasha_and_kaya"
         }
-      ]
+      ],
+      "nameEn": "Yasha and Kaya"
     },
     "item_dark_carnival_relic_seed_repeater": {
       "name": "种子连发器",
@@ -3697,7 +3755,8 @@
           "scroll": 1600,
           "recipe": "item_recipe_refresher"
         }
-      ]
+      ],
+      "nameEn": "Refresher Orb"
     },
     "item_ethereal_blade": {
       "name": "虚灵之刃",
@@ -3712,7 +3771,8 @@
           "scroll": 900,
           "recipe": "item_recipe_ethereal_blade"
         }
-      ]
+      ],
+      "nameEn": "Ethereal Blade"
     },
     "item_bloodthorn": {
       "name": "血棘",
@@ -3727,7 +3787,8 @@
           "scroll": 1350,
           "recipe": "item_recipe_bloodthorn"
         }
-      ]
+      ],
+      "nameEn": "Bloodthorn"
     },
     "item_dark_carnival_relic_frostbound_compass": {
       "name": "塞卓昂的四重碎片",
@@ -3789,7 +3850,8 @@
           "scroll": 400,
           "recipe": "item_recipe_bfury"
         }
-      ]
+      ],
+      "nameEn": "Battle Fury"
     },
     "item_dark_carnival_relic_adepts_talon": {
       "name": "能手之爪",
@@ -3884,7 +3946,8 @@
           "scroll": 400,
           "recipe": "item_recipe_devastator"
         }
-      ]
+      ],
+      "nameEn": "Parasma"
     },
     "item_dark_carnival_relic_dancing_dragon": {
       "name": "龙翼",
@@ -4209,7 +4272,8 @@
     "item_blink": {
       "name": "闪烁匕首",
       "cost": 2250,
-      "texture": "blink"
+      "texture": "blink",
+      "nameEn": "Blink Dagger"
     },
     "item_force_staff": {
       "name": "原力法杖",
@@ -4224,7 +4288,8 @@
           "scroll": 950,
           "recipe": "item_recipe_force_staff"
         }
-      ]
+      ],
+      "nameEn": "Force Staff"
     },
     "item_cyclone": {
       "name": "Eul的神圣法杖",
@@ -4240,7 +4305,8 @@
           "scroll": 675,
           "recipe": "item_recipe_cyclone"
         }
-      ]
+      ],
+      "nameEn": "Eul's Scepter of Divinity"
     },
     "item_bracer": {
       "name": "护腕",
@@ -4255,7 +4321,8 @@
           "scroll": 210,
           "recipe": "item_recipe_bracer"
         }
-      ]
+      ],
+      "nameEn": "Bracer"
     },
     "item_null_talisman": {
       "name": "空灵挂件",
@@ -4270,7 +4337,8 @@
           "scroll": 210,
           "recipe": "item_recipe_null_talisman"
         }
-      ]
+      ],
+      "nameEn": "Null Talisman"
     },
     "item_wraith_band": {
       "name": "怨灵系带",
@@ -4285,7 +4353,8 @@
           "scroll": 210,
           "recipe": "item_recipe_wraith_band"
         }
-      ]
+      ],
+      "nameEn": "Wraith Band"
     },
     "item_falcon_blade": {
       "name": "猎鹰战刃",
@@ -4301,7 +4370,8 @@
           "scroll": 250,
           "recipe": "item_recipe_falcon_blade"
         }
-      ]
+      ],
+      "nameEn": "Falcon Blade"
     },
     "item_solar_crest": {
       "name": "炎阳纹章",
@@ -4317,7 +4387,8 @@
           "scroll": 600,
           "recipe": "item_recipe_solar_crest"
         }
-      ]
+      ],
+      "nameEn": "Solar Crest"
     },
     "item_dagon_5": {
       "name": "达贡之神力",
@@ -4332,7 +4403,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dagon_5"
         }
-      ]
+      ],
+      "nameEn": "Dagon"
     },
     "item_consecrated_wraps": {
       "name": "圣化护服",
@@ -4348,7 +4420,8 @@
           "scroll": 700,
           "recipe": "item_recipe_consecrated_wraps"
         }
-      ]
+      ],
+      "nameEn": "Consecrated Wraps"
     },
     "item_crimson_guard": {
       "name": "赤红甲",
@@ -4364,7 +4437,8 @@
           "scroll": 625,
           "recipe": "item_recipe_crimson_guard"
         }
-      ]
+      ],
+      "nameEn": "Crimson Guard"
     },
     "item_vladmir": {
       "name": "弗拉迪米尔的祭品",
@@ -4381,7 +4455,8 @@
           "scroll": 0,
           "recipe": "item_recipe_vladmir"
         }
-      ]
+      ],
+      "nameEn": "Vladmir's Offering"
     },
     "item_radiance": {
       "name": "辉耀",
@@ -4396,7 +4471,8 @@
           "scroll": 0,
           "recipe": "item_recipe_radiance"
         }
-      ]
+      ],
+      "nameEn": "Radiance"
     },
     "item_boots_of_bearing": {
       "name": "宽容之靴",
@@ -4412,7 +4488,8 @@
           "scroll": 0,
           "recipe": "item_recipe_boots_of_bearing"
         }
-      ]
+      ],
+      "nameEn": "Boots of Bearing"
     },
     "item_aether_lens": {
       "name": "以太透镜",
@@ -4427,7 +4504,8 @@
           "scroll": 600,
           "recipe": "item_recipe_aether_lens"
         }
-      ]
+      ],
+      "nameEn": "Aether Lens"
     },
     "item_soul_ring": {
       "name": "灵魂之戒",
@@ -4443,7 +4521,8 @@
           "scroll": 350,
           "recipe": "item_recipe_soul_ring"
         }
-      ]
+      ],
+      "nameEn": "Soul Ring"
     },
     "item_pipe": {
       "name": "洞察烟斗",
@@ -4459,7 +4538,8 @@
           "scroll": 675,
           "recipe": "item_recipe_pipe"
         }
-      ]
+      ],
+      "nameEn": "Pipe of Insight"
     },
     "item_maelstrom": {
       "name": "漩涡",
@@ -4474,27 +4554,32 @@
           "scroll": 900,
           "recipe": "item_recipe_maelstrom"
         }
-      ]
+      ],
+      "nameEn": "Maelstrom"
     },
     "item_hyperstone": {
       "name": "振奋宝石",
       "cost": 2000,
-      "texture": "hyperstone"
+      "texture": "hyperstone",
+      "nameEn": "Hyperstone"
     },
     "item_eagle": {
       "name": "鹰歌弓",
       "cost": 2800,
-      "texture": "eagle"
+      "texture": "eagle",
+      "nameEn": "Eaglesong"
     },
     "item_talisman_of_evasion": {
       "name": "闪避护符",
       "cost": 1300,
-      "texture": "talisman_of_evasion"
+      "texture": "talisman_of_evasion",
+      "nameEn": "Talisman of Evasion"
     },
     "item_quarterstaff": {
       "name": "短棍",
       "cost": 900,
-      "texture": "quarterstaff"
+      "texture": "quarterstaff",
+      "nameEn": "Quarterstaff"
     },
     "item_dragon_lance": {
       "name": "魔龙枪",
@@ -4509,7 +4594,8 @@
           "scroll": 550,
           "recipe": "item_recipe_dragon_lance"
         }
-      ]
+      ],
+      "nameEn": "Dragon Lance"
     },
     "item_specialists_array": {
       "name": "行家阵列",
@@ -4524,32 +4610,38 @@
           "scroll": 550,
           "recipe": "item_recipe_specialists_array"
         }
-      ]
+      ],
+      "nameEn": "Specialist's Array"
     },
     "item_orb_of_venom": {
       "name": "淬毒之珠",
       "cost": 350,
-      "texture": "orb_of_venom"
+      "texture": "orb_of_venom",
+      "nameEn": "Orb of Venom"
     },
     "item_reaver": {
       "name": "掠夺者之斧",
       "cost": 2800,
-      "texture": "reaver"
+      "texture": "reaver",
+      "nameEn": "Reaver"
     },
     "item_claymore": {
       "name": "大剑",
       "cost": 1350,
-      "texture": "claymore"
+      "texture": "claymore",
+      "nameEn": "Claymore"
     },
     "item_lifesteal": {
       "name": "吸血面具",
       "cost": 900,
-      "texture": "lifesteal"
+      "texture": "lifesteal",
+      "nameEn": "Morbid Mask"
     },
     "item_mystic_staff": {
       "name": "神秘法杖",
       "cost": 2800,
-      "texture": "mystic_staff"
+      "texture": "mystic_staff",
+      "nameEn": "Mystic Staff"
     },
     "item_rod_of_atos": {
       "name": "阿托斯之棍",
@@ -4564,37 +4656,44 @@
           "scroll": 250,
           "recipe": "item_recipe_rod_of_atos"
         }
-      ]
+      ],
+      "nameEn": "Rod of Atos"
     },
     "item_point_booster": {
       "name": "精气之球",
       "cost": 1200,
-      "texture": "point_booster"
+      "texture": "point_booster",
+      "nameEn": "Point Booster"
     },
     "item_chasm_stone": {
       "name": "裂隙之石",
       "cost": 900,
-      "texture": "chasm_stone"
+      "texture": "chasm_stone",
+      "nameEn": "Chasm Stone"
     },
     "item_staff_of_wizardry": {
       "name": "魔力法杖",
       "cost": 1000,
-      "texture": "staff_of_wizardry"
+      "texture": "staff_of_wizardry",
+      "nameEn": "Staff of Wizardry"
     },
     "item_ogre_axe": {
       "name": "食人魔之斧",
       "cost": 1000,
-      "texture": "ogre_axe"
+      "texture": "ogre_axe",
+      "nameEn": "Ogre Axe"
     },
     "item_blade_of_alacrity": {
       "name": "欢欣之刃",
       "cost": 1000,
-      "texture": "blade_of_alacrity"
+      "texture": "blade_of_alacrity",
+      "nameEn": "Blade of Alacrity"
     },
     "item_mithril_hammer": {
       "name": "秘银锤",
       "cost": 1600,
-      "texture": "mithril_hammer"
+      "texture": "mithril_hammer",
+      "nameEn": "Mithril Hammer"
     },
     "item_phylactery": {
       "name": "灵匣",
@@ -4609,17 +4708,20 @@
           "scroll": 200,
           "recipe": "item_recipe_phylactery"
         }
-      ]
+      ],
+      "nameEn": "Phylactery"
     },
     "item_ultimate_orb": {
       "name": "极限法球",
       "cost": 2800,
-      "texture": "ultimate_orb"
+      "texture": "ultimate_orb",
+      "nameEn": "Ultimate Orb"
     },
     "item_orb_of_frost": {
       "name": "冰霜之珠",
       "cost": 300,
-      "texture": "orb_of_frost"
+      "texture": "orb_of_frost",
+      "nameEn": "Orb of Frost"
     },
     "item_yasha": {
       "name": "夜叉",
@@ -4634,12 +4736,14 @@
           "scroll": 550,
           "recipe": "item_recipe_yasha"
         }
-      ]
+      ],
+      "nameEn": "Yasha"
     },
     "item_diadem": {
       "name": "宝冕",
       "cost": 1000,
-      "texture": "diadem"
+      "texture": "diadem",
+      "nameEn": "Diadem"
     },
     "item_lesser_crit": {
       "name": "水晶剑",
@@ -4654,12 +4758,14 @@
           "scroll": 200,
           "recipe": "item_recipe_lesser_crit"
         }
-      ]
+      ],
+      "nameEn": "Crystalys"
     },
     "item_demon_edge": {
       "name": "恶魔刀锋",
       "cost": 2200,
-      "texture": "demon_edge"
+      "texture": "demon_edge",
+      "nameEn": "Demon Edge"
     },
     "item_meteor_hammer": {
       "name": "陨星锤",
@@ -4674,7 +4780,8 @@
           "scroll": 300,
           "recipe": "item_recipe_meteor_hammer"
         }
-      ]
+      ],
+      "nameEn": "Meteor Hammer"
     },
     "item_power_treads": {
       "name": "动力鞋",
@@ -4708,7 +4815,8 @@
           "scroll": 0,
           "recipe": "item_recipe_power_treads"
         }
-      ]
+      ],
+      "nameEn": "Power Treads"
     },
     "item_dc_vambrace": {
       "name": "臂甲",
@@ -4741,12 +4849,14 @@
           "scroll": 990,
           "recipe": "item_recipe_dc_vambrace"
         }
-      ]
+      ],
+      "nameEn": "Vambrace"
     },
     "item_necronomicon_3": {
       "name": "死灵书",
       "cost": 5200,
-      "texture": "necronomicon_3"
+      "texture": "necronomicon_3",
+      "nameEn": "Necronomicon"
     },
     "item_dc_enchanted_quiver": {
       "name": "魔力箭袋",
@@ -4763,7 +4873,8 @@
           "scroll": 700,
           "recipe": "item_recipe_dc_enchanted_quiver"
         }
-      ]
+      ],
+      "nameEn": "Enchanted Quiver"
     },
     "item_dc_fairy_trinket": {
       "name": "仙灵饰品",
@@ -4780,12 +4891,14 @@
           "scroll": 460,
           "recipe": "item_recipe_dc_fairy_trinket"
         }
-      ]
+      ],
+      "nameEn": "Fairy's Trinket"
     },
     "item_boots": {
       "name": "速度之靴",
       "cost": 500,
-      "texture": "boots"
+      "texture": "boots",
+      "nameEn": "Boots of Speed"
     },
     "item_mage_slayer": {
       "name": "法师克星",
@@ -4802,7 +4915,8 @@
           "scroll": 0,
           "recipe": "item_recipe_mage_slayer"
         }
-      ]
+      ],
+      "nameEn": "Mage Slayer"
     },
     "item_dc_quickening_charm": {
       "name": "加速护符",
@@ -4818,7 +4932,8 @@
           "scroll": 600,
           "recipe": "item_recipe_dc_quickening_charm"
         }
-      ]
+      ],
+      "nameEn": "Quickening Charm"
     },
     "item_sange": {
       "name": "散华",
@@ -4833,7 +4948,8 @@
           "scroll": 550,
           "recipe": "item_recipe_sange"
         }
-      ]
+      ],
+      "nameEn": "Sange"
     },
     "item_vampire_fangs": {
       "name": "吸血鬼獠牙",
@@ -4848,7 +4964,8 @@
           "scroll": 300,
           "recipe": "item_recipe_vampire_fangs"
         }
-      ]
+      ],
+      "nameEn": "Vampire Fangs"
     },
     "item_kaya": {
       "name": "慧光",
@@ -4863,7 +4980,8 @@
           "scroll": 550,
           "recipe": "item_recipe_kaya"
         }
-      ]
+      ],
+      "nameEn": "Kaya"
     },
     "item_desolator": {
       "name": "黯灭",
@@ -4879,27 +4997,32 @@
           "scroll": 0,
           "recipe": "item_recipe_desolator"
         }
-      ]
+      ],
+      "nameEn": "Desolator"
     },
     "item_helm_of_iron_will": {
       "name": "铁意头盔",
       "cost": 975,
-      "texture": "helm_of_iron_will"
+      "texture": "helm_of_iron_will",
+      "nameEn": "Helm of Iron Will"
     },
     "item_platemail": {
       "name": "板甲",
       "cost": 1400,
-      "texture": "platemail"
+      "texture": "platemail",
+      "nameEn": "Platemail"
     },
     "item_splintmail": {
       "name": "片甲",
       "cost": 950,
-      "texture": "splintmail"
+      "texture": "splintmail",
+      "nameEn": "Splintmail"
     },
     "item_buckler": {
       "name": "玄冥盾牌",
       "cost": 425,
-      "texture": "buckler"
+      "texture": "buckler",
+      "nameEn": "Buckler"
     },
     "item_echo_sabre": {
       "name": "回音战刃",
@@ -4915,7 +5038,8 @@
           "scroll": 0,
           "recipe": "item_recipe_echo_sabre"
         }
-      ]
+      ],
+      "nameEn": "Echo Sabre"
     },
     "item_phase_boots": {
       "name": "相位鞋",
@@ -4931,7 +5055,8 @@
           "scroll": 0,
           "recipe": "item_recipe_phase_boots"
         }
-      ]
+      ],
+      "nameEn": "Phase Boots"
     },
     "item_armlet": {
       "name": "莫尔迪基安的臂章",
@@ -4947,12 +5072,14 @@
           "scroll": 625,
           "recipe": "item_recipe_armlet"
         }
-      ]
+      ],
+      "nameEn": "Armlet of Mordiggian"
     },
     "item_voodoo_mask": {
       "name": "巫毒面具",
       "cost": 650,
-      "texture": "voodoo_mask"
+      "texture": "voodoo_mask",
+      "nameEn": "Voodoo Mask"
     },
     "item_broom_handle": {
       "name": "扫帚柄",
@@ -4967,17 +5094,20 @@
           "scroll": 325,
           "recipe": "item_recipe_broom_handle"
         }
-      ]
+      ],
+      "nameEn": "Broom Handle"
     },
     "item_broadsword": {
       "name": "阔剑",
       "cost": 1000,
-      "texture": "broadsword"
+      "texture": "broadsword",
+      "nameEn": "Broadsword"
     },
     "item_relic": {
       "name": "圣者遗物",
       "cost": 3400,
-      "texture": "relic"
+      "texture": "relic",
+      "nameEn": "Sacred Relic"
     },
     "item_pelt_of_the_old_wolf": {
       "name": "暮狼毛皮",
@@ -4995,12 +5125,14 @@
           "scroll": 0,
           "recipe": "item_recipe_pelt_of_the_old_wolf"
         }
-      ]
+      ],
+      "nameEn": "Pelt of the Old Wolf"
     },
     "item_ring_of_health": {
       "name": "治疗指环",
       "cost": 700,
-      "texture": "ring_of_health"
+      "texture": "ring_of_health",
+      "nameEn": "Ring of Health"
     },
     "item_vanguard": {
       "name": "先锋盾",
@@ -5015,12 +5147,14 @@
           "scroll": 0,
           "recipe": "item_recipe_vanguard"
         }
-      ]
+      ],
+      "nameEn": "Vanguard"
     },
     "item_wind_lace": {
       "name": "风灵之纹",
       "cost": 225,
-      "texture": "wind_lace"
+      "texture": "wind_lace",
+      "nameEn": "Wind Lace"
     },
     "item_arcane_boots": {
       "name": "奥术鞋",
@@ -5036,7 +5170,8 @@
           "scroll": 325,
           "recipe": "item_recipe_arcane_boots"
         }
-      ]
+      ],
+      "nameEn": "Arcane Boots"
     },
     "item_mekansm": {
       "name": "梅肯斯姆",
@@ -5051,12 +5186,14 @@
           "scroll": 850,
           "recipe": "item_recipe_mekansm"
         }
-      ]
+      ],
+      "nameEn": "Mekansm"
     },
     "item_ghost": {
       "name": "幽魂权杖",
       "cost": 1500,
-      "texture": "ghost"
+      "texture": "ghost",
+      "nameEn": "Ghost Scepter"
     },
     "item_soul_booster": {
       "name": "振魂石",
@@ -5072,12 +5209,14 @@
           "scroll": 0,
           "recipe": "item_recipe_soul_booster"
         }
-      ]
+      ],
+      "nameEn": "Soul Booster"
     },
     "item_tiara_of_selemene": {
       "name": "赛莉蒙妮之冠",
       "cost": 1700,
-      "texture": "tiara_of_selemene"
+      "texture": "tiara_of_selemene",
+      "nameEn": "Tiara of Selemene"
     },
     "item_veil_of_discord": {
       "name": "纷争面纱",
@@ -5093,7 +5232,8 @@
           "scroll": 350,
           "recipe": "item_recipe_veil_of_discord"
         }
-      ]
+      ],
+      "nameEn": "Veil of Discord"
     },
     "item_dc_tranquil_boots": {
       "name": "静谧之鞋",
@@ -5109,7 +5249,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dc_tranquil_boots"
         }
-      ]
+      ],
+      "nameEn": "Tranquil Boots"
     },
     "item_ancient_janggo": {
       "name": "韧鼓",
@@ -5125,12 +5266,14 @@
           "scroll": 525,
           "recipe": "item_recipe_ancient_janggo"
         }
-      ]
+      ],
+      "nameEn": "Drum of Endurance"
     },
     "item_ring_of_tarrasque": {
       "name": "恐鳌之戒",
       "cost": 1700,
-      "texture": "ring_of_tarrasque"
+      "texture": "ring_of_tarrasque",
+      "nameEn": "Ring of Tarrasque"
     },
     "item_glimmer_cape": {
       "name": "微光披风",
@@ -5145,7 +5288,8 @@
           "scroll": 800,
           "recipe": "item_recipe_glimmer_cape"
         }
-      ]
+      ],
+      "nameEn": "Glimmer Cape"
     },
     "item_dc_keen_optic": {
       "name": "基恩镜片",
@@ -5162,12 +5306,14 @@
           "scroll": 200,
           "recipe": "item_recipe_dc_keen_optic"
         }
-      ]
+      ],
+      "nameEn": "Keen Optic"
     },
     "item_blitz_knuckles": {
       "name": "闪电指套",
       "cost": 1000,
-      "texture": "blitz_knuckles"
+      "texture": "blitz_knuckles",
+      "nameEn": "Blitz Knuckles"
     },
     "item_mask_of_madness": {
       "name": "疯狂面具",
@@ -5182,7 +5328,8 @@
           "scroll": 0,
           "recipe": "item_recipe_mask_of_madness"
         }
-      ]
+      ],
+      "nameEn": "Mask of Madness"
     },
     "item_orchid": {
       "name": "紫怨",
@@ -5197,7 +5344,8 @@
           "scroll": 300,
           "recipe": "item_recipe_orchid"
         }
-      ]
+      ],
+      "nameEn": "Orchid Malevolence"
     },
     "item_oblivion_staff": {
       "name": "空明杖",
@@ -5213,7 +5361,8 @@
           "scroll": 0,
           "recipe": "item_recipe_oblivion_staff"
         }
-      ]
+      ],
+      "nameEn": "Oblivion Staff"
     },
     "item_pers": {
       "name": "坚韧球",
@@ -5228,12 +5377,14 @@
           "scroll": 0,
           "recipe": "item_recipe_pers"
         }
-      ]
+      ],
+      "nameEn": "Perseverance"
     },
     "item_quelling_blade": {
       "name": "压制之刃",
       "cost": 100,
-      "texture": "quelling_blade"
+      "texture": "quelling_blade",
+      "nameEn": "Quelling Blade"
     },
     "item_witch_blade": {
       "name": "巫师之刃",
@@ -5248,47 +5399,56 @@
           "scroll": 650,
           "recipe": "item_recipe_witch_blade"
         }
-      ]
+      ],
+      "nameEn": "Witch Blade"
     },
     "item_fluffy_hat": {
       "name": "毛毛帽",
       "cost": 250,
-      "texture": "fluffy_hat"
+      "texture": "fluffy_hat",
+      "nameEn": "Fluffy Hat"
     },
     "item_void_stone": {
       "name": "虚无宝石",
       "cost": 700,
-      "texture": "void_stone"
+      "texture": "void_stone",
+      "nameEn": "Void Stone"
     },
     "item_circlet": {
       "name": "圆环",
       "cost": 155,
-      "texture": "circlet"
+      "texture": "circlet",
+      "nameEn": "Circlet"
     },
     "item_gauntlets": {
       "name": "力量手套",
       "cost": 140,
-      "texture": "gauntlets"
+      "texture": "gauntlets",
+      "nameEn": "Gauntlets of Strength"
     },
     "item_mantle": {
       "name": "智力斗篷",
       "cost": 140,
-      "texture": "mantle"
+      "texture": "mantle",
+      "nameEn": "Mantle of Intelligence"
     },
     "item_slippers": {
       "name": "敏捷便鞋",
       "cost": 140,
-      "texture": "slippers"
+      "texture": "slippers",
+      "nameEn": "Slippers of Agility"
     },
     "item_blades_of_attack": {
       "name": "攻击之爪",
       "cost": 450,
-      "texture": "blades_of_attack"
+      "texture": "blades_of_attack",
+      "nameEn": "Blades of Attack"
     },
     "item_sobi_mask": {
       "name": "贤者面罩",
       "cost": 175,
-      "texture": "sobi_mask"
+      "texture": "sobi_mask",
+      "nameEn": "Sage's Mask"
     },
     "item_pavise": {
       "name": "长盾",
@@ -5304,12 +5464,14 @@
           "scroll": 575,
           "recipe": "item_recipe_pavise"
         }
-      ]
+      ],
+      "nameEn": "Pavise"
     },
     "item_chainmail": {
       "name": "锁子甲",
       "cost": 500,
-      "texture": "chainmail"
+      "texture": "chainmail",
+      "nameEn": "Chainmail"
     },
     "item_dagon_4": {
       "name": "达贡之神力",
@@ -5324,32 +5486,38 @@
           "scroll": 0,
           "recipe": "item_recipe_dagon_4"
         }
-      ]
+      ],
+      "nameEn": "Dagon"
     },
     "item_recipe_dagon": {
       "name": "图纸（达贡之神力）",
       "cost": 1100,
-      "texture": "recipe_dagon"
+      "texture": "recipe_dagon",
+      "nameEn": "Dagon Recipe"
     },
     "item_vitality_booster": {
       "name": "活力之球",
       "cost": 1000,
-      "texture": "vitality_booster"
+      "texture": "vitality_booster",
+      "nameEn": "Vitality Booster"
     },
     "item_shawl": {
       "name": "披巾",
       "cost": 450,
-      "texture": "shawl"
+      "texture": "shawl",
+      "nameEn": "Shawl"
     },
     "item_crown": {
       "name": "王冠",
       "cost": 450,
-      "texture": "crown"
+      "texture": "crown",
+      "nameEn": "Crown"
     },
     "item_ring_of_basilius": {
       "name": "王者之戒",
       "cost": 425,
-      "texture": "ring_of_basilius"
+      "texture": "ring_of_basilius",
+      "nameEn": "Ring of Basilius"
     },
     "item_tranquil_boots": {
       "name": "静谧之鞋",
@@ -5365,67 +5533,80 @@
           "scroll": 0,
           "recipe": "item_recipe_tranquil_boots"
         }
-      ]
+      ],
+      "nameEn": "Tranquil Boots"
     },
     "item_energy_booster": {
       "name": "能量之球",
       "cost": 800,
-      "texture": "energy_booster"
+      "texture": "energy_booster",
+      "nameEn": "Energy Booster"
     },
     "item_ring_of_protection": {
       "name": "守护指环",
       "cost": 175,
-      "texture": "ring_of_protection"
+      "texture": "ring_of_protection",
+      "nameEn": "Ring of Protection"
     },
     "item_cloak": {
       "name": "抗魔斗篷",
       "cost": 900,
-      "texture": "cloak"
+      "texture": "cloak",
+      "nameEn": "Cloak"
     },
     "item_gloves": {
       "name": "加速手套",
       "cost": 450,
-      "texture": "gloves"
+      "texture": "gloves",
+      "nameEn": "Gloves of Haste"
     },
     "item_belt_of_strength": {
       "name": "力量腰带",
       "cost": 450,
-      "texture": "belt_of_strength"
+      "texture": "belt_of_strength",
+      "nameEn": "Belt of Strength"
     },
     "item_boots_of_elves": {
       "name": "精灵布带",
       "cost": 450,
-      "texture": "boots_of_elves"
+      "texture": "boots_of_elves",
+      "nameEn": "Band of Elvenskin"
     },
     "item_robe": {
       "name": "法师长袍",
       "cost": 450,
-      "texture": "robe"
+      "texture": "robe",
+      "nameEn": "Robe of the Magi"
     },
     "item_blight_stone": {
       "name": "枯萎之珠",
       "cost": 300,
-      "texture": "blight_stone"
+      "texture": "blight_stone",
+      "nameEn": "Orb of Blight"
     },
     "item_wizard_hat": {
       "name": "巫师帽",
       "cost": 250,
-      "texture": "wizard_hat"
+      "texture": "wizard_hat",
+      "nameEn": "Wizard Hat"
     },
     "item_headdress": {
       "name": "恢复头巾",
       "cost": 425,
-      "texture": "headdress"
+      "texture": "headdress",
+      "nameEn": "Headdress"
     },
     "item_ring_of_regen": {
       "name": "回复戒指",
       "cost": 175,
-      "texture": "ring_of_regen"
+      "texture": "ring_of_regen",
+      "nameEn": "Ring of Regen"
     },
     "item_shadow_amulet": {
       "name": "暗影护符",
       "cost": 900,
-      "texture": "shadow_amulet"
+      "texture": "shadow_amulet",
+      "nameEn": "Shadow Amulet"
     },
     "item_dagon_3": {
       "name": "达贡之神力",
@@ -5440,7 +5621,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dagon_3"
         }
-      ]
+      ],
+      "nameEn": "Dagon"
     },
     "item_dagon_2": {
       "name": "达贡之神力",
@@ -5455,7 +5637,8 @@
           "scroll": 0,
           "recipe": "item_recipe_dagon_2"
         }
-      ]
+      ],
+      "nameEn": "Dagon"
     },
     "item_dagon": {
       "name": "达贡之神力",
@@ -5471,7 +5654,8 @@
           "scroll": 1100,
           "recipe": "item_recipe_dagon"
         }
-      ]
+      ],
+      "nameEn": "Dagon"
     }
   },
   "limited": [
